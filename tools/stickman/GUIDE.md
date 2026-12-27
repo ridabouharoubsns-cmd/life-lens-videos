@@ -1,0 +1,20 @@
+# Life Lens stickman videos: how to make one
+
+Original silent moral stories, 30-45 s, 1080x1920, 60 fps, English on-screen text only, no speech.
+Characters: `nabil` (red fez, orange vest, patient and kind) and `zaki` (straw hat, purple striped shirt, mocks first, learns later).
+Never copy another page's story, characters or footage.
+
+## Setup
+`pip install --break-system-packages cairocffi opencv-python-headless numpy pillow`; ffmpeg must exist. Run inside this folder.
+
+## Files
+- `engine.py`, `stick.py`: drawing (fig, tree, sky, sun, cloud, houses, land, grass, rain, fall, butterfly...), sound (class Fx), and `hd(SH, audio, out, only=[times])`.
+- `st01.py`: the finished example ("The tree"). Copy it to `stNN.py` and write new scenes and sound for the new story.
+- `fig(...)`: x,y is the ground point; lf/rf are feet from it; lh/rh are hands from the shoulder; face=-1 mirrors; mood: smile, laugh, sad, shame, kind, calm, hot.
+
+## Steps
+1. Pick the next story not marked done in `STORIES.md`.
+2. Run the test mode, LOOK at the frames, and fix cut-off heads, floating objects and overlapping text.
+3. Render, check length and sound level, look at 3-4 stills from the final file.
+4. Save as `videos/stick-<name>.mp4` with a new name each time, mark the story done with the date and post id, commit and push to main.
+5. Public link: https://raw.githubusercontent.com/ridabouharoubsns-cmd/life-lens-videos/main/videos/<file>

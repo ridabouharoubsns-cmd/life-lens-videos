@@ -1,0 +1,11 @@
+# Stories
+- [x] 01 The tree (stick-tree.mp4)
+- [ ] 02 The stairs: Nabil stacks stones into steps, Zaki mocks; the flood comes and the steps save both. "Small steps still take you up."
+- [ ] 03 The bread: Nabil shares bread with a stray dog, Zaki shoos it; at night the dog guards Nabil's door from a thief. "Kindness remembers."
+- [ ] 04 The well: Nabil digs a little daily, Zaki naps; drought comes. "Dig before you are thirsty."
+- [ ] 05 The heavy box: Zaki walks past a struggling Nabil; later his cart is stuck and Nabil helps. "Help first."
+- [ ] 06 The lantern: Zaki laughs at a lantern carried in daylight; night falls on the mountain path. "Be ready before the dark."
+- [ ] 07 The race: Zaki sprints and sleeps; Nabil keeps walking, then turns back to wake him. "Steady wins, kind wins more."
+- [ ] 08 The bridge: Nabil repairs a bridge plank by plank, Zaki jumps over; his cart cannot cross. "Fix it for everyone."
+- [ ] 09 The two jars: Nabil drops a coin a day, Zaki spends; the storm breaks both roofs. "Little by little is a lot."
+- [ ] 10 The mirror: Zaki shouts at a cave and hears anger back; Nabil speaks kindly. "Life echoes you."
