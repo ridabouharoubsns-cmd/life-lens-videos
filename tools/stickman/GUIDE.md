@@ -12,6 +12,9 @@ Never copy another page's story, characters or footage.
 - `st01.py`: the finished example ("The tree"). Copy it to `stNN.py` and write new scenes and sound for the new story.
 - `fig(...)`: x,y is the ground point; lf/rf are feet from it; lh/rh are hands from the shoulder; face=-1 mirrors; mood: smile, laugh, sad, shame, kind, calm, hot.
 
+- `stick.py` also has (from videos 02 and 03): moods `shock` and `angry`, the `thief` character, `dog`, `bread`, `heart`, `bubble`, `pill`, `moral`, `block`, `water`, `stars`, `moon`, `puff`, and sounds `tune`, `bark`, `whine`, `crickets`. See `st02.py` (cliff, steps, `climb`) and `st03.py` (house, night, sack) for use.
+- Test any times: `python3 stNN.py test out.png 1.5 8 20`. Before the full render, draw every shot at 30 fps once to catch errors early.
+
 ## Steps
 1. Pick the next story not marked done in `STORIES.md`.
 2. Run the test mode, LOOK at the frames, and fix cut-off heads, floating objects and overlapping text.

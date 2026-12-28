@@ -13,7 +13,8 @@ def out(c,col,w=8):
     c.set_source_rgb(*hx(col)); c.fill_preserve(); x0,y0,x1,y1=c.path_extents(); p=C.LinearGradient(x0,y0,x0+(x1-x0)*.9,y1)
     p.add_color_stop_rgba(0,1,1,1,.30); p.add_color_stop_rgba(.42,1,1,1,0); p.add_color_stop_rgba(.58,.16,.05,.22,0); p.add_color_stop_rgba(1,.16,.05,.22,.34); c.set_source(p); c.fill_preserve()
     c.set_line_join(1); c.set_source_rgb(*hx(INK)); c.set_line_width(w); c.stroke()
-P={'nabil':dict(top='E8A33D',hat='fez',shoe='C2452D',skin='F9E2BE'),'zaki':dict(top='8A5BB5',hat='straw',shoe='2F8F83',skin='E9BD8E')}
+P={'nabil':dict(top='E8A33D',hat='fez',shoe='C2452D',skin='F9E2BE'),'zaki':dict(top='8A5BB5',hat='straw',shoe='2F8F83',skin='E9BD8E'),
+   'thief':dict(top='566079',hat='cap',shoe='3A3A4C',skin='E3C39B',mask=1)}
 def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,120),lean=0,tilt=0,mood='smile',t=0,look=0,hold=None):
     """x,y = ground point; feet from ground point; hands from the shoulder"""
     k=P[who]; br=math.sin(t*2.6+len(who)); hip+=2.5*br; lh=(lh[0],lh[1]+3*br); rh=(rh[0],rh[1]+3*br); tilt+=.025*math.sin(t*1.7+len(who)); c.save(); c.translate(x,y); c.save(); c.scale(s,s); [(ell(c,10,5,130-14*i,19-3*i),fill(c,'1A1030',.075)) for i in range(4)]; c.restore(); c.scale(s*face,s)
@@ -30,6 +31,9 @@ def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,12
     c.restore()
     c.save(); c.translate(sh[0]+14*math.sin(lean),sh[1]-88); c.rotate(tilt+lean*.5); ell(c,0,0,92,86); out(c,k['skin'],9); ell(c,-34,-30,30,20); fill(c,'FFFFFF',.35)
     lx=16+look*20
+    if k.get('mask'):
+        c.save(); ell(c,0,0,87,81); c.clip(); c.rectangle(-100,-34,200,50); fill(c,'2E2A3A'); c.restore()
+        for q in(-1,1): ell(c,lx+q*30,-9,18,20); fill(c,'FFFFFF')
     def eye(q,h=17): ell(c,lx+q*30,-8,10,h); fill(c,INK); ell(c,lx+q*30+3,-13,3.5,4); fill(c,'FFFFFF')
     def arc(x,y,w,h,lw=7): c.move_to(x-w,y); c.curve_to(x-w*.4,y+h,x+w*.4,y+h,x+w,y); c.set_source_rgb(*hx(INK)); c.set_line_cap(1); c.set_line_width(lw); c.stroke()
     def brow(q,a,b): c.move_to(lx+q*30-15,a if q<0 else b); c.line_to(lx+q*30+15,b if q<0 else a); c.set_source_rgb(*hx(INK)); c.set_line_width(7); c.stroke()
@@ -44,12 +48,19 @@ def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,12
     elif mood=='laugh':
         for q in(-1,1): arc(lx+q*30,-4,14,-16)
         o=.75+.25*math.sin(t*22); c.move_to(lx-34,20); c.curve_to(lx-30,20+58*o,lx+30,20+58*o,lx+34,20); c.close_path(); out(c,'8E2430',6); ell(c,lx,20+34*o,15,8); fill(c,'F08A7A')
+    elif mood=='angry':
+        for q in(-1,1): eye(q,13); brow(q,-46,-26)
+        o=.6+.4*math.sin(t*19); c.move_to(lx-26,44); c.curve_to(lx-20,44-34*o,lx+20,44-34*o,lx+26,44); c.close_path(); out(c,'8E2430',6)
+    elif mood=='shock':
+        for q in(-1,1): ell(c,lx+q*32,-10,23,26); c.set_source_rgb(1,1,1); c.fill_preserve(); c.set_source_rgb(*hx(INK)); c.set_line_width(6); c.stroke(); ell(c,lx+q*32+2,-8,7,8); fill(c,INK); brow(q,-46,-54)
+        ell(c,lx,44,15,20); out(c,'8E2430',6)
     elif mood=='hot':
         for q in(-1,1): ell(c,lx+q*30,-6,12,8); fill(c,INK); brow(q,-26,-38)
         ell(c,lx,34,20,15); out(c,'8E2430',6); rr(c,lx-10,36,20,32+4*math.sin(t*8),10); out(c,'F08A7A',5)
         for i in range(4):
             z=(t*.8+i*.27)%1; ell(c,-74+i*48,-40+100*z,7,11); fill(c,'63BDEB',1-z*.6)
     if k['hat']=='fez': c.move_to(-46,-66); c.line_to(-34,-134); c.line_to(34,-134); c.line_to(46,-66); c.curve_to(20,-80,-20,-80,-46,-66); out(c,'C2452D',8); c.move_to(0,-134); c.line_to(-30-6*math.sin(t*4),-120); c.line_to(-40-9*math.sin(t*4),-88); c.set_source_rgb(*hx(INK)); c.set_line_width(5); c.stroke()
+    elif k['hat']=='cap': c.move_to(-84,-34); c.curve_to(-84,-128,84,-128,84,-34); c.curve_to(40,-52,-40,-52,-84,-34); out(c,'2E2A3A',8)
     else: ell(c,0,-60,122,22); out(c,'EBCB7A',8); c.move_to(-54,-64); c.curve_to(-50,-142,50,-142,54,-64); c.close_path(); out(c,'EBCB7A',8); c.move_to(-54,-74); c.line_to(54,-74); c.set_source_rgb(*hx('2F8F83')); c.set_line_width(13); c.stroke()
     c.restore()
     h2=A(rh); 
@@ -199,3 +210,83 @@ def jump(u,d,h):
 def lag(f,u,s=.08): return f(max(0,u-s))                    # hands and head follow the body a moment later
 def cam(c,u,d,z0=1,z1=1.12,x=540,y=1350): z=z0+(z1-z0)*ez(u/d); c.translate(x,y); c.scale(z,z); c.translate(-x,-y)
 def shake(c,u,a=16): e=a*math.exp(-6*u) if u>=0 else 0; c.translate(e*math.sin(u*70),e*math.cos(u*55))
+
+# ---- props added with videos 02 and 03
+def tune(m,t,end,ch,b,v=.17):
+    """plucked chords from t to end; ch = list of 3-note chords, b = seconds per note"""
+    i=0
+    while t<end-.2:
+        q=ch[(i//8)%len(ch)]; m.pluck(t,q[(0,2,1,2,0,2,1,2)[i%8]]*(1 if i%8 else .5),v*(1.2 if i%4==0 else .8)); i+=1; t+=b
+def bark(m,t,v=.34):
+    for o,g in((0,1),(.24,.85)):
+        x=np.arange(int(.17*SR))/SR; f=(430-900*x)*g; ph=2*np.pi*np.cumsum(f)/SR; y=sum(np.sin(k*ph)/k**.8 for k in range(1,7))+.5*np.random.default_rng(int(t*9)).normal(size=len(x)); m.add(t+o,v*.4*y*np.minimum(1,x/.008)*np.exp(-15*x))
+def whine(m,t,v=.06):
+    x=np.arange(int(.7*SR))/SR; f=760+170*np.sin(np.pi*x/.7)-160*x; ph=2*np.pi*np.cumsum(f)/SR; m.add(t,v*(np.sin(ph)+.3*np.sin(2*ph))*np.sin(np.pi*x/.7))
+def crickets(m,a,b,v=.012):
+    x=np.arange(int((b-a)*SR))/SR; g=(np.sin(2*np.pi*17*x)>.1)*((x%1.1)<.5); g=np.convolve(g,np.ones(200)/200,'same'); m.add(a,v*np.sin(2*np.pi*4300*x)*g)
+def pill(c,s,a=1,y=176,sz=88):
+    if a<=0: return
+    w=spr(s,sz,'FFFFFF',900,True)[1]+90; rr(c,540-w/2,y,w,sz*1.6,50); c.set_source_rgba(.06,.09,.12,.72*a); c.fill(); text(c,s,sz,540,y-8,'FFFFFF',a,900,ltr=True)
+def moral(c,u,l1,l2):
+    """end panel; call after c.identity_matrix(); u = seconds since it should start"""
+    a=ez(u/.5); rr(c,60,230,960,330,46); c.set_source_rgba(.06,.09,.12,.78*a); c.fill(); text(c,l1,80,540,265,'FFF3D6',a,900,ltr=True); text(c,l2,80,540,385,'FFD24A',ez((u-.7)/.5),900,ltr=True); text(c,'Life Lens',56,540,590,'FFFFFF',ez((u-1.3)/.5),800,ltr=True)
+def bubble(c,s,x,y,u,tx=0,sz=60):
+    """speech bubble centred on x,y with the tail tip tx px to the side, below"""
+    k=back(u,.35)
+    if u<=0 or k<.03: return
+    w=spr(s,sz,INK,800,True)[1]+60; h=sz*1.9; c.save(); c.translate(x,y); c.scale(k,k); rr(c,-w/2,-h/2,w,h,40); out(c,'FFFFFF',7); c.move_to(tx*.4-22,h/2-5); c.line_to(tx,h/2+52); c.line_to(tx*.4+26,h/2-5); c.set_source_rgb(1,1,1); c.fill_preserve(); c.set_source_rgb(*hx(INK)); c.set_line_width(7); c.stroke(); text(c,s,sz,0,-h/2+2,INK,1,800,ltr=True); c.restore()
+def heart(c,x,y,s,a=1):
+    c.save(); c.translate(x,y); c.scale(s,s); c.move_to(0,22); c.curve_to(-46,-8,-22,-40,0,-14); c.curve_to(22,-40,46,-8,0,22); c.close_path(); fill(c,'E8506A',a); c.restore()
+def puff(c,x,y,u,n=7,col='E9DCC2',d=.7):
+    """dust at an impact, u = seconds since it"""
+    if 0<u<d:
+        for i in range(n): a=math.pi*(1+i/(n-1)); k=eout(u,d); ell(c,x+110*k*math.cos(a),y+45*k*math.sin(a),22*(1-k)+6,18*(1-k)+5); fill(c,col,.8*(1-k))
+def block(c,x,y,w,h,i=0):
+    """stone, x,y = bottom centre"""
+    r=random.Random(i); rr(c,x-w/2+2,y-h+2,w-4,h-4,18); out(c,('B9B4AC','A9A59F','C4BCAE')[i%3],7)
+    for _ in range(4): ell(c,x+r.uniform(-.3,.3)*w,y-h*r.uniform(.25,.8),5,3.5); fill(c,'6F6A66',.5)
+def water(c,y,t,a=.86,cols=('3F7FA6','27506F')):
+    for o,al,dy in((0,.5,-13),(1.7,1,0)):
+        c.move_to(-400,2300); [c.line_to(x,y+dy+10*math.sin(x*.012+t*2.4+o)+5*math.sin(x*.031-t*3.1)) for x in range(-400,1700,20)]; c.line_to(1700,2300); c.close_path(); p=C.LinearGradient(0,y,0,y+600); p.add_color_stop_rgba(0,*hx(cols[0]),a*al); p.add_color_stop_rgba(1,*hx(cols[1]),min(1,a*al+.08)); c.set_source(p); c.fill()
+    c.set_line_cap(1)
+    for i in range(14): x=(i*173+t*40)%1700-300; yy=y+40+i*37%420; c.move_to(x,yy); c.curve_to(x+20,yy-8,x+44,yy-8,x+64,yy); c.set_source_rgba(1,1,1,.3); c.set_line_width(5); c.stroke()
+def stars(c,t,n=60):
+    r=random.Random(4)
+    for i in range(n): x,y=r.randint(0,1080),r.randint(0,1050); ell(c,x,y,3+2*r.random(),3+2*r.random()); fill(c,'FFF6D8',.45+.45*math.sin(t*2+i))
+def moon(c,x,y,r): glow(c,x,y,r*3.2,'FFF3C4',.4); ell(c,x,y,r,r); out(c,'FFF1C2',6); [(ell(c,x+a*r,y+b*r,q*r,q*r),fill(c,'E5D39B',.7)) for a,b,q in((-.35,-.2,.2),(.3,.3,.16),(.2,-.45,.11))]
+def bread(c,x=0,y=0,s=1,half=0):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    if half: c.move_to(-4,-26); c.curve_to(60,-30,62,26,-4,26); c.line_to(6,12); c.line_to(-6,0); c.line_to(6,-12); c.close_path(); out(c,'E2A55A',6); c.move_to(20,-14); c.line_to(30,10); c.set_source_rgb(*hx('B9762F')); c.set_line_width(5); c.stroke()
+    else:
+        ell(c,0,0,60,27); out(c,'E2A55A',6); c.set_source_rgb(*hx('B9762F')); c.set_line_width(5)
+        for q in(-26,0,26): c.move_to(q-7,-14); c.line_to(q+7,10); c.stroke()
+    c.restore()
+DOG=dict(stand=((-70,-118),(55,-122),(112,-196),(48,0),(74,0),(-84,0),(-58,0)),sit=((-42,-54),(34,-128),(78,-212),(40,0),(64,0),(-6,0),(16,0)),
+  lie=((-70,-48),(46,-46),(116,-56),(104,-8),(126,-6),(-34,-6),(-12,-6)),low=((-70,-98),(50,-96),(112,-112),(56,0),(82,0),(-84,0),(-58,0)),bark=((-74,-104),(52,-128),(116,-206),(66,0),(92,0),(-92,0),(-66,0)))
+def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=0,ear=0,mouth=0,hold=None):
+    """x,y ground point. Pose blends to pose2 by k. mood happy|sad|alert|sleep; run = gait phase; ear 0 hangs, 1 up; mouth 0..1"""
+    A,B=DOG[pose],DOG[pose2 or pose]; R,S,Hd,f1,f2,b1,b2=[(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k) for a,b in zip(A,B)]
+    if run:
+        g=lambda p,o:(p[0]+42*math.sin(run+o),p[1]-max(0,30*math.cos(run+o))); f1,f2,b1,b2=g(f1,0),g(f2,.7),g(b1,3.1),g(b2,3.8); z=9*math.sin(run*2); R=(R[0],R[1]+z); S=(S[0],S[1]-z); Hd=(Hd[0],Hd[1]-z*.6)
+    b=2.5*math.sin(t*3); S=(S[0],S[1]+b*.5); Hd=(Hd[0],Hd[1]+b)
+    c.save(); c.translate(x,y); c.scale(s*face,s); [(ell(c,5,4,135-14*i,16-3*i),fill(c,'1A1030',.075)) for i in range(4)]
+    c.set_line_cap(1); c.set_line_join(1); F_,D='D39A5B','B97C42'
+    def line(pts,w,col): c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.set_source_rgb(*hx(col)); c.set_line_width(w); c.stroke()
+    def leg(a,p,bd,col): e,p=ik(a,p,64,64,bd); line((a,e,p),35,INK); line((a,e,p),21,col); ell(c,p[0]+7,p[1]-7,20,12); out(c,'FFF0D6',6)
+    lg=lambda i:((S[0]-4,S[1]+18),(f1,f2)[i],1) if i<2 else ((R[0],R[1]+12),(b1,b2)[i-2],-1)
+    w=.5*math.sin(t*16)*wag; ta=(-2.2 if mood!='sad' else 2.6)+w; tp=(R[0]-28+70*math.cos(ta)*(1 if mood!='sad' else .7),R[1]-14+76*math.sin(ta)); q0=(R[0]-26,R[1]-10)
+    for wd,col in((32,INK),(19,D)): c.move_to(*q0); c.curve_to(q0[0]-34,q0[1]-6,tp[0]-12,tp[1]+20,*tp); c.set_source_rgb(*hx(col)); c.set_line_width(wd); c.stroke()
+    leg(*lg(0),D); leg(*lg(2),D)
+    N=(Hd[0]-14,Hd[1]+16); line((R,S),104,INK); line((S,N),74,INK); line((R,S),88,F_); line((S,N),58,F_); line(((R[0]+6,R[1]+27),(S[0]-6,S[1]+27)),24,'F0CE9A'); line(((R[0]-6,R[1]-26),(S[0]-20,S[1]-26)),9,'E9BC84')
+    line((R,R),62,F_); leg(*lg(1),F_); leg(*lg(3),F_)
+    c.save(); c.translate(*Hd); c.rotate(-.12*mouth); hx_=0
+    if mouth>.05: c.move_to(20,24); c.line_to(74,26+26*mouth); c.line_to(30,46+16*mouth); c.close_path(); out(c,'8E2430',7)
+    ell(c,0,0,54,50); out(c,F_,8); ell(c,46,14,36,23); out(c,'FFF0D6',7); ell(c,40,8,24,18); fill(c,'FFF0D6'); ell(c,76,2,12,10); fill(c,INK); ell(c,73,-1,3.5,3); fill(c,'FFFFFF')
+    if mood=='sleep': c.move_to(8,-8); c.curve_to(14,0,26,0,32,-8); c.set_source_rgb(*hx(INK)); c.set_line_width(6); c.stroke()
+    else:
+        ell(c,20,-12,10,14 if mood!='alert' else 16); fill(c,INK); ell(c,23,-17,4,4.5); fill(c,'FFFFFF')
+        if mood!='happy': a_,b_=((-34,-44) if mood=='sad' else (-46,-32)); c.move_to(8,a_); c.line_to(34,b_); c.set_source_rgb(*hx(INK)); c.set_line_width(6); c.stroke()
+    if mood=='happy' and mouth<=.05: ell(c,50,40,9,15+3*math.sin(t*9)); out(c,'F08A7A',5)
+    if hold: c.save(); c.translate(66,30); hold(c); c.restore()
+    c.translate(-22,-26); c.rotate(.25-2.35*ear+.05*math.sin(t*2.5)); c.move_to(-16,-8); c.curve_to(-44,28,-30,74,-6,72); c.curve_to(18,66,20,20,16,-8); c.close_path(); out(c,'8F5A2E',7); c.restore()
+    line(((S[0]+4,S[1]-30),(S[0]+30,S[1]+4)),0.1,D); c.restore()
