@@ -1,7 +1,8 @@
 # Life Lens stickman videos: how to make one
 
 Original silent moral stories, 30-45 s, 1080x1920, 60 fps, English on-screen text only, no speech.
-Characters: `nabil` (red fez, orange vest, patient and kind) and `zaki` (straw hat, purple striped shirt, mocks first, learns later).
+Every video starts from ONE idea with ONE clear goal (what the viewer should feel or remember). The idea decides everything else.
+**Change everything between videos** (the user's rule, 28 December 2026): people, story shape, place, time of day, weather, colours, music and ending. No fixed heroes. Do not reuse a main character within 3 videos, or a place within 2.
 Never copy another page's story, characters or footage.
 
 ## Setup
@@ -31,3 +32,9 @@ Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, 
 - Hold a face 0.3-0.5 s after the event before changing mood, so the viewer can read it.
 - Slow push-in (`cam`) at the key moment only; `shake` for impacts only.
 - The first 2 seconds must already show the conflict or something odd. No slow intro.
+
+## People, places, story shapes
+- Ready people in `P`: nabil, zaki, mia, leo, grandpa, grandma, amira, boss, worker, chef, kid, lila, sam, king, student, skier, thief; plus `dog`. Make new ones for a story by adding to `P`: cut (dress, suit, hoodie, overall, apron, plain), hair (long, bun, curly, short, spiky, pigtails, scarf), hat (fez, straw, cap, beanie, hardhat, chef, crown, grad, none), beard, glasses, size (kid about .72), top, trim, shoe, skin, haircol.
+- Ready places: village (houses+land+grass), hot desert (st01 `hot`), cliff and flood (st02), home at night (st03), `city(c,t,night)`, `beach`, `snow`, `room(c,wall,floor,night)`, `forest`. Draw new ones when the idea needs it.
+- Story shapes, rotate them: the mocker learns; a kindness comes back; a wrong first impression; a choice and its price; a small habit over years; a funny mistake; a surprise twist; two lives side by side; a quiet, touching moment with no villain.
+- Change the music too: tempo, key and instrument feel. Funny, tense, warm and sad stories must not sound alike.

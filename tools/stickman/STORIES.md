@@ -2,10 +2,15 @@
 - [x] 01 The tree (stick-tree.mp4)
 - [x] 02 The stairs: Nabil stacks stones into steps, Zaki mocks; the flood comes and the steps save both. "Small steps still take you up." (stick-stairs.mp4, scheduled 2026-12-28 13:00 Casablanca, post 1190706620787145_122162178933359838)
 - [x] 03 The bread: Nabil shares bread with a stray dog, Zaki shoos it; at night the dog guards Nabil's door from a thief. "Kindness remembers." (stick-bread.mp4, scheduled 2026-12-28 20:00 Casablanca, post 1190706620787145_122162178981359838)
-- [ ] 04 The well: Nabil digs a little daily, Zaki naps; drought comes. "Dig before you are thirsty."
-- [ ] 05 The heavy box: Zaki walks past a struggling Nabil; later his cart is stuck and Nabil helps. "Help first."
-- [ ] 06 The lantern: Zaki laughs at a lantern carried in daylight; night falls on the mountain path. "Be ready before the dark."
-- [ ] 07 The race: Zaki sprints and sleeps; Nabil keeps walking, then turns back to wake him. "Steady wins, kind wins more."
-- [ ] 08 The bridge: Nabil repairs a bridge plank by plank, Zaki jumps over; his cart cannot cross. "Fix it for everyone."
-- [ ] 09 The two jars: Nabil drops a coin a day, Zaki spends; the storm breaks both roofs. "Little by little is a lot."
-- [ ] 10 The mirror: Zaki shouts at a cave and hears anger back; Nabil speaks kindly. "Life echoes you."
+- [ ] 04 The umbrella seat: rainy city night, SAM gives his dry bus-stop seat and umbrella to GRANDMA and gets soaked; next day at a job interview the owner's mother is her. Goal: respect everyone. "Be kind before you know who they are."
+- [ ] 05 The snow path: snowy mountain, GRANDPA clears the path every dawn, nobody notices; one morning he is ill and the whole village slips, so LEO picks up the shovel. Goal: gratitude. "Notice the quiet helpers."
+- [ ] 06 The sandcastle: beach, LILA's castle is washed away three times, each time she builds further back; KID who laughed joins her. Goal: failing teaches. "Start again, but smarter."
+- [ ] 07 Two phones at dinner: warm room at night, two families side by side; one stares at screens, one plays and laughs; a power cut turns both rooms the same. Goal: presence. "Look up. They are right there."
+- [ ] 08 The king's test: palace yard, KING puts a rock on the road; nobles walk around it, WORKER moves it and finds gold beneath. Goal: take responsibility. "Every obstacle hides something."
+- [ ] 09 The burnt cake: funny kitchen, CHEF shouts at KID for a burnt cake, then burns his own; KID brings him a slice of the old one. Goal: patience with beginners. "You were a beginner too."
+- [ ] 10 The loud cave: forest, LEO shouts "hate" at a cave and it shouts back; MIA whispers "friend". Goal: words return. "Life echoes you."
+- [ ] 11 The empty lift: office tower, BOSS shuts the lift on WORKER; the lift gets stuck and only WORKER can fix it. Goal: humility. "Never close a door you may need."
+- [ ] 12 The old photo: quiet, touching; GRANDMA waits by the window each day, STUDENT is too busy to call; a found photo sends him running through the snow. Goal: family. "Call them today."
+- [ ] 13 The lantern: mountain path at dusk, SKIER laughs at AMIRA's lantern in daylight, then night and fog fall. Goal: prepare. "Be ready before the dark."
+- [ ] 14 One coin a day: split screen over ten years, SAM saves one coin, LEO buys one toy a day; a storm breaks both roofs. Goal: small habits. "Little by little is a lot."
+- [ ] 15 The wrong thief: market, everyone blames KID for missing apples; the real thief is a small monkey feeding its baby. Goal: do not judge. "Look twice, judge once."

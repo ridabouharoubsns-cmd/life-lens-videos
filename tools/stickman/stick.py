@@ -15,21 +15,64 @@ def out(c,col,w=8):
     c.set_line_join(1); c.set_source_rgb(*hx(INK)); c.set_line_width(w); c.stroke()
 P={'nabil':dict(top='E8A33D',hat='fez',shoe='C2452D',skin='F9E2BE'),'zaki':dict(top='8A5BB5',hat='straw',shoe='2F8F83',skin='E9BD8E'),
    'thief':dict(top='566079',hat='cap',shoe='3A3A4C',skin='E3C39B',mask=1)}
+# ---- looks: mix cut + hair + hat + beard + glasses + size + colours for new people
+def _dress(c,k): c.move_to(-34,-70); c.line_to(34,-70); c.curve_to(56,-10,72,40,84,74); c.line_to(-84,74); c.curve_to(-72,40,-56,-10,-34,-70); c.close_path(); out(c,k['top']); c.rectangle(-36,-78,72,16); out(c,k.get('trim','FFF3D6'),5)
+def _suit(c,k): c.move_to(-20,-170); c.line_to(20,-170); c.line_to(0,-96); c.close_path(); out(c,'FFFFFF',5); c.move_to(-7,-164); c.line_to(7,-164); c.line_to(9,-108); c.line_to(0,-94); c.line_to(-9,-108); c.close_path(); fill(c,k.get('trim','C2452D')); [(ell(c,0,q,5,5),fill(c,INK)) for q in(-70,-40)]
+def _hood(c,k): c.move_to(-24,-172); c.curve_to(-20,-140,20,-140,24,-172); c.set_source_rgb(*hx(k.get('trim','FFF3D6'))); c.set_line_width(12); c.stroke(); rr(c,-26,-62,52,40,12); out(c,k.get('trim','FFF3D6'),5)
+def _overall(c,k): c.rectangle(-30,-112,60,122); out(c,k.get('trim','3F6FA8'),6); [(c.move_to(q*24,-112),c.line_to(q*20,-168),c.set_source_rgb(*hx(k.get('trim','3F6FA8'))),c.set_line_width(12),c.stroke()) for q in(-1,1)]
+def _apron(c,k): rr(c,-30,-120,60,140,14); out(c,k.get('trim','FFFFFF'),6)
+CUT=dict(dress=_dress,suit=_suit,hoodie=_hood,overall=_overall,apron=_apron,plain=lambda c,k:None)
+def _hc(k): return k.get('haircol','3A2620')
+def _long(c,k,t): w=7*math.sin(t*2.2); c.move_to(-92,-20); c.curve_to(-110,-130,110,-130,94,-20); c.curve_to(110,60,100+w,130,70+w,150); c.line_to(-104+w,150); c.curve_to(-120,90,-100,40,-92,-20); out(c,_hc(k),8)
+def _fringe(c,k,t): c.move_to(-90,-14); c.curve_to(-96,-116,96,-116,92,-16); c.curve_to(70,-62,20,-58,-8,-70); c.curve_to(-40,-44,-74,-44,-90,-14); out(c,_hc(k),7)
+def _bunb(c,k,t): ell(c,-34,-104,36,34); out(c,_hc(k),7)
+def _curlb(c,k,t): [(ell(c,104*math.cos(a),-14+92*math.sin(a),36,36),out(c,_hc(k),7)) for a in[math.pi*(.92+.29*i) for i in range(5)]]
+def _curlf(c,k,t): [(ell(c,-62+31*i,-66-14*math.sin(i*math.pi/4),25,24),fill(c,_hc(k))) for i in range(5)]
+def _short(c,k,t): c.move_to(-91,-10); c.curve_to(-104,-124,60,-140,92,-34); c.curve_to(60,-66,0,-52,-44,-58); c.curve_to(-70,-50,-78,-30,-91,-10); out(c,_hc(k),7)
+def _spike(c,k,t): c.move_to(-88,-22); [c.line_to(-80+i*20,(-122 if i%2 else -78)) for i in range(9)]; c.line_to(88,-24); c.curve_to(50,-62,-50,-62,-88,-22); out(c,_hc(k),7)
+def _tails(c,k,t): [(c.save(),c.translate(q*96,-10),c.rotate(q*(-.35+.12*math.sin(t*4))),ell(c,0,52,24,56),out(c,_hc(k),7),ell(c,0,0,13,13),out(c,k.get('trim','E2574C'),5),c.restore()) for q in(-1,1)]
+def _veilb(c,k,t): c.move_to(-104,0); c.curve_to(-112,-128,112,-128,106,0); c.curve_to(110,70,84,120,60,132); c.line_to(-76,132); c.curve_to(-104,100,-108,50,-104,0); out(c,_hc(k),8)
+def _veilf(c,k,t): c.move_to(-96,10); c.curve_to(-104,-112,104,-112,96,10); c.curve_to(84,-58,40,-70,8,-70); c.curve_to(-40,-70,-80,-54,-96,10); out(c,_hc(k),6)
+HAIR=dict(long=(_long,_fringe),bun=(_bunb,_fringe),curly=(_curlb,_curlf),short=(None,_short),spiky=(None,_spike),pigtails=(_tails,_fringe),scarf=(_veilb,_veilf))
+HAIR={a:((b[0] or (lambda c,k,t:None)),b[1]) for a,b in HAIR.items()}
+def _beanie(c,k,t): c.move_to(-88,-30); c.curve_to(-92,-140,92,-140,88,-30); c.close_path(); out(c,k.get('hatcol','C2452D'),8); rr(c,-96,-50,192,30,14); out(c,'FFF3D6',7); ell(c,0,-118,20,20); out(c,'FFF3D6',6)
+def _hard(c,k,t): c.move_to(-82,-40); c.curve_to(-80,-132,80,-132,82,-40); c.close_path(); out(c,k.get('hatcol','F5B82E'),8); rr(c,-100,-52,208,22,11); out(c,k.get('hatcol','F5B82E'),7)
+def _chef(c,k,t): [(ell(c,q,-122,38,34),out(c,'FFFFFF',7)) for q in(-40,40,0)]; c.rectangle(-52,-112,104,54); out(c,'FFFFFF',7)
+def _crown(c,k,t): c.move_to(-60,-62); c.line_to(-66,-124); c.line_to(-32,-94); c.line_to(0,-134); c.line_to(32,-94); c.line_to(66,-124); c.line_to(60,-62); c.close_path(); out(c,'F5C83A',7)
+def _grad(c,k,t): c.rectangle(-52,-96,104,44); out(c,'2B2F4A',7); c.move_to(-104,-96); c.line_to(0,-132); c.line_to(104,-96); c.line_to(0,-62); c.close_path(); out(c,'2B2F4A',7); c.move_to(0,-98); c.line_to(76,-84); c.line_to(76,-40); c.set_source_rgb(*hx('F5C83A')); c.set_line_width(6); c.stroke()
+HAT=dict(beanie=_beanie,hardhat=_hard,chef=_chef,crown=_crown,grad=_grad,none=lambda c,k,t:None)
+P.update(
+ mia=dict(top='E2574C',cut='dress',hair='long',haircol='2B1B1A',hat='none',shoe='F5C83A',skin='F3CBA0'),
+ leo=dict(top='3F8FC9',cut='hoodie',hair='spiky',haircol='7A4A24',hat='none',shoe='E2574C',skin='F9DEC0'),
+ grandpa=dict(top='7A8F5A',cut='plain',beard='F1F1F1',hair='short',haircol='E4E4E4',hat='none',glasses=1,shoe='6B4A33',skin='F0C9A2'),
+ grandma=dict(top='A56BB0',cut='dress',hair='bun',haircol='DADADA',hat='none',glasses=1,shoe='6B4A33',skin='F3D0AE',size=.94),
+ amira=dict(top='2F8F83',cut='dress',hair='scarf',haircol='F2A0B5',hat='none',shoe='7A3B5A',skin='E9BD8E'),
+ boss=dict(top='2F3B57',cut='suit',hair='short',haircol='1E1A1C',hat='none',shoe='1E1A1C',skin='F3CBA0',size=1.06),
+ worker=dict(top='F2F2E8',cut='overall',trim='3F6FA8',hat='hardhat',shoe='8A5A38',skin='C98F62',beard='3A2620'),
+ chef=dict(top='FFFFFF',cut='apron',trim='E2574C',hat='chef',shoe='2B2F4A',skin='F3CBA0'),
+ kid=dict(top='F5B82E',cut='plain',hair='curly',haircol='2B1B1A',hat='none',shoe='3F8FC9',skin='A86F45',size=.72),
+ lila=dict(top='F28BB0',cut='dress',hair='pigtails',haircol='B5622B',hat='none',shoe='8A5BB5',skin='F9DEC0',size=.72),
+ sam=dict(top='4FA66A',cut='hoodie',hair='curly',haircol='1E1614',hat='none',shoe='F2F2E8',skin='8A5A3A'),
+ king=dict(top='B5303A',cut='suit',trim='F5C83A',beard='8A5A38',hair='short',haircol='8A5A38',hat='crown',shoe='6B2A2A',skin='F3CBA0',size=1.05),
+ student=dict(top='5B74C9',cut='plain',hair='short',haircol='3A2620',hat='grad',glasses=1,shoe='1E1A1C',skin='E9BD8E'),
+ skier=dict(top='E8803A',cut='hoodie',hat='beanie',hatcol='3F6FA8',shoe='3F6FA8',skin='F9DEC0'))
 def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,120),lean=0,tilt=0,mood='smile',t=0,look=0,hold=None):
     """x,y = ground point; feet from ground point; hands from the shoulder"""
-    k=P[who]; br=math.sin(t*2.6+len(who)); hip+=2.5*br; lh=(lh[0],lh[1]+3*br); rh=(rh[0],rh[1]+3*br); tilt+=.025*math.sin(t*1.7+len(who)); c.save(); c.translate(x,y); c.save(); c.scale(s,s); [(ell(c,10,5,130-14*i,19-3*i),fill(c,'1A1030',.075)) for i in range(4)]; c.restore(); c.scale(s*face,s)
+    k=P[who]; br=math.sin(t*2.6+len(who)); hip+=2.5*br; lh=(lh[0],lh[1]+3*br); rh=(rh[0],rh[1]+3*br); tilt+=.025*math.sin(t*1.7+len(who)); s*=k.get('size',1); c.save(); c.translate(x,y); c.save(); c.scale(s,s); [(ell(c,10,5,130-14*i,19-3*i),fill(c,'1A1030',.075)) for i in range(4)]; c.restore(); c.scale(s*face,s)
     hp=(0,-hip); sh=(hp[0]+165*math.sin(lean),hp[1]-165*math.cos(lean)); bd=-1
     limb(c,(hp[0]-8,hp[1]),lf,bd,20,112,k['shoe'])
     A=lambda h:(sh[0]+h[0],sh[1]+22+h[1])
     b1=limb(c,A((-6,0)),A(lh),1,18,86,None,1)
     limb(c,(hp[0]+8,hp[1]),rf,bd,20,112,k['shoe'])
     c.save(); c.translate(*hp); c.rotate(lean); c.move_to(-46,14); c.curve_to(-50,-70,-44,-140,-26,-172); c.line_to(26,-172); c.curve_to(44,-140,50,-70,46,14); c.close_path(); out(c,k['top'])
-    c.set_source_rgba(*hx('FFF3D6'),.85); c.set_line_width(6)
+    cut=k.get('cut')
+    if cut in CUT: CUT[cut](c,k)
+    c.set_source_rgba(*hx('FFF3D6'),0 if cut in CUT else .85); c.set_line_width(6)
     if who=='nabil': c.move_to(0,-165); c.line_to(0,8); c.stroke()
     else:
         for q in(-120,-80,-40): c.move_to(-44,q); c.line_to(44,q); c.stroke()
     c.restore()
-    c.save(); c.translate(sh[0]+14*math.sin(lean),sh[1]-88); c.rotate(tilt+lean*.5); ell(c,0,0,92,86); out(c,k['skin'],9); ell(c,-34,-30,30,20); fill(c,'FFFFFF',.35)
+    c.save(); c.translate(sh[0]+14*math.sin(lean),sh[1]-88); c.rotate(tilt+lean*.5); HAIR.get(k.get('hair'),(None,))[0] and HAIR[k['hair']][0](c,k,t); ell(c,0,0,92,86); out(c,k['skin'],9); ell(c,-34,-30,30,20); fill(c,'FFFFFF',.35)
     lx=16+look*20
     if k.get('mask'):
         c.save(); ell(c,0,0,87,81); c.clip(); c.rectangle(-100,-34,200,50); fill(c,'2E2A3A'); c.restore()
@@ -59,9 +102,14 @@ def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,12
         ell(c,lx,34,20,15); out(c,'8E2430',6); rr(c,lx-10,36,20,32+4*math.sin(t*8),10); out(c,'F08A7A',5)
         for i in range(4):
             z=(t*.8+i*.27)%1; ell(c,-74+i*48,-40+100*z,7,11); fill(c,'63BDEB',1-z*.6)
-    if k['hat']=='fez': c.move_to(-46,-66); c.line_to(-34,-134); c.line_to(34,-134); c.line_to(46,-66); c.curve_to(20,-80,-20,-80,-46,-66); out(c,'C2452D',8); c.move_to(0,-134); c.line_to(-30-6*math.sin(t*4),-120); c.line_to(-40-9*math.sin(t*4),-88); c.set_source_rgb(*hx(INK)); c.set_line_width(5); c.stroke()
+    if k.get('hair') in HAIR and HAIR[k['hair']][1]: HAIR[k['hair']][1](c,k,t)
+    if k.get('beard'): c.move_to(-62,34); c.curve_to(-50,130,64,140,86,22); c.curve_to(60,62,-20,66,-62,34); out(c,k['beard'],6)
+    if k.get('glasses'):
+        c.set_source_rgb(*hx(INK)); c.set_line_width(5); [(ell(c,lx+q*30,-8,23,23),c.stroke()) for q in(-1,1)]; c.move_to(lx-7,-8); c.line_to(lx+7,-8); c.stroke()
+    if k['hat'] in HAT: HAT[k['hat']](c,k,t)
+    elif k['hat']=='fez': c.move_to(-46,-66); c.line_to(-34,-134); c.line_to(34,-134); c.line_to(46,-66); c.curve_to(20,-80,-20,-80,-46,-66); out(c,'C2452D',8); c.move_to(0,-134); c.line_to(-30-6*math.sin(t*4),-120); c.line_to(-40-9*math.sin(t*4),-88); c.set_source_rgb(*hx(INK)); c.set_line_width(5); c.stroke()
     elif k['hat']=='cap': c.move_to(-84,-34); c.curve_to(-84,-128,84,-128,84,-34); c.curve_to(40,-52,-40,-52,-84,-34); out(c,'2E2A3A',8)
-    else: ell(c,0,-60,122,22); out(c,'EBCB7A',8); c.move_to(-54,-64); c.curve_to(-50,-142,50,-142,54,-64); c.close_path(); out(c,'EBCB7A',8); c.move_to(-54,-74); c.line_to(54,-74); c.set_source_rgb(*hx('2F8F83')); c.set_line_width(13); c.stroke()
+    elif k['hat']=='straw': ell(c,0,-60,122,22); out(c,'EBCB7A',8); c.move_to(-54,-64); c.curve_to(-50,-142,50,-142,54,-64); c.close_path(); out(c,'EBCB7A',8); c.move_to(-54,-74); c.line_to(54,-74); c.set_source_rgb(*hx('2F8F83')); c.set_line_width(13); c.stroke()
     c.restore()
     h2=A(rh); 
     if hold: e,h3=ik(A((6,0)),h2,86,86,1); c.save(); c.translate(*h3); hold(c); c.restore()
@@ -290,3 +338,29 @@ def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=
     if hold: c.save(); c.translate(66,30); hold(c); c.restore()
     c.translate(-22,-26); c.rotate(.25-2.35*ear+.05*math.sin(t*2.5)); c.move_to(-16,-8); c.curve_to(-44,28,-30,74,-6,72); c.curve_to(18,66,20,20,16,-8); c.close_path(); out(c,'8F5A2E',7); c.restore()
     line(((S[0]+4,S[1]-30),(S[0]+30,S[1]+4)),0.1,D); c.restore()
+
+# ---- more places (each fills the frame; people stand near GY)
+def city(c,t,night=0):
+    sky(c,*(('141A3C','3E4E86') if night else ('7EC4EA','F6E7CF'))); (moon(c,840,300,70),stars(c,t)) if night else sun(c,860,300,74,t)
+    q=random.Random(4)
+    for L,col in((0,'2A3560' if night else 'A9BFD0'),(1,'1D2547' if night else '7C95AC')):
+        x=-40
+        while x<1100:
+            w,h=q.randint(110,190),q.randint(300,680)-L*140; c.rectangle(x,1410-h,w,h+10); fill(c,col)
+            for a in range(int(w//44)):
+                for b in range(int(h//64)): c.rectangle(x+16+a*42,1430-h+b*62,20,30); fill(c,('FFD777' if q.random()<.45 else col) if night else 'DCEAF2',.9)
+            x+=w+12
+    c.rectangle(-40,1400,1200,90); fill(c,'5A6072' if night else 'C9C4BC'); c.rectangle(-40,1484,1200,600); fill(c,'2B2E3E' if night else '6E7280')
+    for i in range(7): c.rectangle(i*200-60,1770,110,14); fill(c,'F5E9C8',.8)
+def beach(c,t):
+    sky(c,'4FB6E8','FCE9C9'); sun(c,220,330,84,t); cloud(c,(t*12+500)%1300-100,420,1); c.rectangle(-20,1060,1140,420); fill(c,'2F8FC2')
+    for i in range(6): y=1090+i*58; c.move_to(-30,y); [c.line_to(x,y+8*math.sin(x*.02+t*2+i)) for x in range(-30,1120,24)]; c.set_source_rgba(1,1,1,.35); c.set_line_width(6); c.stroke()
+    c.move_to(-30,2000); [c.line_to(x,1420+16*math.sin(x*.012+t*.8)) for x in range(-30,1130,24)]; c.line_to(1120,2000); c.close_path(); fill(c,'F2D9A0')
+def snow(c,t,falling=1):
+    sky(c,'9CC4E4','EEF5FA')
+    for a,b,h in((-100,620,820),(420,1200,960),(200,840,620)): c.move_to(a,1420); c.line_to((a+b)/2,1420-h); c.line_to(b,1420); c.close_path(); fill(c,'8AA5C0'); m=(a+b)/2; y=1420-h; c.move_to(m,y); c.line_to(m+(b-m)*.32,y+h*.32); c.line_to(m+30,y+h*.24); c.line_to(m-20,y+h*.34); c.line_to(m-(m-a)*.3,y+h*.3); c.close_path(); fill(c,'FFFFFF')
+    p=C.LinearGradient(0,1400,0,1920); p.add_color_stop_rgb(0,1,1,1); p.add_color_stop_rgb(1,.78,.87,.95); c.move_to(-20,1420); c.curve_to(300,1360,700,1450,1100,1390); c.line_to(1100,2000); c.line_to(-20,2000); c.close_path(); c.set_source(p); c.fill(); falling and fall(c,t,('FFFFFF',),60,170,9)
+def room(c,wall='F3DDB8',floor='B57E4E',night=0):
+    sky(c,wall,wall); c.rectangle(-20,1420,1140,600); fill(c,floor); [(c.rectangle(-20,1420+i*84,1140,5),fill(c,'000000',.12)) for i in range(7)]; c.rectangle(-20,1392,1140,30); fill(c,'FFFFFF',.7)
+    c.rectangle(640,560,320,380); out(c,'1B2550' if night else '9AD3F0',16); c.move_to(800,560); c.line_to(800,940); c.move_to(640,750); c.line_to(960,750); c.set_source_rgb(*hx(INK)); c.set_line_width(10); c.stroke(); night and (c.set_source_rgba(.05,.07,.25,.35),c.paint())
+def forest(c,t): sky(c,'8FCFC2','E9F5D8'); [tree(c,x,1430,z,t+i,0,'g',0) for i,(x,z) in enumerate(((60,.8),(330,.62),(620,.86),(900,.68),(1060,.9)))]; c.rectangle(-20,1410,1140,600); fill(c,'5E9A4A'); grass(c,'3F7D3A',t)
