@@ -179,3 +179,23 @@ def hd(SH,audio,out_,only=None,fps=60,X=.32):
     p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {fps} -i - -i a.wav -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest tmp.mp4'.split(),stdin=subprocess.PIPE)
     for i in range(round(T*fps)): p.stdin.write(fr(i/fps).tobytes())
     p.stdin.close(); assert p.wait()==0; os.rename('tmp.mp4',out_)
+# ---- natural motion helpers (u = seconds since the move starts, d = its length)
+def ein(u,d): k=cl(u/d); return k*k*k                       # speeds up: falling, starting to run
+def eout(u,d): k=1-cl(u/d); return 1-k*k*k                  # slows down: arriving, reaching
+def back(u,d,s=1.7): k=cl(u/d)-1; return k*k*((s+1)*k+s)+1  # goes a little past the end, then settles
+def spring(u,d,n=2.5): k=cl(u/d); return 1 if k>=1 else 1-math.exp(-5*k)*math.cos(2*math.pi*n*k)
+def bounce(u,d):
+    k=cl(u/d)
+    for a,b in((1/2.75,0),(2/2.75,1.5),(2.5/2.75,2.25),(1.01,2.625)):
+        if k<a: k-=b/2.75; return 7.5625*k*k+(0,.75,.9375,.984375)[(0,1.5,2.25,2.625).index(b)]
+    return 1
+def antic(u,d,a=.18): k=cl(u/d); return -a*math.sin(math.pi*k/.3) if k<.3 else back(k-.3,.7)  # small move the other way first
+def jump(u,d,h):
+    """returns (height above ground, hip change): crouch, leap, land heavy, recover"""
+    k=cl(u/d)
+    if k<.2: return 0,-55*ez(k/.2)
+    if k<.75: q=(k-.2)/.55; return h*4*q*(1-q),18*math.sin(math.pi*q)
+    return 0,-48*math.sin(math.pi*(k-.75)/.25)
+def lag(f,u,s=.08): return f(max(0,u-s))                    # hands and head follow the body a moment later
+def cam(c,u,d,z0=1,z1=1.12,x=540,y=1350): z=z0+(z1-z0)*ez(u/d); c.translate(x,y); c.scale(z,z); c.translate(-x,-y)
+def shake(c,u,a=16): e=a*math.exp(-6*u) if u>=0 else 0; c.translate(e*math.sin(u*70),e*math.cos(u*55))

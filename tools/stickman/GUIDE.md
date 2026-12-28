@@ -18,3 +18,12 @@ Never copy another page's story, characters or footage.
 3. Render, check length and sound level, look at 3-4 stills from the final file.
 4. Save as `videos/stick-<name>.mp4` with a new name each time, mark the story done with the date and post id, commit and push to main.
 5. Public link: https://raw.githubusercontent.com/ridabouharoubsns-cmd/life-lens-videos/main/videos/<file>
+
+## Natural motion (use in every new video)
+Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, lag, cam, shake.
+- Nothing moves at constant speed except walking, clouds and rain. Reaching and stopping: `eout` or `back`. Falling: `ein`, then `bounce`.
+- Before a big action, a small move the other way (`antic`, or the crouch in `jump`). After landing, the hips sink, then recover.
+- Hands, head and hat follow the body about 0.08 s later (`lag`).
+- Hold a face 0.3-0.5 s after the event before changing mood, so the viewer can read it.
+- Slow push-in (`cam`) at the key moment only; `shake` for impacts only.
+- The first 2 seconds must already show the conflict or something odd. No slow intro.
