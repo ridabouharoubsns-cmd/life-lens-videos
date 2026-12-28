@@ -25,6 +25,7 @@ Never copy another page's story, characters or footage.
 ## Natural motion (use in every new video)
 Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, lag, cam, shake.
 - Nothing moves at constant speed except walking, clouds and rain. Reaching and stopping: `eout` or `back`. Falling: `ein`, then `bounce`.
+- After scheduling, `list_scheduled_posts` can stay empty for 2-3 minutes while Facebook processes the video: wait and list again, do not post twice.
 - Before a big action, a small move the other way (`antic`, or the crouch in `jump`). After landing, the hips sink, then recover.
 - Hands, head and hat follow the body about 0.08 s later (`lag`).
 - Hold a face 0.3-0.5 s after the event before changing mood, so the viewer can read it.

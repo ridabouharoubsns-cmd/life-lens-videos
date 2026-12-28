@@ -1,7 +1,7 @@
 # Stories
 - [x] 01 The tree (stick-tree.mp4)
-- [ ] 02 The stairs: Nabil stacks stones into steps, Zaki mocks; the flood comes and the steps save both. "Small steps still take you up."
-- [ ] 03 The bread: Nabil shares bread with a stray dog, Zaki shoos it; at night the dog guards Nabil's door from a thief. "Kindness remembers."
+- [x] 02 The stairs: Nabil stacks stones into steps, Zaki mocks; the flood comes and the steps save both. "Small steps still take you up." (stick-stairs.mp4, scheduled 2026-12-28 13:00 Casablanca, post 1190706620787145_122162178933359838)
+- [x] 03 The bread: Nabil shares bread with a stray dog, Zaki shoos it; at night the dog guards Nabil's door from a thief. "Kindness remembers." (stick-bread.mp4, scheduled 2026-12-28 20:00 Casablanca, post 1190706620787145_122162178981359838)
 - [ ] 04 The well: Nabil digs a little daily, Zaki naps; drought comes. "Dig before you are thirsty."
 - [ ] 05 The heavy box: Zaki walks past a struggling Nabil; later his cart is stuck and Nabil helps. "Help first."
 - [ ] 06 The lantern: Zaki laughs at a lantern carried in daylight; night falls on the mountain path. "Be ready before the dark."
