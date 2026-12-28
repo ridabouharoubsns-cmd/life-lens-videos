@@ -557,3 +557,30 @@ def main(SH,audio,out_):
     for d,_ in SH: st.append(st[-1]+d)
     if sys.argv[1:2]==['test']: print([round(x,2) for x in st]); hd(SH,None,sys.argv[2],[float(x) for x in sys.argv[3:]] or [st[i]+SH[i][0]*k for i in range(len(SH)) for k in(.35,.8)])
     else: hd(SH,audio,out_)
+# ---- added with video 07: two families, a home at night, table things
+P.update(
+ adam=dict(top='4C7A9E',cut='plain',hair='short',haircol='5A3A22',hat='none',glasses=1,shoe='3A3A4C',skin='F3CBA0'),
+ nora=dict(top='B55A6E',cut='dress',hair='long',haircol='A5502B',hat='none',shoe='F2F2E8',skin='F9DEC0'),
+ tim=dict(top='F2C14E',cut='hoodie',trim='E2574C',hair='short',haircol='A5502B',hat='none',shoe='3F8FC9',skin='F9DEC0',size=.74),
+ hamid=dict(top='5E8C61',cut='plain',hair='curly',haircol='2B1B1A',beard='2B1B1A',hat='none',shoe='6B4A33',skin='C98F62',size=1.03),
+ salma=dict(top='7A5BA8',cut='dress',trim='F5C83A',hair='scarf',haircol='F0B27A',hat='none',shoe='7A3B5A',skin='D9A877'),
+ zoe=dict(top='EF7F5A',cut='dress',hair='pigtails',haircol='2B1B1A',trim='F5C83A',hat='none',shoe='3FA0A8',skin='C98F62',size=.74))
+def phone(c,on=1): on and glow(c,0,-14,150,'8FC4FF',.5); rr(c,-20,-50,40,72,8); out(c,'20243A',6); rr(c,-14,-43,28,57,4); fill(c,'BFE2FF' if on else '12141F')
+def candle(c,x,y,t): glow(c,x,y-90,330,'FFCB6B',.55); rr(c,x-30,y-12,60,14,6); out(c,'C98A4E',5); rr(c,x-13,y-64,26,54,5); out(c,'FFF6E4',6); w=4*math.sin(t*9)+2*math.sin(t*23); c.move_to(x-11,y-72); c.curve_to(x-15,y-94,x-4+w,y-104,x+w,y-122); c.curve_to(x+8+w,y-104,x+15,y-92,x+11,y-72); c.close_path(); out(c,'FFB02E',4); ell(c,x,y-80,5,9); fill(c,'FFF3C4')
+def homewall(c,t,wall='E9C9A8',floor='A8744A',night=1,pic='3F8FC9'):
+    """dining room; people sit at GY, table with diningtable()"""
+    c.rectangle(-400,-600,1900,2100); fill(c,wall); q=random.Random(1)
+    for i in range(-3,12): c.rectangle(i*130,-600,44,2100); fill(c,'FFFFFF',.10)
+    c.rectangle(-400,1440,1900,900); fill(c,floor); [(c.rectangle(-400,1440+i*84,1900,5),fill(c,'000000',.12)) for i in range(7)]; c.rectangle(-400,1412,1900,30); fill(c,'FFF6E4')
+    c.rectangle(90,900,220,270); out(c,'1B2550' if night else '9AD3F0',14); [(ell(c,120+37*i%180,930+(i*71)%200,3,3),fill(c,'FFF6D8',.8)) for i in range(7)]; c.move_to(200,900); c.line_to(200,1170); c.move_to(90,1035); c.line_to(310,1035); stroke(c,INK,8)
+    c.move_to(64,884); c.curve_to(80,1000,70,1100,50,1200); c.line_to(112,1200); c.curve_to(128,1080,130,980,136,884); c.close_path(); out(c,pic,6); c.move_to(336,884); c.curve_to(320,1000,330,1100,350,1200); c.line_to(288,1200); c.curve_to(272,1080,270,980,264,884); c.close_path(); out(c,pic,6); rr(c,46,872,308,18,8); out(c,'8A5230',5)
+    c.rectangle(790,930,180,140); out(c,'FFF6E4',9); c.rectangle(806,946,148,108); fill(c,pic,.55); ell(c,850,1000,16,16); fill(c,'FFE27A'); c.move_to(806,1054); c.line_to(870,1000); c.line_to(954,1054); c.close_path(); fill(c,'5E8C61')
+def ceillamp(c,x,y,on,t=0): c.move_to(x,-600); c.line_to(x,y-60); stroke(c,INK,8); on and glow(c,x,y+40,520,'FFDF9A',.55*on); c.move_to(x-34,y-62); c.line_to(x+34,y-62); c.line_to(x+96,y); c.line_to(x-96,y); c.close_path(); out(c,'E2574C',7); ell(c,x,y+6,26,20); out(c,'FFF3B8' if on else '8A8F9C',5)
+def diningtable(c,x,y,w=440): [bar(c,x+q*w*.4,y,x+q*w*.4,y-130,16,'8A5230') for q in(-1,1)]; rr(c,x-w/2,y-156,w,30,10); out(c,'B5743F',7)
+def plate(c,x,y,food='E2A55A'): ell(c,x,y-26,34,22); fill(c,food); ell(c,x,y-26,34,22); stroke(c,INK,5); ell(c,x,y-8,52,11); out(c,'FFFFFF',5)
+def bunnyshadow(c,x,y,s,t):
+    """light circle on the wall with a hand-shadow rabbit"""
+    c.save(); c.translate(x,y); c.scale(s,s); ell(c,0,0,230,210); fill(c,'FFE9AE',.8); ell(c,0,0,230,210); c.clip(); hop=14*abs(math.sin(t*6)); c.translate(0,-hop); k='4A3550'
+    c.move_to(-120,260); c.curve_to(-120,90,-70,40,-20,40); c.line_to(70,60); c.curve_to(120,120,110,200,110,260); c.close_path(); fill(c,k); ell(c,40,20,78,58); fill(c,k)
+    for a,q in((-.35,-6),(.12,26)): c.save(); c.translate(q,-20); c.rotate(a+.22*math.sin(t*5+q)); ell(c,0,-70,19,76); fill(c,k); c.restore()
+    ell(c,62,6,9,9); fill(c,'FFE9AE'); c.restore()
