@@ -56,13 +56,14 @@ P.update(
  king=dict(top='B5303A',cut='suit',trim='F5C83A',beard='8A5A38',hair='short',haircol='8A5A38',hat='crown',shoe='6B2A2A',skin='F3CBA0',size=1.05),
  student=dict(top='5B74C9',cut='plain',hair='short',haircol='3A2620',hat='grad',glasses=1,shoe='1E1A1C',skin='E9BD8E'),
  skier=dict(top='E8803A',cut='hoodie',hat='beanie',hatcol='3F6FA8',shoe='3F6FA8',skin='F9DEC0'))
-def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,120),lean=0,tilt=0,mood='smile',t=0,look=0,hold=None):
-    """x,y = ground point; feet from ground point; hands from the shoulder"""
+def fig(c,who,x,y,s=1,face=1,hip=205,lf=(-34,0),rf=(34,0),lh=(-50,120),rh=(50,120),lean=0,tilt=0,mood='smile',t=0,look=0,hold=None,hold2=None):
+    """hold / hold2 = drawing in the front / back hand; x,y = ground point; feet from ground point; hands from the shoulder"""
     k=P[who]; br=math.sin(t*2.6+len(who)); hip+=2.5*br; lh=(lh[0],lh[1]+3*br); rh=(rh[0],rh[1]+3*br); tilt+=.025*math.sin(t*1.7+len(who)); s*=k.get('size',1); c.save(); c.translate(x,y); c.save(); c.scale(s,s); [(ell(c,10,5,130-14*i,19-3*i),fill(c,'1A1030',.075)) for i in range(4)]; c.restore(); c.scale(s*face,s)
     hp=(0,-hip); sh=(hp[0]+165*math.sin(lean),hp[1]-165*math.cos(lean)); bd=-1
     limb(c,(hp[0]-8,hp[1]),lf,bd,20,112,k['shoe'])
     A=lambda h:(sh[0]+h[0],sh[1]+22+h[1])
     b1=limb(c,A((-6,0)),A(lh),1,18,86,None,1)
+    if hold2: c.save(); c.translate(*b1); hold2(c); c.restore()
     limb(c,(hp[0]+8,hp[1]),rf,bd,20,112,k['shoe'])
     c.save(); c.translate(*hp); c.rotate(lean); c.move_to(-46,14); c.curve_to(-50,-70,-44,-140,-26,-172); c.line_to(26,-172); c.curve_to(44,-140,50,-70,46,14); c.close_path(); out(c,k['top'])
     cut=k.get('cut')
@@ -233,7 +234,7 @@ def hd(SH,audio,out_,only=None,fps=60,X=.32):
         if t>T-.4: f=cv2.convertScaleAbs(f,alpha=max(0,(T-t)/.4))
         return cv2.add(f,nz)
     if only:
-        im=[cv2.resize(fr(t),(432,768),interpolation=3) for t in only]; rows=[np.hstack(im[i:i+4]) for i in range(0,len(im),4)]; Image.fromarray(np.vstack(rows)).resize((1296,576*len(rows))).save(out_); return
+        im=[cv2.resize(fr(t),(432,768),interpolation=3) for t in only]; im+=[im[0]*0]*(-len(im)%4 if len(im)>4 else 0); rows=[np.hstack(im[i:i+4]) for i in range(0,len(im),4)]; Image.fromarray(np.vstack(rows)).resize((1296,576*len(rows))).save(out_); return
     au=audio(T,st); w=wave.open('a.wav','wb'); w.setparams((1,2,44100,0,'NONE','')); w.writeframes((au*32767).astype('<i2').tobytes()); w.close()
     p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {fps} -i - -i a.wav -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest tmp.mp4'.split(),stdin=subprocess.PIPE)
     for i in range(round(T*fps)): p.stdin.write(fr(i/fps).tobytes())
@@ -341,7 +342,7 @@ def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=
 
 # ---- more places (each fills the frame; people stand near GY)
 def city(c,t,night=0):
-    sky(c,*(('141A3C','3E4E86') if night else ('7EC4EA','F6E7CF'))); (moon(c,840,300,70),stars(c,t)) if night else sun(c,860,300,74,t)
+    sky(c,*(('141A3C','3E4E86') if night else ('7EC4EA','F6E7CF'))); (stars(c,t),moon(c,830,540,70)) if night else sun(c,860,500,74,t)
     q=random.Random(4)
     for L,col in((0,'2A3560' if night else 'A9BFD0'),(1,'1D2547' if night else '7C95AC')):
         x=-40
@@ -364,3 +365,195 @@ def room(c,wall='F3DDB8',floor='B57E4E',night=0):
     sky(c,wall,wall); c.rectangle(-20,1420,1140,600); fill(c,floor); [(c.rectangle(-20,1420+i*84,1140,5),fill(c,'000000',.12)) for i in range(7)]; c.rectangle(-20,1392,1140,30); fill(c,'FFFFFF',.7)
     c.rectangle(640,560,320,380); out(c,'1B2550' if night else '9AD3F0',16); c.move_to(800,560); c.line_to(800,940); c.move_to(640,750); c.line_to(960,750); c.set_source_rgb(*hx(INK)); c.set_line_width(10); c.stroke(); night and (c.set_source_rgba(.05,.07,.25,.35),c.paint())
 def forest(c,t): sky(c,'8FCFC2','E9F5D8'); [tree(c,x,1430,z,t+i,0,'g',0) for i,(x,z) in enumerate(((60,.8),(330,.62),(620,.86),(900,.68),(1060,.9)))]; c.rectangle(-20,1410,1140,600); fill(c,'5E9A4A'); grass(c,'3F7D3A',t)
+
+# ---- added with videos 04, 05, 06: people, helpers, places, props, instruments
+P.update(
+ vince=dict(top='6C7078',cut='suit',trim='3FA0A8',hair='short',haircol='C98A3A',hat='none',shoe='2B2F4A',skin='F9DEC0'),
+ samsuit=dict(top='2F5D8A',cut='suit',trim='E2574C',hair='curly',haircol='1E1614',hat='none',shoe='1E1A1C',skin='8A5A3A'),
+ noah=dict(top='3E5C8A',cut='hoodie',trim='E9D8B4',beard='F4F4F4',hat='beanie',hatcol='C2452D',shoe='5A3A28',skin='F0C9A2'),
+ baker=dict(top='D9A066',cut='apron',trim='FFFFFF',hat='chef',beard='5A3320',shoe='7A3B2A',skin='E9BD8E',size=1.03),
+ leo2=dict(top='3FA07A',cut='hoodie',trim='FFD24A',hair='spiky',haircol='B5622B',hat='none',shoe='E2574C',skin='F9DEC0',size=.84))
+L=lambda a,b,k:a+(b-a)*k
+def zm(c,z,x,y): c.translate(x,y); c.scale(z,z); c.translate(-x,-y)
+def go(x0,x1,u,d,s=.9):
+    """walk from x0 to x1 in d seconds without sliding feet: returns x and the lf/rf dict for fig"""
+    k=cl(u/d); x=L(x0,x1,k); a=ez(u/.15)*ez((d-u)/.25); p=abs(x-x0)/(46*s); g=lambda q,r:(L(r,46*math.sin(q),a),-max(0,28*math.cos(q))*a); return x,dict(lf=g(p,-34),rf=g(p+math.pi,34))
+def stroke(c,col,w): c.set_line_cap(1); c.set_line_join(1); c.set_source_rgb(*hx(col)); c.set_line_width(w); c.stroke()
+def bar(c,x0,y0,x1,y1,w,col): c.move_to(x0,y0); c.line_to(x1,y1); stroke(c,INK,w+8); c.move_to(x0,y0); c.line_to(x1,y1); stroke(c,col,w)
+def tint(c,h,a): c.set_source_rgba(*hx(h),a); c.paint()
+def think(c,x,y,r,u,f,tx,ty):
+    """round thought picture; f(c) draws a normal 1080x1920 scene; tx,ty = the head it belongs to"""
+    k=back(u,.45)
+    if u<=0 or k<.03: return
+    for i,q in enumerate((.18,.36,.52)): ell(c,L(tx,x,q),L(ty,y,q),(11+7*i)*k,(11+7*i)*k); out(c,'FFFFFF',6)
+    c.save(); c.translate(x,y); c.scale(k,k); ell(c,0,0,r+16,r+16); out(c,'FFFFFF',8); ell(c,0,0,r,r); c.clip(); z=r/330; c.scale(z,z); c.translate(-540,-1400); f(c); c.restore()
+def umbrella(c,col='E2574C',op=1,r=165,h=265):
+    """grip at 0,0; op 0 folded, 1 open (leans back over the holder: hold it with the hand about 125 forward)"""
+    if op==1: c.rotate(-.2)
+    c.move_to(0,-h); c.line_to(0,34); c.curve_to(0,62,-34,62,-32,34); stroke(c,INK,11)
+    w=L(20,r,op); y=-h+L(150,42,op); c.move_to(0,-h-26); c.line_to(0,-h); stroke(c,INK,9)
+    c.move_to(-w,y); c.curve_to(-w*.9,-h-60*op,w*.9,-h-60*op,w,y); n=4
+    for i in range(n): x=w-2*w*i/n; c.curve_to(x-w*.12,y-20*op,x-w*.38,y-20*op,x-2*w/n,y)
+    c.close_path(); out(c,col,8)
+    if op>.5:
+        for q in(-.5,0,.5): c.move_to(0,-h-8); c.curve_to(w*q*.9,-h-6,w*q*1.05,y-40,w*q,y-3); c.set_source_rgba(.1,.05,.1,.4); c.set_line_width(5); c.stroke()
+def rainy(c,t,dry=(),n=120):
+    """rain that stays out from under umbrellas: dry = [(x,y,half width)]"""
+    c.save(); c.set_fill_rule(1); c.rectangle(-600,-600,2400,3400)
+    for x,y,w in dry: c.move_to(x-w,y); c.curve_to(x-w,y-70,x+w,y-70,x+w,y); c.line_to(x+w*.8,1640); c.line_to(x-w*1.1,1640); c.close_path()
+    c.clip(); rain(c,t,n); c.restore(); c.set_fill_rule(0)
+    for x,y,w in dry:
+        for i in range(7): z=(t*3+i*.37)%1; q=-1+2*((i*.618)%1); ell(c,x+q*w*.9,y-75+45*q*q-26*z,5,4); fill(c,'DDF1FF',.9*(1-z))
+def lamp(c,x,y,on=1):
+    if on: glow(c,x+70,y-640,330,'FFD98A',.5); c.move_to(x+40,y-640); c.line_to(x+100,y-640); c.line_to(x+300,y); c.line_to(x-160,y); c.close_path(); c.set_source_rgba(1,.87,.55,.13); c.fill()
+    bar(c,x,y,x,y-660,14,'46506A'); c.move_to(x,y-650); c.curve_to(x,y-700,x+60,y-700,x+70,y-668); stroke(c,INK,20); c.move_to(x+30,y-640); c.line_to(x+48,y-676); c.line_to(x+92,y-676); c.line_to(x+110,y-640); c.close_path(); out(c,'FFE39A' if on else 'D8DDE4',7); rr(c,x-24,y-26,48,28,8); out(c,'46506A',7)
+def street(c,t,m='night'):
+    """city with a pavement people stand on (GY) and a road in front. m: night | day | dusk"""
+    c.save(); city(c,t,m=='night')
+    if m=='dusk': tint(c,'E8804A',.28)
+    pv,ed,rd=dict(night=('59617F','8890AE','262A3E'),day=('D9D2C4','F3EDE0','6E7280'),dusk=('A08C8C','CDB8AE','4E4A5E'))[m]
+    c.rectangle(-400,1396,1900,290); fill(c,pv)
+    for i in range(14): x=-300+i*140; c.move_to(x+60,1396); c.line_to(x-20,1660); c.set_source_rgba(0,0,0,.16); c.set_line_width(5); c.stroke()
+    c.rectangle(-400,1500,1900,5); fill(c,'000000',.14); c.rectangle(-400,1660,1900,34); fill(c,ed); c.rectangle(-400,1694,1900,800); fill(c,rd); [(c.rectangle(-300+i*260,1838,150,16),fill(c,'F5E9C8',.75)) for i in range(8)]
+    c.restore()
+def puddle(c,x,y,w,t): ell(c,x,y,w,w*.17); fill(c,'8FB6E0',.6); ell(c,x-w*.2,y-3,w*.45,w*.05); fill(c,'FFFFFF',.35)
+def bench(c,x,y,w=250): [bar(c,x+q*w*.36,y,x+q*w*.36,y-66,14,'46506A') for q in(-1,1)]; rr(c,x-w/2,y-164,w,34,10); out(c,'B5743F',7); [bar(c,x+q*w*.36,y-80,x+q*w*.36,y-134,8,'46506A') for q in(-1,1)]; rr(c,x-w/2-8,y-84,w+16,26,10); out(c,'C98A4E',7)
+def busstop(c,x,y): bar(c,x,y,x,y-520,12,'8890AE'); rr(c,x-66,y-620,132,132,24); out(c,'2F6FC0',8); text(c,'BUS',52,x,y-612,'FFFFFF',1,900,ltr=True)
+def car(c,x,y,t,col='F0B93A'):
+    glow(c,x-250,y-90,200,'FFF0B0',.6); c.move_to(x-230,y-40); c.curve_to(x-240,y-130,x-190,y-140,x-120,y-146); c.curve_to(x-80,y-236,x-70,y-240,x-30,y-240); c.line_to(x+50,y-240); c.curve_to(x+90,y-240,x+100,y-230,x+130,y-146); c.curve_to(x+220,y-140,x+232,y-110,x+226,y-40); c.close_path(); out(c,col,9)
+    c.move_to(x-92,y-146); c.curve_to(x-64,y-214,x-20,y-214,x-6,y-214); c.line_to(x-6,y-146); c.close_path(); out(c,'BFE3F2',6); c.move_to(x+12,y-214); c.curve_to(x+64,y-214,x+80,y-196,x+100,y-146); c.line_to(x+12,y-146); c.close_path(); out(c,'BFE3F2',6); ell(c,x-218,y-96,16,18); out(c,'FFF3B8',6)
+    for q in(-130,130):
+        ell(c,x+q,y-34,46,46); out(c,'2B2B33',8); c.save(); c.translate(x+q,y-34); c.rotate(-t*14); ell(c,0,0,22,22); out(c,'CDD3DA',5); bar(c,-14,0,14,0,3,'8A929C'); c.restore()
+def splash(c,x,y,u,s=1,d=.9,n=22,col='9FD0F2'):
+    if 0<u<d:
+        r=random.Random(3)
+        for i in range(n): vx=r.uniform(-260,260); vy=r.uniform(500,1050); ell(c,x+vx*u*s,y-(vy*u-1500*u*u)*s,r.uniform(8,20)*s*(1-u/d*.5),r.uniform(9,22)*s*(1-u/d*.5)); fill(c,col,.9)
+def paper(c,wet=0,s=1):
+    c.save(); c.scale(s,s); c.rotate(-.1); c.move_to(-34,-92); c.line_to(34,-92+6*wet); c.line_to(36-10*wet,0); c.line_to(0,4+14*wet); c.line_to(-36+6*wet,-2); c.close_path(); out(c,'FFFFFF' if not wet else 'CFE0EA',6); c.save(); c.get_matrix().as_tuple()[0]<0 and c.scale(-1,1); text(c,'CV',34,0,-100,'2F5D8A',1,900,ltr=True); c.restore()
+    for i in range(3): bar(c,-20,-38+13*i,20-8*(i%2),-38+13*i+3*wet*(i%2),0,'888888') if 0 else (c.move_to(-20,-38+13*i),c.line_to(20-8*(i%2),-38+13*i+5*wet*(i%2)),stroke(c,'8A96A4',4))
+    c.restore()
+def door(c,x,y,op=0,w=210,h=470,col='A86A3E',sign=None):
+    rr(c,x-w/2-18,y-h-18,w+36,h+18,8); out(c,'FFF6E4',7); c.rectangle(x-w/2,y-h,w,h); out(c,'5C4A52' if op else col,7)
+    c.save(); c.translate(x-w/2,0); c.scale(max(.12,1-.85*op),1); c.rectangle(0,y-h,w,h); out(c,col,7); [(rr(c,28,y-h+q,w-56,h*.36,8),c.set_source_rgba(.2,.08,.05,.35),c.set_line_width(6),c.stroke()) for q in(36,h*.52)]; ell(c,w-26,y-h*.47,11,11); out(c,'F4CC5A',5); c.restore()
+    if sign: k=spr(sign,46,'FFFFFF',900,True)[1]+30; rr(c,x-k/2,y-h-118,k,80,14); out(c,'2F5D8A',7); text(c,sign,46,x,y-h-124,'FFFFFF',1,900,ltr=True)
+def shovel(c,load=0,r=0):
+    """held near the middle of the shaft"""
+    c.save(); c.rotate(r); bar(c,-92,-78,86,72,9,'C98A4E'); bar(c,-106,-66,-78,-92,9,'C98A4E'); c.translate(92,78); c.rotate(.72)
+    if load: ell(c,34,-20,44,26); out(c,'FFFFFF',6)
+    c.move_to(-6,-38); c.line_to(76,-30); c.curve_to(92,-12,92,12,76,30); c.line_to(-6,38); c.close_path(); out(c,'E2574C',7); c.restore()
+def pine(c,x,y,s,sn=1):
+    c.save(); c.translate(x,y); c.scale(s,s); c.rectangle(-16,-60,32,60); out(c,'7A4E30',7)
+    for i,(w,b,h) in enumerate(((130,-50,170),(104,-150,150),(74,-240,140))):
+        c.move_to(-w,b); c.line_to(0,b-h); c.line_to(w,b); c.curve_to(w*.4,b+22,-w*.4,b+22,-w,b); out(c,'3E7F6A',7)
+        if sn: c.move_to(-w*.46,b-h*.54); c.line_to(0,b-h); c.line_to(w*.46,b-h*.54); c.curve_to(w*.2,b-h*.36,w*.1,b-h*.6,0,b-h*.42); c.curve_to(-w*.12,b-h*.6,-w*.2,b-h*.38,-w*.46,b-h*.54); fill(c,'FFFFFF')
+    c.restore()
+def cabin(c,x,y,t,s=1,lit=0,op=0,col='A8683F',smoke=1,win=None):
+    """log cabin; win(c) may draw what is seen through the big window (window centre = 0,0, 190x170)"""
+    c.save(); c.translate(x,y); c.scale(s,s)
+    if smoke: [(ell(c,150+30*math.sin(k*4)+60*k,-640-190*k,18+34*k,16+30*k),fill(c,'FFFFFF',.6*(1-k))) for k in((t*.25+i/4)%1 for i in range(4))]
+    c.rectangle(122,-640,58,170); out(c,'8C7F7A',7); rr(c,112,-660,78,30,14); out(c,'FFFFFF',7)
+    c.rectangle(-270,-360,540,360); out(c,col,8); [(c.move_to(-268,-360+45*i),c.line_to(268,-360+45*i),c.set_source_rgba(.2,.08,.04,.35),c.set_line_width(6),c.stroke()) for i in range(1,8)]
+    c.move_to(-330,-340); c.line_to(0,-600); c.line_to(330,-340); c.close_path(); out(c,'8A5230',8); c.move_to(-352,-330); c.curve_to(-340,-392,-60,-610,0,-640); c.curve_to(60,-610,340,-392,352,-330); c.curve_to(300,-300,280,-350,240,-352); c.curve_to(190,-420,60,-530,0,-560); c.curve_to(-60,-530,-190,-420,-240,-352); c.curve_to(-280,-350,-300,-300,-352,-330); out(c,'FFFFFF',8)
+    door(c,150,0,op,140,270,'3F7F8A'); c.rectangle(-225,-290,210,180); out(c,'FFF6E4',7); c.rectangle(-212,-278,184,156); out(c,'FFDF8C' if lit else '5E7492',6)
+    if win: c.save(); c.rectangle(-209,-275,178,150); c.clip(); c.translate(-120,-200); win(c); c.restore()
+    c.move_to(-120,-278); c.line_to(-120,-122); c.move_to(-212,-200); c.line_to(-28,-200); stroke(c,INK,5); rr(c,-236,-116,232,26,13); out(c,'FFFFFF',6); c.restore()
+WSKY=dict(dawn=('4A5C9C','F6B79A'),day=('7FBCE8','EAF5FC'),grey=('7C8CA4','CFD9E4'),dark=('1E2A55','6F7FB0'),gold=('F2A25E','FFE7C2'))
+def winter(c,t,m='day',cl0=None,cl1=None,snowing=60,cab=1):
+    """snowy village; the path between x=cl0 and x=cl1 is cleared"""
+    c.save(); sky(c,*WSKY[m]); (stars(c,t,30) if m in('dawn','dark') else None)
+    if m in('day','gold'): sun(c,250,420,76,t,'FFD24A',1)
+    if m=='dawn': glow(c,760,1240,520,'FFD0A0',.7)
+    far,near={'dawn':('6F78A8','C9CBE6'),'day':('8AA5C0','FFFFFF'),'grey':('8494A8','E3E9F0'),'dark':('3C4878','8F9CC8'),'gold':('B08A92','FFF1E0')}[m]
+    for a,b,h in((-260,480,760),(420,1260,900),(120,860,560)): q=(a+b)/2; y=1420-h; c.move_to(a,1420); c.line_to(q,y); c.line_to(b,1420); c.close_path(); fill(c,far); c.move_to(q,y); c.line_to(q+(b-q)*.32,y+h*.32); c.line_to(q+30,y+h*.24); c.line_to(q-20,y+h*.34); c.line_to(q-(q-a)*.3,y+h*.3); c.close_path(); fill(c,near)
+    c.move_to(-400,1420); c.curve_to(200,1290,700,1400,1500,1300); c.line_to(1500,2300); c.line_to(-400,2300); c.close_path(); fill(c,near)
+    [pine(c,x,y,z) for x,y,z in((60,1400,.8),(330,1378,.6),(1010,1376,.95),(880,1370,.55))]
+    if cab: cabin(c,600,1420,t,.62,m in('dawn','dark'))
+    p=C.LinearGradient(0,1410,0,1920); a=hx({'dawn':'EDE6F6','day':'FFFFFF','grey':'F0F4F8','dark':'A8B4DC','gold':'FFF6EA'}[m]); b=hx({'dawn':'A9B2DC','day':'BFD6EA','grey':'B9C7D6','dark':'5C6AA0','gold':'E8C9B8'}[m]); p.add_color_stop_rgb(0,*a); p.add_color_stop_rgb(1,*b); c.move_to(-400,1412); [c.line_to(x,1408+9*math.sin(x*.009)) for x in range(-400,1520,40)]; c.line_to(1500,2300); c.line_to(-400,2300); c.close_path(); c.set_source(p); c.fill()
+    if cl0 is not None and cl1>cl0:
+        y=GY; c.save(); c.move_to(cl0,y-62); [c.line_to(x,y-62+6*math.sin(x*.03)) for x in range(int(cl0),int(cl1),20)]; c.curve_to(cl1+46,y-40,cl1+46,y+60,cl1,y+74); [c.line_to(x,y+74+7*math.sin(x*.025)) for x in range(int(cl1),int(cl0),-20)]; c.close_path(); c.set_source_rgb(1,1,1); c.set_line_width(26); c.stroke_preserve(); c.set_source_rgb(*hx('B59E86' if m!='dark' else '77709A')); c.fill_preserve(); c.clip()
+        r=random.Random(6)
+        for j in range(4):
+            for i in range(24): ell(c,-380+i*84+42*(j%2)+r.randint(-8,8),y-44+j*34,36,14); fill(c,('C9B49C','A8907A','BCA58C')[r.randint(0,2)] if m!='dark' else ('8880AC','6A6490','7C74A0')[r.randint(0,2)])
+        c.restore()
+    c.restore(); snowing and fall(c,t,('FFFFFF',),snowing,170,9)
+def fling(c,x,y,u,dx=150):
+    """snow thrown from a shovel"""
+    if 0<u<.75:
+        r=random.Random(2)
+        for i in range(16): v,w,q=r.uniform(.4,1.7),r.uniform(.6,1.25),r.uniform(.5,1.25); ell(c,x+dx*v*u*2.2+r.randint(-16,16),y-(640*w*u-1150*u*u)+r.randint(-22,22),(17-9*u)*q,(15-8*u)*q); out(c,'FFFFFF',3)
+def shore(c,t,m='day',wet=None):
+    """side view: sea on the left, sand on the right; wet = x up to which the sand is dark"""
+    c.save(); sky(c,*(('3FAEE6','FFF0CF') if m=='day' else ('E8705A','FFD98A')))
+    if m=='day': sun(c,860,330,84,t); cloud(c,(t*14+80)%1400-150,430,1.05); cloud(c,(t*9+760)%1400-150,620,.7)
+    else: sun(c,300,1000,120,t,'FFB03A'); cloud(c,(t*10+500)%1400-150,420,1,'FFC9A8')
+    A,B=('2F9FCB','57BFDB') if m=='day' else ('B85A6A','E89A6A'); c.rectangle(-400,1080,1900,460); p=C.LinearGradient(0,1080,0,1450); p.add_color_stop_rgb(0,*hx(A)); p.add_color_stop_rgb(1,*hx(B)); c.set_source(p); c.fill()
+    for i in range(6): y=1110+i*50; c.move_to(-400,y); [c.line_to(x,y+7*math.sin(x*.02+t*2+i)) for x in range(-400,1500,24)]; c.set_source_rgba(1,1,1,.33); c.set_line_width(5); c.stroke()
+    x=(t*26+700)%1500-200; c.save(); c.translate(x,1108+4*math.sin(t*2)); c.rotate(.04*math.sin(t*2)); c.move_to(-46,-10); c.line_to(46,-10); c.line_to(30,14); c.line_to(-30,14); c.close_path(); out(c,'C2452D',5); c.move_to(2,-14); c.line_to(2,-100); c.line_to(46,-20); c.close_path(); out(c,'FFFFFF',5); c.restore()
+    p=C.LinearGradient(0,1380,0,1920); p.add_color_stop_rgb(0,*hx('F8E3AE' if m=='day' else 'F5C48E')); p.add_color_stop_rgb(1,*hx('DDB673' if m=='day' else 'B87A5A')); c.move_to(-400,1440); c.curve_to(100,1430,500,1370,1500,1340); c.line_to(1500,2300); c.line_to(-400,2300); c.close_path(); c.set_source(p); c.fill()
+    r=random.Random(9)
+    for i in range(70): ell(c,r.randint(-300,1300),r.randint(1430,1900),5,3); fill(c,'B98C4E',.45)
+    for x,y in((960,1790),(620,1850),(840,1455)): c.save(); c.translate(x,y); c.move_to(0,14); [c.line_to(24*math.cos(math.pi*(1+i/6)),14-34*(1+.12*(i%2))*math.sin(math.pi*i/6)) for i in range(7)]; c.close_path(); out(c,'F7A8A0',5); c.restore()
+    if wet is not None: c.move_to(-400,1425); c.line_to(wet+70,1425); [c.line_to(wet+70-(y-1425)*.42+9*math.sin(y*.05),y) for y in range(1425,2000,15)]; c.line_to(-400,2000); c.close_path(); fill(c,'8A6434',.38)
+    c.restore()
+def seawave(c,e,h,t,m='day',a=.88):
+    """water running up the sand from the left; e = x of the front at GY, h = height of the crest (0 = thin sheet)"""
+    A,B=('49BDE0','1F7FB4') if m=='day' else ('D9807A','8E4A6E'); c.save()
+    if h>8: # the crest behind the sheet
+        c.move_to(-500,GY+30); c.line_to(-500,GY-h*.75); c.curve_to(e-420,GY-h*.8,e-260,GY-h*1.02,e-110,GY-h); c.curve_to(e+10,GY-h*.96,e+40,GY-h*.62,e-14,GY-h*.52); c.curve_to(e-20,GY-h*.72,e-90,GY-h*.7,e-104,GY-h*.42); c.curve_to(e-112,GY-h*.2,e-70,GY-10,e+20,GY+30); c.close_path(); p=C.LinearGradient(0,GY-h,0,GY+30); p.add_color_stop_rgba(0,*hx('A6E6F2' if m=='day' else 'FFC9A8'),a); p.add_color_stop_rgba(.4,*hx(A),a); p.add_color_stop_rgba(1,*hx(B),a); c.set_source(p); c.fill_preserve(); stroke(c,INK,8)
+        for k in(.3,.52): c.move_to(e-480,GY-h*k); c.curve_to(e-340,GY-h*(k+.12),e-220,GY-h*(k+.06),e-150,GY-h*(k-.02)); c.set_source_rgba(1,1,1,.5); c.set_line_width(9); c.set_line_cap(1); c.stroke()
+        for i in range(8): z=i/7; ell(c,e-120+150*z,GY-h*(1.0-.44*z*z)+5*math.sin(t*12+i),(17+9*math.sin(i*2.2))*min(1,h/160),(17+9*math.sin(i*2.2))*min(1,h/160)); out(c,'FFFFFF',4)
+    X=lambda y:e+70-(y-1425)*.42+16*math.sin(y*.035+t*3)
+    c.move_to(-500,1425); c.line_to(X(1425),1425); [c.line_to(X(y),y) for y in range(1430,2000,12)]; c.line_to(-500,2000); c.close_path(); p=C.LinearGradient(0,1425,0,1950); p.add_color_stop_rgba(0,*hx(A),.75); p.add_color_stop_rgba(1,*hx(B),.85); c.set_source(p); c.fill()
+    for i in range(34): y=1428+i*15; ell(c,X(y)-8,y,15+6*math.sin(i*2.1+t*4),12+4*math.sin(i*1.3)); fill(c,'FFFFFF',.95)
+    c.restore()
+SND='EBC57E'
+def castle(c,x,y,s=1,lvl=1,melt=0,g=1,t=0):
+    """sand castle, x,y = bottom centre; melt 0..1 collapses it; g 0..1 builds it part by part"""
+    if melt>.62: # only a soft heap is left
+        q=s*(78,190,300)[lvl-1]; h=s*(150-96*ez((melt-.62)/.38)); c.save(); c.translate(x,y); c.move_to(-q,8); c.curve_to(-q*.6,-h*.2,-q*.5,-h*.9,-q*.15,-h*.75); c.curve_to(q*.1,-h*1.25,q*.4,-h*.9,q*.5,-h*.5); c.curve_to(q*.7,-h*.3,q*.8,0,q,8); c.close_path(); out(c,SND,7); [(ell(c,q*u,-h*.3*(1-abs(u)),5,3.5),fill(c,'B98C4E',.7)) for u in(-.5,-.2,.1,.35,.6)]; c.restore(); return
+    c.save(); c.translate(x,y); c.scale(s*(1+.35*melt),s*(1-.86*melt)); w=[(0,120,130)] if lvl==1 else [(-90,96,170),(90,96,170),(0,130,120)] if lvl==2 else [(-190,92,190),(190,92,190),(-88,100,260),(88,100,260),(0,430,110)]
+    n=len(w)
+    for i,(a,b,h) in enumerate(w):
+        k=back(g*n-i,1) if g<1 else 1
+        if k<=.02: continue
+        h*=k; c.move_to(a-b*.56,6); c.line_to(a-b*.46,-h); c.line_to(a+b*.46,-h); c.line_to(a+b*.56,6); c.close_path(); out(c,SND,7); m=3 if b<200 else 9
+        for j in range(m): q=b/(m*1.35); rr(c,a-b*.5+j*(b-q)/(m-1) if m>1 else a,-h-24*k,q,30*k,5); out(c,SND,6)
+        if b<200 and h>140 and melt<.5: rr(c,a-13,-h*.72,26,40,13); fill(c,'8A5F2E')
+        if b<200 and melt<.4 and (lvl!=2 or i<2):
+            c.move_to(a,-h-20); c.line_to(a,-h-92*k); stroke(c,INK,6); f=8*math.sin(t*7+i); c.move_to(a,-h-92*k); c.line_to(a+52,-h-76*k+f); c.line_to(a,-h-56*k); c.close_path(); out(c,('E2574C','3F8FC9','F5B82E','4FA66A')[i%4],5)
+    if g>=1 and lvl>1 and melt<.6: rr(c,-24,-66,48,72,22); out(c,'8A5F2E',6)
+    if g>=1 and lvl>2: [(ell(c,-150+60*i,-34,11,9),out(c,('F7A8A0','FFFFFF')[i%2],4)) for i in(0,1,4,5)]
+    c.restore()
+def bucket(c,col='E2574C',full=1): c.move_to(-36,0); c.line_to(36,0); c.line_to(26,64); c.line_to(-26,64); c.close_path(); out(c,col,7); full and (ell(c,0,0,36,13),out(c,SND,5)); c.move_to(-36,2); c.curve_to(-34,-50,34,-50,36,2); stroke(c,INK,6)
+def spade(c,col='3F8FC9'): bar(c,0,-46,0,30,9,'F5C83A'); c.move_to(-22,28); c.line_to(22,28); c.curve_to(24,66,10,82,0,88); c.curve_to(-10,82,-24,66,-22,28); c.close_path(); out(c,col,6)
+def icecream(c): c.move_to(-18,-14); c.line_to(18,-14); c.line_to(0,40); c.close_path(); out(c,'E2A55A',5); ell(c,0,-28,25,23); out(c,'F7A8C0',6); ell(c,-2,-56,19,18); out(c,'FFF3D6',6)
+def bulb(c,x,y,u):
+    k=back(u,.35)
+    if u>0: glow(c,x,y,170*k,'FFE27A',.6); c.save(); c.translate(x,y); c.scale(k,k); [(c.save(),c.rotate(i*math.pi/4+.39),c.move_to(0,-74),c.line_to(0,-94),stroke(c,'F5B82E',9),c.restore()) for i in range(8)]; ell(c,0,-6,42,42); out(c,'FFE27A',7); rr(c,-20,32,40,30,8); out(c,'B9C6D2',6); c.restore()
+def crab(c,x,y,t,s=1):
+    c.save(); c.translate(x,y); c.scale(s,s)
+    for q in(-1,1):
+        for i in range(3): c.move_to(q*30,-20); c.line_to(q*(52+6*i),-26+12*i); c.line_to(q*(60+4*i),2+3*math.sin(t*18+i*2)); stroke(c,INK,7)
+        c.move_to(q*34,-34); c.line_to(q*56,-60+5*math.sin(t*6)); stroke(c,INK,8); ell(c,q*60,-70+5*math.sin(t*6),17,15); out(c,'E8603C',5); c.move_to(q*14,-46); c.line_to(q*14,-66); stroke(c,INK,5); ell(c,q*14,-70,9,9); out(c,'FFFFFF',4); ell(c,q*14+2,-70,3.5,4); fill(c,INK)
+    ell(c,0,-28,46,28); out(c,'E8603C',7); c.move_to(-10,-20); c.curve_to(-4,-12,4,-12,10,-20); stroke(c,INK,5); c.restore()
+# instruments: bell = music box, mari = marimba, keys = soft electric piano
+def _env(d): return np.arange(int(d*SR))/SR
+def bell(m,t,f,v=.1): x=_env(2.2); m.add(t,v*np.minimum(1,x/.002)*(np.sin(2*np.pi*f*x)*np.exp(-2.4*x)+.35*np.sin(2*np.pi*3.01*f*x)*np.exp(-6*x)+.12*np.sin(2*np.pi*5.4*f*x)*np.exp(-12*x)))
+def mari(m,t,f,v=.2): x=_env(.6); m.add(t,v*np.minimum(1,x/.002)*(np.sin(2*np.pi*f*x)*np.exp(-9*x)+.3*np.sin(2*np.pi*3.9*f*x)*np.exp(-26*x)))
+def keys(m,t,f,v=.1): x=_env(1.8); m.add(t,v*np.minimum(1,x/.006)*(1+.18*np.sin(2*np.pi*4.5*x))*np.exp(-2.2*x)*(np.sin(2*np.pi*f*x+.9*np.exp(-4*x)*np.sin(2*np.pi*2*f*x))+.25*np.sin(np.pi*f*x)))
+def play(m,inst,t,end,ch,b,pat=(0,1,2,1),v=.12,per=8):
+    """inst(m,time,freq,vol) plays pattern pat over chords ch (freq lists, None in pat = rest), per notes a chord"""
+    i=0
+    while t<end-.15: q=ch[(i//per)%len(ch)]; p=pat[i%len(pat)]; p is not None and inst(m,t,q[p%len(q)]*(1+(p>=len(q))),v*(1.15 if i%4==0 else .85)); i+=1; t+=b
+def shaker(m,a,b,st,v=.03):
+    t=a; i=0
+    while t<b: m.noise(t,.06,5000,12000,v*(1 if i%2 else .55)); t+=st; i+=1
+N_=lambda s:440*2**((dict(C=-9,D=-7,E=-5,F=-4,G=-2,A=0,B=2)[s[0]]+(s.count('#')-s.count('b')))/12+int(s[-1])-4)
+CH_=lambda s:[N_(q) for q in s.split()]
+def main(SH,audio,out_):
+    """python3 stNN.py test out.png t1 t2 ... | python3 stNN.py"""
+    import sys
+    st=[0]
+    for d,_ in SH: st.append(st[-1]+d)
+    if sys.argv[1:2]==['test']: print([round(x,2) for x in st]); hd(SH,None,sys.argv[2],[float(x) for x in sys.argv[3:]] or [st[i]+SH[i][0]*k for i in range(len(SH)) for k in(.35,.8)])
+    else: hd(SH,audio,out_)
