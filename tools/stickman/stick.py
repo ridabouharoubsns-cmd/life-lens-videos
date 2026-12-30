@@ -818,3 +818,258 @@ def park(c,t,sx=0,k=0):
     c.restore()
 def kite(c,x,y,t,s=1):
     c.save(); c.translate(x,y); c.rotate(.3+.15*math.sin(t*2.4)); c.scale(s,s); c.move_to(0,80); [c.curve_to(26*(-1)**i,100+44*i,-26*(-1)**i,110+44*i,8*math.sin(t*4+i),124+44*i) for i in range(4)]; stroke(c,INK,5); c.move_to(0,-90); c.line_to(62,-10); c.line_to(0,84); c.line_to(-62,-10); c.close_path(); out(c,'E2574C',8); c.move_to(0,-90); c.line_to(62,-10); c.line_to(0,-10); c.close_path(); fill(c,'F5C83A'); c.move_to(0,84); c.line_to(-62,-10); c.line_to(0,-10); c.close_path(); fill(c,'4C9ED0'); c.move_to(0,-90); c.line_to(0,84); c.move_to(-62,-10); c.line_to(62,-10); stroke(c,INK,5); c.restore()
+# ---- added with video 19 (The lighthouse): stormy sea, small boat, lighthouse, lamp room, pier
+P.update(
+ marla=dict(top='F2B632',cut='hoodie',trim='2F5D8A',hair='bun',haircol='B9BECB',hat='none',shoe='2F5D8A',skin='F0C9A2'),
+ finn=dict(top='E9E2D0',cut='overall',trim='2F7F8F',beard='B5622B',hat='beanie',hatcol='2F5D8A',shoe='5A3A28',skin='F3CBA0'),
+ wren=dict(top='E2574C',cut='hoodie',trim='FFF3D6',hair='pigtails',haircol='B5622B',hat='none',shoe='F5C83A',skin='F9DEC0',size=.7))
+def wv(x,t,a,l,s,o=0): return a*math.sin(x/l+t*s+o)+.4*a*math.sin(x/l*2.3-t*s*1.3+o)
+def swell(c,y,t,a,l,s,o,c1,c2,foam=.7,x0=-500,x1=1600,depth=700):
+    """one band of waves; a height, l length, s speed, o phase. A boat rides it at y+wv(x,t,a,l,s,o)"""
+    c.move_to(x0,y+2600); [c.line_to(x,y+wv(x,t,a,l,s,o)) for x in range(x0,x1+20,20)]; c.line_to(x1,y+2600); c.close_path(); p=C.LinearGradient(0,y-a,0,y+depth); p.add_color_stop_rgb(0,*hx(c1)); p.add_color_stop_rgb(1,*hx(c2)); c.set_source(p); c.fill()
+    if foam:
+        c.move_to(x0,y+wv(x0,t,a,l,s,o)); [c.line_to(x,y+wv(x,t,a,l,s,o)) for x in range(x0,x1+20,20)]; c.set_source_rgba(.93,.97,1,foam); c.set_line_width(5+a*.09); c.set_line_cap(1); c.stroke()
+        for i in range(12): x=(i*181+t*30*s)%(x1-x0)+x0; q=y+60+(i*53)%190; q+=wv(x,t,a*.6,l,s,o); c.move_to(x,q); c.curve_to(x+26,q-11,x+62,q-11,x+90,q); c.set_source_rgba(1,1,1,.22*foam+.05); c.set_line_width(6); c.stroke()
+def nightsky(c,t,storm=1,fl=0):
+    vgrad(c,mix('0A1130','1A2036',storm),mix('38508C','4A5878',storm),0,1300)
+    if storm<.5: stars(c,t,70); moon(c,250,420,66)
+    else:
+        for i in range(9): x=(i*230+t*(34+8*(i%3)))%1900-400; y=140+(i*97)%420; cloud(c,x,y,2.1,mix('2E3654','C9D3F2',fl*.8))
+    if fl>.01: tint(c,'DCE6FF',.5*fl)
+def bolt(c,x,y,a,s=1):
+    if a<.05: return
+    c.save(); c.translate(x,y); c.scale(s,s); glow(c,20,240,420,'DCE6FF',.5*a); c.move_to(0,0); [c.line_to(*q) for q in((-46,150),(6,146),(-60,330),(14,318),(-30,520),(70,270),(6,276),(66,110),(22,112),(50,0))]; c.close_path(); fill(c,'FFF9D8',a); c.restore()
+def beam(c,x,y,an,ln=1900,sp=.12,a=.5,col='FFEFA8'):
+    """cone of light from x,y in direction an (radians, 0 right)"""
+    p=C.RadialGradient(x,y,0,x,y,ln); h=hx(col); p.add_color_stop_rgba(0,*h,a); p.add_color_stop_rgba(.6,*h,a*.45); p.add_color_stop_rgba(1,*h,0); c.move_to(x,y); c.line_to(x+ln*math.cos(an-sp),y+ln*math.sin(an-sp)); c.line_to(x+ln*math.cos(an+sp),y+ln*math.sin(an+sp)); c.close_path(); c.set_source(p); c.fill()
+def searock(c,x,y,s,seed=1,col='4A5068'):
+    c.save(); c.translate(x,y); c.scale(s,s); r=random.Random(seed); c.move_to(-190,120); [c.line_to(-170+68*i,-(40+150*math.sin(math.pi*(i+.4)/5.6))*r.uniform(.8,1.2)) for i in range(6)]; c.line_to(200,120); c.close_path(); out(c,col,9); c.move_to(-60,-120); c.line_to(-30,-40); c.line_to(-60,40); c.move_to(50,-150); c.line_to(70,-50); c.set_source_rgba(.05,.05,.1,.4); c.set_line_width(7); c.stroke(); c.restore()
+def lighthouse(c,x,y,s,t,on=1,fig_=None):
+    """x,y = foot of the tower; lamp is at y-700*s"""
+    c.save(); c.translate(x,y); c.scale(s,s); T=lambda q:L(118,74,q/600); on and glow(c,0,-700,360,'FFE59A',.8)
+    c.move_to(-118,0); c.line_to(-74,-600); c.line_to(74,-600); c.line_to(118,0); c.close_path(); out(c,'F6F1E6',9)
+    for a,b in((90,210),(330,450)): c.move_to(-T(a),-a); c.line_to(-T(b),-b); c.line_to(T(b),-b); c.line_to(T(a),-a); c.close_path(); out(c,'D2453F',7)
+    for q in(270,520): rr(c,-18,-q-30,36,56,18); out(c,'FFE08A' if on else '3A4668',6)
+    rr(c,-36,-96,72,100,30); out(c,'6B4530',7)
+    c.rectangle(-58,-770,116,150); out(c,'FFF2B8' if on else '3C4A6C',8); [(c.move_to(q,-770),c.line_to(q,-620),stroke(c,INK,6)) for q in(-22,22)]
+    if on: ell(c,0,-700,30,36); fill(c,'FFFFFF')
+    c.move_to(-76,-766); c.curve_to(-60,-860,60,-860,76,-766); c.close_path(); out(c,'D2453F',8); c.move_to(0,-838); c.line_to(0,-884); stroke(c,INK,9)
+    fig_ and fig_(c)
+    rr(c,-104,-626,208,28,8); out(c,'46506A',7); [(c.move_to(q,-622),c.line_to(q,-676),stroke(c,INK,6)) for q in range(-98,100,28)]; c.move_to(-102,-676); c.line_to(102,-676); stroke(c,INK,8); c.restore()
+def boat(c,x,y,s,rot,ppl=None,t=0,lamp_=1,col='D9763A'):
+    """small open boat, x,y = water line in the middle; ppl(c) draws the people, feet hidden in the hull"""
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); lamp_ and glow(c,-196,-172,170,'FFC766',.6); bar(c,-196,-20,-196,-190,9,'8A5A38'); rr(c,-214,-212,36,46,10); out(c,'FFE39A' if lamp_ else 'B9C4CC',6)
+    ppl and ppl(c); c.move_to(-240,-66); c.curve_to(-120,-34,120,-34,262,-92); c.curve_to(236,20,180,74,130,78); c.line_to(-150,78); c.curve_to(-206,60,-236,0,-240,-66); c.close_path(); out(c,col,9); c.move_to(-234,-34); c.curve_to(-120,0,120,0,248,-54); stroke(c,'FFF3D6',11); c.restore()
+def lamproom(c,t,on=1,fl=0,boats=0,seen='0',lev=0,storm=1):
+    """top of the lighthouse: windows with the sea, lamp at 800, lever at 560, board at 250. lev 0 up .. 1 down"""
+    c.save(); c.rectangle(-400,-600,1900,2100); fill(c,'35566B'); [(c.move_to(-400,q),c.line_to(1500,q),c.set_source_rgba(0,0,0,.13),c.set_line_width(6),c.stroke()) for q in range(-560,1420,70)]
+    c.save(); c.rectangle(-60,600,1200,420); c.clip(); c.save(); c.translate(0,220); nightsky(c,t,storm,fl); c.restore()
+    for i in range(3): swell(c,850+i*52,t,(16 if storm>.5 else 6)-2*i,90,1.8 if storm>.5 else .8,i*2,mix('2F4A78','24508A',1-storm),'14223F',.5)
+    for i in range(boats): x=70+i*150+20*math.sin(t*.7+i); y=880+(i*67)%110+4*math.sin(t*2+i); boat(c,x,y,.16,.04*math.sin(t*1.7+i),None,t,1,('D9763A','3FA0A8','E2574C','F5C83A')[i%4]); glow(c,x-30,y-28,46,'FFD27A',.9)
+    storm>.5 and rain(c,t,60); c.restore()
+    c.rectangle(-60,600,1200,420); stroke(c,INK,26); c.rectangle(-60,600,1200,420); stroke(c,'E9DCC0',14)
+    for x in(300,660,1010): c.move_to(x,600); c.line_to(x,1020); stroke(c,INK,20); c.move_to(x,600); c.line_to(x,1020); stroke(c,'E9DCC0',10)
+    c.rectangle(-400,1424,1900,1000); fill(c,'7A4E38'); [(c.rectangle(-400,1424+i*82,1900,5),fill(c,'000000',.15)) for i in range(8)]; c.rectangle(-400,1398,1900,28); out(c,'E9DCC0',5)
+    # board
+    rr(c,90,1080,310,210,14); out(c,'22363A',12); text(c,'BOATS HELPED',36,245,1086,'E9F2E4',1,800,ltr=True); text(c,seen,104,245,1112,'FFD98A',1,900,ltr=True)
+    # lamp
+    if on: glow(c,850,1130,760,'FFE59A',.75*on)
+    c.move_to(760,GY-10); c.line_to(790,1330); c.line_to(910,1330); c.line_to(940,GY-10); c.close_path(); out(c,'46506A',9); rr(c,744,1300,212,40,12); out(c,'C98A3A',8)
+    ell(c,850,1140,118,170); out(c,mix('6F8C9C','FFF0A8',on),10)
+    for q in(-110,-60,-10,40,90): w=118*math.sqrt(max(0,1-(q/170)**2)); c.move_to(850-w,1140+q); c.curve_to(850-w*.5,1140+q+18,850+w*.5,1140+q+18,850+w,1140+q); c.set_source_rgba(.14,.1,.12,.35); c.set_line_width(6); c.stroke()
+    if on: ell(c,850,1140,44+4*math.sin(t*9),64); fill(c,'FFFFFF',on)
+    rr(c,770,956,160,30,12); out(c,'C98A3A',7)
+    # lever
+    rr(c,566,1424,88,GY-1424,12); out(c,'8A929C',8); a=L(-.75,.75,lev); bar(c,610,1440,610+150*math.sin(a),1440-150*math.cos(a),12,'CDD3DA'); ell(c,610+150*math.sin(a),1440-150*math.cos(a),22,22); out(c,'E2574C',7)
+    if on<1: tint(c,'070A20',.52*(1-on)*(1-.6*fl))
+    c.restore()
+def pier(c,t):
+    """calm dawn sea on the left, wooden pier (people at GY), foot of the lighthouse on the right"""
+    c.save(); sky(c,'6E8AD0','FFD9A8'); sun(c,250,1060,96,t,'FFB95A'); cloud(c,(t*12+560)%1500-200,380,1.1,'FFE3D0'); cloud(c,(t*8+60)%1500-200,640,.7,'FFE3D0')
+    for i in range(4): swell(c,1130+i*70,t,7,110,.9,i*2,mix('F2B08A','5E9CC4',i/3),'2F6F9A',.45)
+    c.restore()
+def pier2(c,t,op=0):
+    c.rectangle(230,1500,1400,140); out(c,'B57E4E',8); [(c.move_to(x,1500),c.line_to(x-24,1640),c.set_source_rgba(.2,.1,.05,.4),c.set_line_width(6),c.stroke()) for x in range(300,1500,78)]; [bar(c,x,1650,x,2000,26,'7A4E30') for x in(290,640,990)]
+    c.move_to(700,1500); c.line_to(760,300); c.line_to(1500,300); c.line_to(1500,1500); c.close_path(); out(c,'F6F1E6',10); c.move_to(724,1060); c.line_to(740,700); c.line_to(1500,700); c.line_to(1500,1060); c.close_path(); out(c,'D2453F',8); door(c,905,1500,op,190,400,'6B4530')
+# ---- added with video 22 (The wrong turn): country road, open car, cow, farmer, road sign, map
+P.update(
+ dan=dict(top='E8F0F2',cut='plain',hair='short',haircol='2B1B1A',beard='2B1B1A',hat='none',shoe='C2703A',skin='E9BD8E'),
+ dot=dict(top='F5C83A',cut='dress',trim='E2574C',hair='curly',haircol='7A3B22',hat='none',shoe='3FA0A8',skin='E9BD8E',size=.72),
+ gus=dict(top='C2453D',cut='overall',trim='4C7A9E',beard='E4E4E4',hat='straw',shoe='5A3A28',skin='F3CBA0',size=1.02))
+def country(c,t,sx=0,sn=1):
+    """fields at midday; people on the verge at GY, road in front of them (y 1640-1860). sx = distance driven"""
+    c.save(); sky(c,'58B8F0','F3F7D8'); sn and sun(c,860,360,78,t); cloud(c,(t*12+200-sx*.05)%1500-200,430,1.1); cloud(c,(t*8+900-sx*.03)%1500-200,640,.8)
+    for yy,am,k,col in((1180,80,.08,'A9CF9A'),(1270,60,.18,'8CC06A')): c.move_to(-500,1600); [c.line_to(x,yy-am*math.sin((x+sx*k)*.005+yy)) for x in range(-500,1620,30)]; c.line_to(1600,1600); c.close_path(); fill(c,col)
+    for i in range(3): x=(i*700+300-sx*.18)%2100-500; c.rectangle(x,1190,120,90); out(c,'C2453D',6); c.move_to(x-14,1196); c.line_to(x+60,1130); c.line_to(x+134,1196); c.close_path(); out(c,'F3E7D0',6); c.rectangle(x+42,1226,36,54); out(c,'F3E7D0',5)
+    c.rectangle(-500,1340,2200,1000); fill(c,'F0C94E')
+    for j in range(5):
+        y=1350+j*22; z=.5+j*.13
+        for i in range(30): x=(i*78+j*31-sx*(.3+.08*j))%2340-600; c.move_to(x,y+20); c.curve_to(x+4*math.sin(t*2+i),y,x+8*math.sin(t*2+i),y-14,x+10*math.sin(t*2+i),y-26*z); stroke(c,('D9A832','E8BC40')[j%2],7*z)
+    c.rectangle(-500,1470,2200,1000); p=C.LinearGradient(0,1470,0,1920); p.add_color_stop_rgb(0,*hx('86C75F')); p.add_color_stop_rgb(1,*hx('4E9447')); c.set_source(p); c.fill()
+    for i in range(11): x=(i*210-sx)%2310-600; bar(c,x,1500,x,1408,13,'E9DCC0')
+    [bar(c,-500,q,1700,q,9,'E9DCC0') for q in(1430,1466)]
+    r=random.Random(5)
+    for i in range(40): x=(r.uniform(0,2200)-sx)%2200-560; y=r.uniform(1510,1625); [ (c.move_to(x+a*.5,y),c.line_to(x+a,y-22)) for a in(-8,0,8)]; stroke(c,'3F8A45',4); i%4==0 and (ell(c,x,y-26,8,8),fill(c,('FFFFFF','F7A8C0','E2574C')[i%3]))
+    c.rectangle(-500,1640,2200,230); fill(c,'6C7078'); c.rectangle(-500,1640,2200,9); fill(c,'F3EDE0',.8); c.rectangle(-500,1861,2200,9); fill(c,'F3EDE0',.8); [(c.rectangle((i*240-sx)%2400-600,1748,130,14),fill(c,'F5E9C8')) for i in range(10)]
+    c.restore()
+def _cowbody(c,t):
+    [(ell(c,0,4,190-14*i,18-3*i),fill(c,'1A1030',.075)) for i in range(4)]
+    for q in(-120,92): bar(c,q+22,-90,q+22,-6,26,'DAD3CC'); 
+    w=12*math.sin(t*2.6); c.move_to(-160,-210); c.curve_to(-206,-190,-196+w,-110,-190+w,-80); stroke(c,INK,12); ell(c,-190+w,-72,13,20); out(c,'4A3A3A',5)
+    ell(c,-40,-92,34,24); out(c,'F7B7B7',6); rr(c,-168,-250,320,160,70); out(c,'FBF8F2',9); c.save(); rr(c,-164,-246,312,152,66); c.clip(); [(ell(c,a,b,p,q),fill(c,'3A2F33')) for a,b,p,q in((-110,-220,62,44),(20,-130,58,40),(70,-240,40,30))]; c.restore()
+    for q in(-128,100): bar(c,q,-100,q,-4,28,'FBF8F2'); rr(c,q-19,-20,38,24,7); out(c,'4A3A3A',5)
+def cow(c,x,y,s=1,face=1,t=0,mood='chew',hold=None,shades=0,eat=0,head=0):
+    """x,y ground point; mood chew | shock | laugh; hold(c) at the mouth"""
+    c.save(); c.translate(x,y); c.scale(s*face,s); head or _cowbody(c,t)
+    ch=7*math.sin(t*9) if mood=='chew' else 0; c.translate(178,-262+4*math.sin(t*2)); mood=='laugh' and c.rotate(.12*math.sin(t*18)); c.rotate(.35*eat)
+    for q in(-1,1): c.save(); c.translate(q*52,-34); c.rotate(q*(.35+.1*math.sin(t*4))); ell(c,q*24,0,34,17); out(c,'E9B8A8' if q>0 else '3A2F33',6); c.restore(); c.move_to(q*26,-56); c.curve_to(q*34,-84,q*20,-96,q*12,-100); stroke(c,INK,18); c.move_to(q*26,-56); c.curve_to(q*34,-84,q*20,-96,q*12,-100); stroke(c,'EBDDB8',9)
+    rr(c,-56,-66,112,140,50); out(c,'FBF8F2',8); ell(c,-26,-24,26,34); fill(c,'3A2F33')
+    for q in(-1,1):
+        if mood=='shock': ell(c,q*25,-16,19,22); out(c,'FFFFFF',5); ell(c,q*25+2,-14,6,7); fill(c,INK)
+        elif mood=='laugh': c.move_to(q*25-13,-10); c.curve_to(q*25-5,-24,q*25+5,-24,q*25+13,-10); stroke(c,'FFFFFF' if q<0 else INK,6)
+        else: ell(c,q*25,-14,10,13); out(c,'FFFFFF',3); ell(c,q*25+2,-12,6,8); fill(c,INK)
+    if shades: [(rr(c,q*27-23,-32,46,32,10),out(c,'20243A',5)) for q in(-1,1)]; bar(c,-6,-22,6,-22,3,'20243A')
+    if mood in('shock','laugh'): ell(c,0,84,20,18); out(c,'8E2430',6)
+    ell(c,ch*.7,50+abs(ch)*.4,60,36); out(c,'F7B7B7',7); [(ell(c,q*22+ch*.7,44,7,9),fill(c,'A8605E')) for q in(-1,1)]
+    if mood=='chew': c.move_to(-16+ch,66); c.curve_to(-6+ch,74,8+ch,74,20+ch,64); stroke(c,'A8605E',5)
+    if hold: c.save(); c.translate(ch,78); hold(c); c.restore()
+    bar(c,-26,92,26,92,8,'C2453D') if mood=='chew' else None; ell(c,0,108,16,17); out(c,'F5C83A',6); c.restore()
+def cabrio(c,x,y,s=1,t=0,run=1,ppl=None,col='3FA0A8',bags=1):
+    """open car driving right; x centre, y = under the wheels. ppl(c) draws people behind the door (their GY about 40)"""
+    c.save(); c.translate(x,y); c.scale(s,s); b=run*3*math.sin(t*23); [(ell(c,0,4,330-20*i,22-3*i),fill(c,'1A1030',.09)) for i in range(4)]; c.save(); c.translate(0,b)
+    if bags: rr(c,-300,-250,130,90,14); out(c,'C98A4E',7); bar(c,-250,-254,-220,-254,8,'8A5230'); c.save(); c.translate(-215,-268); ell(c,0,0,50,30); out(c,'F7A8C0',7); ell(c,0,0,20,10); out(c,'6FAFD0',5); c.restore()
+    c.move_to(150,-186); c.line_to(112,-300); stroke(c,INK,15); c.move_to(150,-186); c.line_to(112,-300); stroke(c,'BFE3F2',6)
+    if ppl: c.save(); c.rectangle(-600,-1200,1200,1130); c.clip(); ppl(c); c.restore()
+    c.move_to(-320,-60); c.curve_to(-340,-170,-300,-186,-250,-186); c.line_to(160,-186); c.curve_to(270,-178,330,-160,330,-60); c.line_to(300,-40); c.line_to(-300,-40); c.close_path(); out(c,col,10); c.move_to(-318,-104); c.line_to(326,-104); stroke(c,'FFF3D6',10); rr(c,-70,-176,170,120,16); c.set_source_rgba(.05,.1,.12,.35); c.set_line_width(6); c.stroke(); rr(c,44,-156,40,14,6); out(c,'CDD3DA',4); ell(c,316,-128,18,24); out(c,'FFF3B8',6); rr(c,280,-62,66,24,10); out(c,'CDD3DA',6); rr(c,-346,-62,66,24,10); out(c,'CDD3DA',6); c.restore()
+    for q in(-190,200):
+        ell(c,q,-48,58,58); out(c,'2B2B33',9); c.save(); c.translate(q,-48); c.rotate(t*13*run); ell(c,0,0,30,30); out(c,'E9ECEF',6); [bar(c,-20*math.cos(a),-20*math.sin(a),20*math.cos(a),20*math.sin(a),3,'8A929C') for a in(0,1.57)]; c.restore()
+    c.restore()
+def roadsign(c,x,y,s1,s2=None,q=1,wob=0):
+    bar(c,x,y,x,y-330,15,'8A5230')
+    for i,(w,d) in enumerate(((s1,q),(s2,-q))):
+        if not w: continue
+        c.save(); c.translate(x,y-300+92*i); c.rotate(wob*math.sin(i+1)); c.move_to(-120*d,-36); c.line_to(96*d,-36); c.line_to(146*d,0); c.line_to(96*d,36); c.line_to(-120*d,36); c.close_path(); out(c,('F5F0DC','F5C83A')[i],7); text(c,w,46,-8*d,-46,INK,1,900,ltr=True); c.restore()
+def roadmap(c,up=0,s=1,bite=0):
+    """unfolded map in the hands, up = drawn upside down"""
+    c.save(); c.scale(s,s); up and c.rotate(math.pi); w=[-120,-60,0,60,120]; k=lambda i:8*(i%2)
+    c.move_to(w[0],-80); [c.line_to(q,-80+k(i)) for i,q in enumerate(w)]; 
+    if bite: c.line_to(120,-20); c.curve_to(70,-30,80,10,50,16); c.curve_to(60,40,40,60,60,80)
+    else: c.line_to(120,80)
+    [c.line_to(q,80+k(i)) for i,q in list(enumerate(w))[(2 if bite else 3)::-1]]; c.close_path(); out(c,'F7EFD2',7); c.move_to(-110,40); c.curve_to(-60,-40,-20,60,30,-10); stroke(c,'E2574C',7); ell(c,-70,-36,26,16); fill(c,'8CC06A'); ell(c,-20,52,30,14); fill(c,'6FAFD0'); text(c,'MAP',40,-30,-86,'5A3A28',1,900,ltr=True); c.restore()
+def swimring(c,x=0,y=0,s=1): c.save(); c.translate(x,y); c.scale(s,s); ell(c,0,0,86,30); c.set_source_rgb(*hx(INK)); c.set_line_width(44); c.stroke(); ell(c,0,0,86,30); c.set_source_rgb(*hx('F7A8C0')); c.set_line_width(28); c.stroke(); c.restore()
+# ---- added with video 20 (The heavy backpack): dunes from dawn to morning, backpack, word stones, camel, palms
+def _turban(c,k,t): c.move_to(-92,-34); c.curve_to(-120,-120,-40,-156,10,-140); c.curve_to(80,-150,120,-90,92,-32); c.curve_to(40,-62,-40,-62,-92,-34); out(c,k.get('hatcol','F4EFE2'),8); [(c.move_to(-90+26*i,-50-14*i),c.curve_to(-30+20*i,-100-8*i,30+14*i,-90-10*i,88-4*i,-50-16*i),c.set_source_rgba(.2,.1,.05,.3),c.set_line_width(5),c.stroke()) for i in range(3)]; c.move_to(-88,-36); c.curve_to(-128,10,-116,60,-126,110+6*math.sin(t*3)); c.line_to(-92,104); c.curve_to(-88,50,-94,10,-70,-40); c.close_path(); out(c,k.get('hatcol','F4EFE2'),6)
+HAT['turban']=_turban
+P.update(
+ kai=dict(top='3F8FC9',cut='plain',hair='curly',haircol='1E1614',hat='none',shoe='E2574C',skin='C98F62'),
+ yusuf=dict(top='2F7F78',cut='dress',trim='F5C83A',beard='EDEDED',hat='turban',shoe='8A5A38',skin='B87A4E',size=1.02),
+ rik=dict(top='8A5BB5',cut='hoodie',trim='F5C83A',hair='spiky',haircol='D9A441',hat='none',shoe='2B2F4A',skin='F9DEC0'),
+ tess=dict(top='D9568A',cut='dress',hair='long',haircol='7A3B22',hat='none',shoe='2B2F4A',skin='F3CBA0'),
+ bob=dict(top='5E9A5A',cut='overall',trim='4A3A6A',hair='short',haircol='1E1614',hat='none',shoe='C2703A',skin='E9BD8E',size=1.05))
+def dunes(c,t,k=0,sx=0,front=1):
+    """desert, people at GY. k 0 dawn, 1 morning, 2 hot noon; sx = distance walked"""
+    R=[('3C3F86','FFB08A','C98AA0','B5677A','E8A07A','A85A5A'),('5FA8DC','FFE3B8','E9BE93','D99A6A','F2C487','C07F4E'),('4FB0EA','FFF2CC','F0D09A','E3AE6C','FAD893','D9984F')]; a,b,f,m,g1,g2=pal(R,k); c.save(); vgrad(c,a,b,200,1350)
+    if k<.6: c.push_group(); stars(c,t,34); c.pop_group_to_source(); c.paint_with_alpha(cl(1-k/.6)*.8)
+    sun(c,L(820,760,k/2),L(1120,360,cl(k/1.6)),L(100,80,cl(k)),t,mix('FF9A5A','FFD24A',k))
+    def ridge(base,am,l,o,q,col,sh):
+        F=lambda x:base-am*(.5+.5*math.sin((x+sx*q)/l+o))**1.6-am*.25*math.sin((x+sx*q)/l*.43+o*2); c.move_to(-500,2400); [c.line_to(x,F(x)) for x in range(-500,1620,16)]; c.line_to(1610,2400); c.close_path(); fill(c,col)
+        n0=int(((-500+sx*q)/l+o-1.57)/6.283)
+        for n in range(n0,n0+7):
+            x=((n*6.283+1.57)-o)*l-sx*q
+            if -700<x<1700: c.move_to(x,F(x)); [c.line_to(x+j*l*.1,F(x+j*l*.1)) for j in range(1,28)]; c.line_to(x+l*1.2,F(x)+am*1.7+90); c.curve_to(x+l*.5,F(x)+am*1.0,x-l*.25,F(x)+am*.5,x,F(x)); c.close_path(); fill(c,sh,.55)
+    ridge(1330,210,170,1,.06,f,mix(f,m,.8)); ridge(1420,150,120,3,.16,m,mix(m,g2,.6))
+    if front:
+        c.move_to(-500,1450); [c.line_to(x,1452+14*math.sin((x+sx)*.006)) for x in range(-500,1620,30)]; c.line_to(1610,2400); c.line_to(-500,2400); c.close_path(); p=C.LinearGradient(0,1440,0,1950); p.add_color_stop_rgb(0,*hx(g1)); p.add_color_stop_rgb(1,*hx(g2)); c.set_source(p); c.fill(); sandlines(c,sx,mix(g2,g1,.35))
+    c.restore()
+def sandlines(c,sx,col,y0=1500):
+    r=random.Random(3)
+    for i in range(26): x=(r.uniform(0,2200)-sx)%2200-560; y=y0+i*16; w=r.uniform(50,130); c.move_to(x,y); c.curve_to(x+w*.3,y-9,x+w*.7,y-9,x+w,y); c.set_source_rgba(*hx(col),.6); c.set_line_width(5); c.set_line_cap(1); c.stroke()
+def wstone(c,x,y,s=1,w='',rot=0,col='8E8A92'):
+    """stone with a word, centre at x,y"""
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); v=[(-92,10),(-74,-40),(-20,-58),(46,-52),(88,-14),(84,32),(30,54),(-52,50)]; c.move_to(*v[0]); [c.line_to(*q) for q in v[1:]]; c.close_path(); out(c,col,8/s**.4)
+    if w: c.get_matrix().as_tuple()[0]*c.get_matrix().as_tuple()[3]-c.get_matrix().as_tuple()[1]*c.get_matrix().as_tuple()[2]<0 and c.scale(-1,1); text(c,w,48,0,-54,'FFFFFF',1,900,ltr=True)
+    c.restore()
+def pack(c,x,y,s,size=0,face=1,hip=205,lean=0,t=0,flat_=0):
+    """backpack: draw BEFORE the person with the same x,y,s,face,hip,lean. size 0 small .. 1 huge"""
+    c.save(); c.translate(x,y); c.scale(s*face,s); c.translate(0,-hip); c.rotate(lean); w=L(70,235,size); h=L(140,310,size); b=3*math.sin(t*9)*size; c.translate(-30,-172)
+    if size>.25:
+        for i,(a,q) in enumerate(((.75,-6),(.4,-22),(.12,-4))[:1+int(size*2.9)]): wstone(c,-w*a,q-10*size+b,.62*(.6+.5*size),'',i,('8E8A92','A39E9C','7C7884')[i])
+    rr(c,-w,b*.4,w,h*(1-.35*flat_),L(26,54,size)); out(c,'C2703A',9); rr(c,-w*.92,h*.48,w*.7,h*.34,16); out(c,'A85A30',7); rr(c,-w-4,b*.4-4,w+4,h*.3,L(22,40,size)); out(c,'D98A4E',8); ell(c,-w*.5,h*.3,9,9); out(c,'F5C83A',4); c.restore()
+def straps(c,x,y,s,face=1,hip=205,lean=0): c.save(); c.translate(x,y); c.scale(s*face,s); c.translate(0,-hip); c.rotate(lean); c.move_to(-26,-166); c.curve_to(26,-160,30,-90,-36,-60); stroke(c,INK,17); c.move_to(-26,-166); c.curve_to(26,-160,30,-90,-36,-60); stroke(c,'A85A30',9); c.restore()
+def camel(c,x,y,s=1,face=1,t=0,run=0,mood='calm'):
+    """x,y ground point; run = distance walked"""
+    F_,D='D9A566','BE8848'; c.save(); c.translate(x,y); c.scale(s*face,s); [(ell(c,0,4,220-16*i,20-3*i),fill(c,'1A1030',.075)) for i in range(4)]; p=run/52
+    def leg(a,o,col):
+        f=(a+44*math.sin(p+o),-max(0,26*math.cos(p+o))) if run else (a,0); e,f=ik((a,-215),f,118,118,1 if a<0 else -1)
+        for w,h in((38,INK),(24,col)): c.move_to(a,-215); c.line_to(*e); c.line_to(*f); stroke(c,h,w)
+        ell(c,f[0]+6,f[1]-6,26,13); out(c,'8A5A38',5)
+    leg(-120,2.6,D); leg(120,.9,D); w=10*math.sin(t*2.4); c.move_to(-176,-300); c.curve_to(-216,-280,-206+w,-220,-206+w,-190); stroke(c,INK,12); ell(c,-206+w,-180,12,20); out(c,'6B4530',5)
+    c.move_to(-180,-270); c.curve_to(-190,-350,-110,-370,-80,-372); c.curve_to(-50,-480,50,-480,76,-372); c.curve_to(120,-364,150,-350,178,-330); c.curve_to(214,-300,236,-330,236,-400); c.line_to(236,-470); c.line_to(306,-470); c.curve_to(316,-330,290,-220,176,-206); c.curve_to(90,-180,-90,-180,-150,-206); c.curve_to(-176,-216,-182,-240,-180,-270); c.close_path(); out(c,F_,9)
+    leg(-92,0,F_); leg(148,3.3,F_)
+    c.move_to(-96,-376); c.curve_to(-50,-470,50,-470,92,-376); c.line_to(104,-250); c.line_to(-108,-250); c.close_path(); out(c,'C2453D',8); [(c.move_to(-104+4*i,-280-34*i),c.line_to(100-3*i,-280-34*i),stroke(c,q,8)) for i,q in enumerate(('F5C83A','2F7F78','F5C83A'))]; [(c.move_to(q,-250),c.line_to(q,-228),stroke(c,'F5C83A',7)) for q in range(-98,104,28)]
+    c.translate(270,-486+3*math.sin(t*2)); ell(c,-20,-40,13,24); out(c,D,6); c.move_to(-46,-6); c.curve_to(-50,-66,40,-66,64,-34); c.curve_to(120,-30,130,30,84,36); c.curve_to(40,44,-40,40,-46,-6); c.close_path(); out(c,F_,8); m=6*math.sin(t*7); c.move_to(62,16); c.curve_to(80,24+m*.5,100,20+m*.5,112,8); stroke(c,INK,6); ell(c,106,-8,5,4); fill(c,INK)
+    if mood=='calm': c.move_to(4,-22); c.curve_to(12,-12,28,-12,36,-22); stroke(c,INK,7)
+    else: ell(c,20,-24,9,12); fill(c,INK); ell(c,23,-28,3,4); fill(c,'FFFFFF')
+    c.move_to(50,-44); c.line_to(48,34); stroke(c,'C2453D',9); c.restore()
+def palm(c,x,y,s,t=0):
+    c.save(); c.translate(x,y); c.scale(s,s); c.move_to(-16,0); c.curve_to(-6,-120,10,-220,40,-320); c.line_to(62,-316); c.curve_to(36,-210,20,-110,22,0); c.close_path(); out(c,'9A6A42',7)
+    for i,a in enumerate((-2.9,-2.4,-1.8,-1.2,-.6,-.1)): w=.06*math.sin(t*1.8+i); c.save(); c.translate(50,-318); c.rotate(a+w); c.move_to(0,0); c.curve_to(50,-50,130,-46,176,16); c.curve_to(120,-6,60,-4,0,0); c.close_path(); out(c,('4FA05A','3F8A45')[i%2],6); c.restore()
+    [(ell(c,40+20*i,-306,12,12),out(c,'A8642E',4)) for i in range(2)]; c.restore()
+# ---- added with video 21 (The broken violin): metro platform in winter, train, violin player, broom, notes
+P.update(
+ jun=dict(top='7A2E3A',cut='hoodie',trim='F2D7A0',hair='short',haircol='1B1718',hat='none',shoe='2B2F4A',skin='F6D3A8'),
+ rosa=dict(top='F2A541',cut='overall',trim='2F8F9A',hair='bun',haircol='2B1B1A',hat='none',shoe='F2F2E8',skin='B87A4E',size=.98),
+ vic=dict(top='6A7284',cut='suit',trim='C2453D',hair='short',haircol='8A8E98',beard='8A8E98',hat='none',shoe='1E1A1C',skin='F3CBA0',size=1.05),
+ lena=dict(top='C2453D',cut='dress',trim='FFF3D6',hair='long',haircol='E0B050',hat='none',shoe='3A2E3A',skin='F9DEC0'),
+ momo=dict(top='6CC25F',cut='hoodie',trim='FFF3D6',hat='beanie',hatcol='F2A541',shoe='E2574C',skin='F9DEC0',size=.68),
+ theo=dict(top='3E5C8A',cut='hoodie',trim='F5C83A',hat='beanie',hatcol='8A5BB5',shoe='F2F2E8',skin='8A5A3A'),
+ iris=dict(top='8A5BB5',cut='dress',trim='F5C83A',hair='curly',haircol='8A3A22',hat='none',glasses=1,shoe='2B2F4A',skin='E9BD8E'))
+def train(c,x,t,ppl=(),col='3FA0A8'):
+    """long metro train behind the platform; x = left end; ppl = [(x in train, name, mood)] at the windows"""
+    n=1500; c.save(); c.translate(x,0); rr(c,0,880,n,520,46); out(c,'E9ECEF',10); c.rectangle(5,1236,n-10,60); fill(c,col); c.rectangle(5,1312,n-10,14); fill(c,'F5B82E')
+    for i in range(5):
+        a=60+i*290; rr(c,a,960,190,210,22); out(c,'FFF0C4',8); c.save(); rr(c,a+4,964,182,202,20); c.clip()
+        for px,w,m in ppl:
+            if a-40<px<a+230: fig(c,w,px,1330,.62,1 if i%2 else -1,lh=(-90,-80+20*math.sin(t*6+px)),rh=(90,-80-20*math.sin(t*6+px)),mood=m,t=t+px)
+        c.restore(); rr(c,a,960,190,210,22); stroke(c,INK,8)
+        if i<4: rr(c,a+206,944,68,440,10); out(c,'D5DBE2',7); c.move_to(a+240,948); c.line_to(a+240,1380); stroke(c,INK,5)
+    c.restore()
+def metro(c,t,warm=0,tr=None,ppl=(),clock='18:45',temp='-6 C',sg=1):
+    """underground platform, people at GY; warm 0 cold blue, 1 golden; tr = x of the train's left end"""
+    c.save(); W1,W2=mix('7E93AE','E8B98A',warm),mix('93A8C2','F4CFA2',warm); c.rectangle(-400,-600,1900,2100); fill(c,W1)
+    for j,y in enumerate(range(-600,880,74)):
+        for x in range(-400+(60 if j%2 else 0),1500,120): rr(c,x+3,y+3,114,68,6); fill(c,W2,.75)
+    c.rectangle(-400,560,1900,60); fill(c,mix('2F5D8A','C2453D',warm)); 
+    if sg>0: c.push_group(); rr(c,330,528,420,124,16); out(c,'22304E',10); text(c,'CENTRAL',74,540,524,'FFFFFF',1,900,ltr=True); c.pop_group_to_source(); c.paint_with_alpha(sg)
+    rr(c,20,694,230,136,14); out(c,'141A28',9); text(c,clock,56,135,684,'FFC24A',1,900,ltr=True); text(c,temp,38,135,756,'8FC4FF',1,800,ltr=True)
+    for x,q in((960,'6CC25F'),): c.rectangle(x-90,680,180,170); out(c,'F4F0E4',8); ell(c,x,750,46,40); fill(c,q); c.rectangle(x-60,806,120,12); fill(c,'8A92A0'); c.rectangle(x-40,826,80,10); fill(c,'B4BAC6')
+    c.rectangle(-400,870,1900,560); p=C.LinearGradient(0,870,0,1420); p.add_color_stop_rgb(0,*hx('1A2032')); p.add_color_stop_rgb(1,*hx('2E3448')); c.set_source(p); c.fill(); [bar(c,x,872,x,1400,20,'39415A') for x in range(-300,1500,300)]; bar(c,-400,1372,1500,1372,8,'8A92A0')
+    if tr is not None: train(c,tr,t,ppl)
+    c.rectangle(-400,1400,1900,1000); p=C.LinearGradient(0,1400,0,1920); p.add_color_stop_rgb(0,*hx(mix('AEB6C6','E6C49C',warm))); p.add_color_stop_rgb(1,*hx(mix('6E7890','A8764E',warm))); c.set_source(p); c.fill(); c.rectangle(-400,1400,1900,26); fill(c,'F5C83A'); c.rectangle(-400,1426,1900,5); fill(c,INK)
+    for i in range(6): c.rectangle(-400,1500+i*76+i*i*4,1900,5); fill(c,'000000',.12)
+    for i in range(-4,12): c.move_to(540+(i-3.5)*170,1430); c.line_to(540+(i-3.5)*250,1960); c.set_source_rgba(0,0,0,.12); c.set_line_width(5); c.stroke()
+    for x in(200,880): c.move_to(x,-600); c.line_to(x,96); stroke(c,INK,7); rr(c,x-150,92,300,34,14); out(c,'FFF6D8',7); c.move_to(x-140,130); c.line_to(x+140,130); c.line_to(x+420,1900); c.line_to(x-420,1900); c.close_path(); c.set_source_rgba(1,.95,L(.95,.7,warm),.07+.05*warm); c.fill()
+    c.restore()
+def fiddler(c,who,x,y,s,t,pl=1,mood='calm',strings=4,snap=None,lean=0,hipd=0,face=1,low=0):
+    """violin player. pl 0..1 bow speed; snap = seconds since a string broke; low 1 = violin lowered at the side"""
+    b=math.sin(t*5.2)*pl; hip=205-hipd; rh=(L(74+34*b,60,low),L(26-22*b,120,low)); lh=(L(140,96,low),L(-26,84,low)); s0=s*P[who].get('size',1)
+    fig(c,who,x,y,s,face,hip,lh=lh,rh=rh,lean=lean,tilt=L(.16+.03*b,.12,low),mood=mood,t=t,look=.35)
+    c.save(); c.translate(x,y); c.scale(s0*face,s0); hx1,hy1=165*math.sin(lean),-hip-165*math.cos(lean); a0=L(math.atan2(-22,130),math.atan2(110,10),low); ox,oy=L(16,96,low),L(4,96-60,low); c.save(); c.translate(hx1+ox,hy1+oy); c.rotate(a0)
+    bar(c,96,0,176,0,9,'5A3320'); ell(c,184,-2,11,9); out(c,'5A3320',5); c.move_to(0,0); c.curve_to(0,-40,40,-44,52,-22); c.curve_to(64,-34,104,-34,106,0); c.curve_to(104,34,64,34,52,22); c.curve_to(40,44,0,40,0,0); c.close_path(); out(c,'C8692E',7); [(c.move_to(18,q),c.line_to(172,q*.6),c.set_source_rgba(1,1,.9,.9),c.set_line_width(2.5),c.stroke()) for q in(-6,-2,2,6)[:strings]]; rr(c,66,-14,8,28,3); fill(c,'3A2018')
+    if snap is not None: w=math.exp(-1.2*snap)*18*math.sin(snap*30); c.move_to(172,-6); c.curve_to(150,-60-w,110,-50+w,96,-84-w); c.set_source_rgb(1,1,.9); c.set_line_width(4); c.stroke()
+    c.restore()
+    hxx,hyy=hx1+6+rh[0],hy1+22+rh[1]
+    if low<.5: tx,ty=hx1+ox+78,hy1+oy-14; an=math.atan2(ty-hyy,tx-hxx); ln=210; c.move_to(hxx,hyy); c.line_to(hxx+ln*math.cos(an),hyy+ln*math.sin(an)); stroke(c,INK,12); c.move_to(hxx,hyy); c.line_to(hxx+ln*math.cos(an),hyy+ln*math.sin(an)); stroke(c,'C98A4E',5)
+    else: c.move_to(hxx,hyy); c.line_to(hxx+60,hyy+150); stroke(c,INK,12); c.move_to(hxx,hyy); c.line_to(hxx+60,hyy+150); stroke(c,'C98A4E',5)
+    ell(c,hxx,hyy,16,16); fill(c,INK); c.restore()
+def violincase(c,x,y,s=1,coins=0,t=0):
+    c.save(); c.translate(x,y); c.scale(s,s); c.move_to(-150,-20); c.curve_to(-160,-110,-60,-120,-30,-86); c.curve_to(20,-100,130,-90,150,-20); c.close_path(); out(c,'2B2F4A',8); c.move_to(-134,-24); c.curve_to(-140,-94,-60,-104,-32,-70); c.curve_to(20,-84,116,-76,134,-24); c.close_path(); fill(c,'B5303A'); rr(c,-158,-26,316,44,20); out(c,'2B2F4A',8); rr(c,-140,-24,280,16,8); fill(c,'8E2430')
+    r=random.Random(4); [(ell(c,r.uniform(-116,116),-22-r.uniform(0,min(34,coins*1.2)),13,10),out(c,('FFD24A','F2E3C0')[i%4==0],4)) for i in range(coins)]; c.restore()
+def broom(c): bar(c,0,-170,0,150,9,'C98A4E'); c.move_to(-26,150); c.line_to(26,150); c.line_to(44,230); c.line_to(-44,230); c.close_path(); out(c,'F5C83A',6)
+def note(c,x,y,s=1,col='F5C83A',a=1,k=0):
+    c.save(); c.translate(x,y); c.scale(s,s); c.push_group(); ell(c,0,0,17,13); out(c,col,5); c.move_to(15,-2); c.line_to(15,-64); stroke(c,INK,8)
+    if k: ell(c,50,-8,17,13); out(c,col,5); c.move_to(65,-10); c.line_to(65,-72); stroke(c,INK,8); c.move_to(15,-62); c.line_to(65,-70); stroke(c,INK,13)
+    else: c.move_to(15,-62); c.curve_to(22,-44,44,-44,40,-20); stroke(c,INK,8)
+    c.pop_group_to_source(); c.paint_with_alpha(cl(a)); c.restore()
+def notes(c,x,y,t,n=6,sp=520,cols=('F5C83A','F7A8C0','8FD07A','8FC4FF')):
+    for i in range(n): z=(t*.32+i/n)%1; note(c,x+sp*z*(.5+.5*((i*.618)%1))*(1 if i%3 else -.6)+26*math.sin(t*3+i),y-430*z,.8+.3*(i%2),cols[i%len(cols)],math.sin(math.pi*z)*1.5,i%2)
