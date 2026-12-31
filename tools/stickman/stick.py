@@ -1073,3 +1073,138 @@ def note(c,x,y,s=1,col='F5C83A',a=1,k=0):
     c.pop_group_to_source(); c.paint_with_alpha(cl(a)); c.restore()
 def notes(c,x,y,t,n=6,sp=520,cols=('F5C83A','F7A8C0','8FD07A','8FC4FF')):
     for i in range(n): z=(t*.32+i/n)%1; note(c,x+sp*z*(.5+.5*((i*.618)%1))*(1 if i%3 else -.6)+26*math.sin(t*3+i),y-430*z,.8+.3*(i%2),cols[i%len(cols)],math.sin(math.pi*z)*1.5,i%2)
+# ---- added 1 January 2027 (The two gardens): two gardens with a fence, seeds with faces, sunflowers
+P.update(ida=dict(top='F4EBD2',cut='overall',trim='5E9A5A',hair='bun',haircol='B5482B',hat='none',shoe='F5C83A',skin='F9DEC0'),
+ bo=dict(top='F0883A',cut='overall',trim='3F5FA8',hair='spiky',haircol='2B1B1A',hat='none',shoe='7A3B2A',skin='D9A273',size=1.05))
+GSKY=dict(morning=('6CC4EE','F4F6D8'),rain=('6E86A0','C4D2D8'),night=('131C46','43588E'),dawn=('7C8FD0','FFD0B0'),gold=('F29A4E','FFE9B8'),day=('4FB4E8','EAF7E4'))
+def bed(c,x,y,w=150,hole=0):
+    ell(c,x,y,w,34); out(c,'8A5A38',7); [(ell(c,x-w*.6+i*w*.24,y-6+8*(i%2),9,5),fill(c,'6A4026')) for i in range(6)]
+    if hole: ell(c,x,y-2,w*.42*hole,17*hole); fill(c,'3A2216'); [(ell(c,x+q*w*.62,y-20*hole,44*hole,28*hole),out(c,'A06A42',6)) for q in(-1,1)]
+def dirt(c,x,y,u,dx=-160,d=.8):
+    if 0<u<d:
+        r=random.Random(4)
+        for i in range(16): v,w,q=r.uniform(.3,1.5),r.uniform(.6,1.2),r.uniform(.5,1.2); ell(c,x+dx*v*u*2,y-(760*w*u-1300*u*u),15*q,12*q); out(c,'8A5A38',3)
+def gardens(c,t,m='morning'):
+    c.save(); sky(c,*GSKY[m])
+    if m=='night': stars(c,t); moon(c,850,470,66)
+    elif m=='rain': [cloud(c,x+(t*14)%60,y,s,'AEBAC8') for x,y,s in((150,330,1.7),(520,260,2),(900,360,1.8))]
+    elif m=='dawn': sun(c,540,1180,120,t,'FFC27A')
+    elif m=='gold': sun(c,210,640,96,t,'FFC04A')
+    else: sun(c,860,380,84,t); cloud(c,(t*14+150)%1300-100,480,1); cloud(c,(t*9+700)%1300-100,620,.7)
+    houses(c); dim={'night':('1B2A4E',.62),'rain':('5A6E80',.35),'dawn':('E89A80',.16),'gold':('F0A050',.2)}.get(m)
+    land(c,'7CC25A','A9D27E','5E9A4A'); grass(c,'4E9A45',t)
+    if dim: p=C.LinearGradient(0,1020,0,1300); p.add_color_stop_rgba(0,*hx(dim[0]),0); p.add_color_stop_rgba(1,*hx(dim[0]),dim[1]); c.rectangle(-900,1020,3000,2000); c.set_source(p); c.fill()
+    w_='FFFDF4' if m!='night' else '8E9AC4'
+    for y in(1372,1424): bar(c,-300,y,1400,y,12,w_)
+    for i in range(24): x=-290+i*72; c.move_to(x-17,1462); c.line_to(x-17,1345); c.line_to(x,1318); c.line_to(x+17,1345); c.line_to(x+17,1462); c.close_path(); out(c,w_,6)
+    c.move_to(505,1466); c.line_to(575,1466); c.curve_to(580,1600,640,1800,690,2100); c.line_to(390,2100); c.curve_to(440,1800,500,1600,505,1466); c.close_path(); fill(c,'E8D6AC' if m!='night' else '56649A')
+    for i in range(8): z=.5+i*.17; ell(c,540+(-1)**i*16*z,1490+i*i*7+i*24,34*z,13*z); out(c,'C9BFB0' if m!='night' else '7A86B4',5)
+    c.restore()
+def sunflower(c,x,y,g,t,mood=1,s=1):
+    """g 0..1 height; opens above .55"""
+    if g<=0: return
+    c.save(); c.translate(x,y); c.scale(s,s); h=620*g; w=12*math.sin(t*1.4)*g; tx=w*1.6
+    c.move_to(0,0); c.curve_to(-14*g,-h*.4,14*g+w,-h*.7,tx,-h); stroke(c,INK,30*max(.5,g)+4); c.move_to(0,0); c.curve_to(-14*g,-h*.4,14*g+w,-h*.7,tx,-h); stroke(c,'5FA846',20*max(.5,g))
+    for q,k in((-1,.28),(1,.45),(-1,.62)):
+        z=min(1,max(0,g*1.7-k)*2.2)
+        if z>0: c.save(); c.translate(tx*k*.5,-h*k); c.rotate(q*(-.35+.06*math.sin(t*2+k))); c.move_to(0,0); c.curve_to(q*40*z,-62*z,q*120*z,-50*z,q*150*z,0); c.curve_to(q*100*z,34*z,q*40*z,24*z,0,0); c.close_path(); out(c,'6DBE4F',7); c.restore()
+    o=ez((g-.45)/.4); c.translate(tx,-h); r=24+76*o
+    if o>0:
+        for a0,col,l in((.13,'F0A02A',1.0),(0,'FFD23F',.92)):
+            for i in range(16): c.save(); c.rotate(i*math.pi/8+a0*1.5+.03*math.sin(t*2)); c.move_to(-17*o,-r*.8); c.curve_to(-34*o,-r*1.3,-10*o,-r*(1+.75*l*o),0,-r*(1+.85*l*o)); c.curve_to(10*o,-r*(1+.75*l*o),34*o,-r*1.3,17*o,-r*.8); c.close_path(); out(c,col,5); c.restore()
+    ell(c,0,0,r,r); out(c,'8A5230' if o>.2 else '7CC25A',8)
+    if o>.6: [ell(c,q*32,-10,10,14 if mood else 3) or fill(c,INK) for q in(-1,1)]; c.move_to(-26,22); c.curve_to(-12,46,12,46,26,22); stroke(c,INK,7); [(ell(c,q*54,16,13,9),fill(c,'E8806A',.6)) for q in(-1,1)]
+    c.restore()
+def seed(c,x,y,s,mood='sleep',t=0,rot=0):
+    c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); c.move_to(0,-62); c.curve_to(48,-20,50,44,0,58); c.curve_to(-50,44,-48,-20,0,-62); c.close_path(); out(c,'E9D3A0',7); [(c.move_to(a,-34),c.curve_to(a*1.7,0,a*1.7,20,a,44),c.set_source_rgba(.35,.2,.1,.5),c.set_line_width(5),c.stroke()) for a in(-14,14)]
+    if mood=='sleep': [(c.move_to(q*16-9,2),c.curve_to(q*16-4,9,q*16+4,9,q*16+9,2),stroke(c,INK,5)) for q in(-1,1)]; c.move_to(-7,24); c.curve_to(-3,30,3,30,7,24); stroke(c,INK,4)
+    elif mood=='dizzy': [(c.move_to(q*16-8,-6),c.line_to(q*16+8,8),c.move_to(q*16+8,-6),c.line_to(q*16-8,8),stroke(c,INK,5)) for q in(-1,1)]; ell(c,0,30,9,8+2*math.sin(t*12)); out(c,'8E2430',4)
+    else: [(ell(c,q*16,2,6,8),fill(c,INK)) for q in(-1,1)]; c.move_to(-12,20); c.curve_to(-5,32,5,32,12,20); stroke(c,INK,5)
+    c.restore()
+def magnifier(c): bar(c,0,30,0,-30,12,'8A5230'); ell(c,0,-78,46,46); out(c,'D8F2FF',11)
+# ---- added 1 January 2027 (The goalkeeper's glasses): school pitch, goal, football, mud, blurry eyes
+P.update(toto=dict(top='F5B82E',cut='plain',hair='curly',haircol='1E1614',hat='none',shoe='E2574C',skin='A86F45',size=.9),
+ rima=dict(top='8A6BD0',cut='dress',trim='FFE27A',hair='long',haircol='5A2E1E',hat='none',glasses=1,shoe='F28BB0',skin='F3CBA0',size=.86),
+ jad=dict(top='D9423D',cut='plain',hair='spiky',haircol='7A3B22',hat='none',shoe='2B2F4A',skin='F3CBA0',size=.96),
+ kofi=dict(top='D9423D',cut='plain',hair='short',haircol='1A1414',hat='none',shoe='2B2F4A',skin='7A4A30',size=.93),
+ lin=dict(top='D9423D',cut='plain',hair='bun',haircol='1E1A24',hat='none',shoe='2B2F4A',skin='F6D8B4',size=.9),
+ zed=dict(top='2F6FC0',cut='plain',hair='short',haircol='C98A3A',hat='none',shoe='1E1A1C',skin='F0C9A2',size=1.08))
+P['totog']=dict(P['toto'],glasses=1); P['rimab']=dict(P['rima'],glasses=0)
+def blurred(c,f,r,n=22):
+    """draw f(c) out of focus: r = blur radius in px, 0 = sharp"""
+    if r<1.5: f(c); return
+    c.push_group(); f(c); p=c.pop_group()
+    for i in range(n): a=i*2.4; q=r*math.sqrt(i/n); c.save(); c.translate(q*math.cos(a),q*math.sin(a)); c.set_source(p); c.paint_with_alpha(1/(i+1)); c.restore()
+def football(c,x,y,r,rot=0):
+    c.save(); c.translate(x,y); c.rotate(rot); ell(c,0,0,r,r); out(c,'FFFFFF',max(4,r*.13)); ell(c,0,0,r*.95,r*.95); c.clip()
+    def pent(a,b,q,o): c.new_path(); [(c.line_to if i else c.move_to)(a+q*math.sin(o+i*2*math.pi/5),b-q*math.cos(o+i*2*math.pi/5)) for i in range(5)]; c.close_path(); fill(c,INK)
+    pent(0,0,r*.36,0)
+    for i in range(5): an=i*2*math.pi/5; c.move_to(r*.34*math.sin(an),-r*.34*math.cos(an)); c.line_to(r*.75*math.sin(an),-r*.75*math.cos(an)); c.set_source_rgb(*hx(INK)); c.set_line_width(r*.08); c.stroke(); pent(r*.95*math.sin(an),-r*.95*math.cos(an),r*.33,an+math.pi)
+    c.restore()
+def pitch(c,t,sc=(0,5),tm='89:00',m='noon',goal=1,shk=0):
+    """muddy school pitch seen from the penalty spot; the goal is 130..950, y 980..1530"""
+    c.save(); sky(c,'62B8E8','EAF4DE'); sun(c,250,330,80,t); cloud(c,(t*18+300)%1500-200,470,1.15); cloud(c,(t*12+900)%1500-200,640,.8)
+    c.rectangle(-200,900,1500,500); out(c,'E8B98A',8); c.rectangle(-220,870,1540,46); out(c,'B5563F',8)
+    for i in range(9): c.rectangle(-150+i*160,960,92,110); out(c,'BFE3F2',7); c.move_to(-104+i*160,960); c.line_to(-104+i*160,1070); stroke(c,INK,5)
+    for i in range(8): x=-160+i*190; ell(c,x,1270,120,110); out(c,('4E9A4A','5BAA52')[i%2],7)
+    c.rectangle(-400,1330,1900,900); p=C.LinearGradient(0,1330,0,1920); p.add_color_stop_rgb(0,*hx('7CC25A')); p.add_color_stop_rgb(1,*hx('3E8040')); c.set_source(p); c.fill(); [(c.move_to(540+(i-4)*190,1330),c.line_to(540+(i-3)*190,1330),c.line_to(540+(i-3)*420,2300),c.line_to(540+(i-4)*420,2300),c.close_path(),fill(c,'FFFFFF',.09)) for i in range(0,9,2)]
+    c.move_to(-400,1540); c.line_to(1500,1540); c.set_source_rgba(1,1,1,.85); c.set_line_width(12); c.stroke()
+    for x,y,w in((540,1580,330),(230,1690,150),(860,1740,190),(430,1850,210)): ell(c,x,y,w,w*.15); fill(c,'7A5232',.9); ell(c,x-w*.15,y-3,w*.6,w*.07); fill(c,'9A6E48'); ell(c,x+w*.2,y+2,w*.3,w*.035); fill(c,'BFD8E4',.6)
+    # score board
+    bar(c,880,900,880,820,16,'46506A'); bar(c,1010,900,1010,820,16,'46506A'); rr(c,800,640,270,190,18); out(c,'22304A',9); text(c,'%d : %d'%sc,84,935,630,'FFD94A',1,900,ltr=True); text(c,tm,40,935,750,'FFFFFF',1,800,ltr=True)
+    if goal:
+        c.set_line_width(4); z=14*math.sin(shk*26)*math.exp(-4*shk) if shk>0 else 0
+        for i in range(17): x=150+i*49; c.move_to(x,1000); c.curve_to(x+z,1200,x+(540-x)*.08+z,1350,x+(540-x)*.1,1500); c.set_source_rgba(1,1,1,.62); c.stroke()
+        for i in range(11): y=1010+i*48; c.move_to(145,y); c.curve_to(400,y+z,680,y+z,935,y); c.set_source_rgba(1,1,1,.62); c.stroke()
+        bar(c,130,1545,130,985,22,'FFFFFF'); bar(c,950,1545,950,985,22,'FFFFFF'); bar(c,130,985,950,985,22,'FFFFFF')
+    c.restore()
+def mudspots(c,x,y,s,seed=1,n=9): 
+    r=random.Random(seed); [(ell(c,x+r.uniform(-60,60)*s,y+r.uniform(-330,-20)*s,r.uniform(7,19)*s,r.uniform(6,15)*s),fill(c,'6A4428',.95)) for _ in range(n)]
+def mop_(c,x,y,s=1): c.save(); c.translate(x,y); c.scale(s,s); bar(c,0,0,30,-400,12,'C98A4E'); [(c.move_to(26,-396),c.curve_to(q*30,-450,q*60,-380,q*62,-300),stroke(c,INK,24),c.move_to(26,-396),c.curve_to(q*30,-450,q*60,-380,q*62,-300),stroke(c,'F0E6D0',14)) for q in(-1.1,-.6,0,.6,1.1)]; c.move_to(-70,-70); c.line_to(70,-70); c.line_to(54,40); c.line_to(-54,40); c.close_path(); out(c,'4C9ED0',8); c.restore()
+def specs(c,s=1): c.save(); c.scale(s,s); [(ell(c,q*30,0,23,23),c.set_source_rgba(.85,.95,1,.35),c.fill_preserve(),stroke(c,INK,6)) for q in(-1,1)]; c.move_to(-7,0); c.line_to(7,0); stroke(c,INK,6); c.restore()
+# ---- added 1 January 2027 (The empty chair): garden wedding at sunset, string lights, chairs, wedding cake, shy neighbour's house
+def _flowerc(c,k,t): [(ell(c,-66+26*i,-70-26*math.sin(i*math.pi/5),17,16),out(c,('F7A8C0','FFFFFF','F28B70')[i%3],5)) for i in range(6)]
+def _bow(c,k,t): [(c.move_to(20,-104),c.line_to(20+q*44,-128),c.line_to(20+q*44,-82),c.close_path(),out(c,k.get('hatcol','E2574C'),6)) for q in(-1,1)]; ell(c,20,-104,11,11); out(c,k.get('hatcol','E2574C'),5)
+HAT.update(flowers=_flowerc,bow=_bow)
+P.update(noor=dict(top='FFFFFF',cut='dress',trim='F7C8D8',hair='long',haircol='3A1E1A',hat='flowers',shoe='FFFFFF',skin='DDA27C'),
+ elias=dict(top='3B4F8A',cut='suit',trim='F28B70',hair='curly',haircol='2B1A14',hat='none',shoe='2B1A14',skin='B57F56',size=1.05),
+ hugo=dict(top='7FA08A',cut='plain',hair='short',haircol='A9A9B4',hat='none',glasses=1,beard='A9A9B4',shoe='6B4A33',skin='F3CBA0',size=1.02),
+ hugos=dict(top='8A5A44',cut='suit',trim='F5C83A',hair='short',haircol='A9A9B4',hat='none',glasses=1,beard='A9A9B4',shoe='3A2620',skin='F3CBA0',size=1.02),
+ pia=dict(top='F5B0C8',cut='dress',trim='FFFFFF',hair='curly',haircol='C9682E',hat='bow',hatcol='FFFFFF',shoe='FFFFFF',skin='F9DEC0',size=.66),
+ tante=dict(top='3FA0A8',cut='dress',trim='F5C83A',hair='bun',haircol='6B4A3A',hat='none',shoe='F5C83A',skin='E9BD8E',size=.97),
+ uncle=dict(top='C98A3A',cut='suit',trim='3F6FA8',hair='short',haircol='1E1614',beard='1E1614',hat='none',shoe='3A2620',skin='8A5A3A',size=1.04))
+def lightstring(c,x0,y0,x1,y1,t,sag=90,n=9,on=1,k=0):
+    c.move_to(x0,y0); c.curve_to(L(x0,x1,.33),y0+sag*1.3,L(x0,x1,.66),y1+sag*1.3,x1,y1); stroke(c,'3A2A3A',5)
+    for i in range(1,n): q=i/n; x=L(x0,x1,q); y=L(y0,y1,q)+sag*1.3*3*q*(1-q)*1.0; on and glow(c,x,y+16,74,'FFD98A',.55*on*(.8+.2*math.sin(t*3+i*2+k))); ell(c,x,y+15,11,15); out(c,'FFE9A8' if on else 'C9C2B4',4)
+def wedding(c,t,k=0,house=1,on=1):
+    """garden at sunset; k 0 sunset .. 1 dusk with stars; the shy neighbour's house is on the right behind the hedge"""
+    c.save(); sky(c,mix('F0785A','2E2A66',k),mix('FFE0A0','E58A8A',k)); k>.4 and stars(c,t,int(60*k)); k<.7 and sun(c,300,L(1010,1230,k),110,t,'FFB84A'); cloud(c,(t*10+620)%1500-200,430,1,mix('FFD0B8','8A6AA0',k)); cloud(c,(t*7+120)%1500-200,600,.7,mix('FFD0B8','8A6AA0',k))
+    c.move_to(-400,1500); [c.line_to(x,1250-60*math.sin(x*.005+1)) for x in range(-400,1500,30)]; c.line_to(1500,1500); c.close_path(); fill(c,mix('C9805E','5A4676',k))
+    if house:
+        c.rectangle(800,1010,300,420); out(c,mix('EAD2B0','A58AA0',k),8); c.move_to(760,1020); c.line_to(950,850); c.line_to(1140,1020); c.close_path(); out(c,mix('A8563F','6E3E58',k),8); rr(c,850,1110,120,130,10); out(c,'FFE39A',8); c.move_to(910,1110); c.line_to(910,1240); stroke(c,INK,5)
+    for i in range(13): x=-280+i*140; ell(c,x,1400,96,84+8*(i%3)); out(c,mix(('5E9A4A','6BAA54')[i%2],'2F4A5A',k*.75),7); [(ell(c,x-40+34*j,1370+22*(j%2),9,9),fill(c,('F7A8C0','FFFFFF','F28B70')[(i+j)%3])) for j in range(3)]
+    p=C.LinearGradient(0,1430,0,1920); p.add_color_stop_rgb(0,*hx(mix('9CC860','4E6A6E',k))); p.add_color_stop_rgb(1,*hx(mix('5A9048','26384E',k))); c.rectangle(-400,1430,1900,1100); c.set_source(p); c.fill(); q=random.Random(7)
+    for i in range(60): x,y=q.randint(-200,1300),q.randint(1450,1900); c.move_to(x,y); c.line_to(x+4*math.sin(t*2+i),y-22); c.set_source_rgba(*hx(mix('4E8A3E','2A4450',k)),.8); c.set_line_width(6); c.set_line_cap(1); c.stroke()
+    [bar(c,x,1450,x,760,16,'8A5A3A') for x in(20,1060)]; lightstring(c,20,770,1060,770,t,130,12,on); lightstring(c,-300,700,20,770,t,60,5,on,2); lightstring(c,1060,770,1380,700,t,60,5,on,4); c.restore()
+def chair(c,x,y,s=1,ribbon='F7A8C0',f=1):
+    c.save(); c.translate(x,y); c.scale(s*f,s); bar(c,-52,0,-46,-130,12,'FFFFFF'); bar(c,52,0,46,-130,12,'FFFFFF'); bar(c,-46,-130,-58,-330,12,'FFFFFF'); [bar(c,-51-i*2.5,-180-i*46,46-i*2,-180-i*46,9,'FFFFFF') for i in range(0)]; rr(c,-66,-146,130,26,10); out(c,'FFFFFF',7); rr(c,-74,-344,30,190,12); out(c,'FFFFFF',7)
+    ribbon and (c.move_to(-60,-250),c.curve_to(-110,-280,-120,-220,-62,-240),c.curve_to(-110,-200,-96,-170,-58,-232),c.close_path(),out(c,ribbon,5)); c.restore()
+def ltable(c,x,y,w=620,cloth='FFFFFF'):
+    c.move_to(x-w/2,y-190); c.line_to(x+w/2,y-190); c.line_to(x+w/2+14,y-10); n=int(w/70)
+    for i in range(n): X=x+w/2+14-(w+28)*(i+.5)/n; c.curve_to(X+24,y+16,X-24,y+16,x+w/2+14-(w+28)*(i+1)/n,y-10)
+    c.close_path(); out(c,cloth,8); rr(c,x-w/2-10,y-206,w+20,28,10); out(c,cloth,7); [(c.move_to(x-w/2+w*(i+.5)/6,y-170),c.line_to(x-w/2+w*(i+.5)/6+4,y-20),c.set_source_rgba(.5,.3,.4,.18),c.set_line_width(8),c.stroke()) for i in range(6)]
+def wcake(c,x=0,y=0,s=1,col='FFF4E6',top=1,t=0):
+    c.save(); c.translate(x,y); c.scale(s,s); ell(c,0,4,140,20); out(c,'D8C0A0',7)
+    for w,h,b,cc in((112,84,0,col),(80,76,-84,'F9D2DC'),(50,66,-160,col)): rr(c,-w,b-h,2*w,h,14); out(c,cc,7); [(ell(c,-w+16+i*(2*w-32)/6,b-h+8,13,12),fill(c,'FFFFFF')) for i in range(7)]; [(ell(c,-w+26+i*(2*w-52)/4,b-h*.38,9,9),out(c,('E2574C','F28B70')[i%2],4)) for i in range(5)]
+    if top: heart(c,0,-252,1.1)
+    c.restore()
+def splat(c,x,y,u):
+    """a cake that has just hit the grass"""
+    k=min(1,back(u,.35)); ell(c,x,y,190*k,34*k); out(c,'FFF4E6',7); [(ell(c,x+a*k,y-14-b*k,r,r*.8),out(c,cc,6)) for a,b,r,cc in((-90,10,44,'F9D2DC'),(10,30,56,'FFF4E6'),(96,8,38,'F9D2DC'),(-30,58,30,'FFF4E6'))]; [(ell(c,x-130+44*i,y-6-18*(i%3),9,9),out(c,'E2574C',4)) for i in range(7)]
+    if u<.8:
+        r=random.Random(5)
+        for i in range(20): vx,vy=r.uniform(-420,420),r.uniform(300,900); ell(c,x+vx*u,y-20-vy*u+1400*u*u,13*(1-u),13*(1-u)); fill(c,('FFF4E6','F9D2DC')[i%2])
+def hugohome(c,t,mood='laugh'):
+    """the neighbour's kitchen in the evening, window to the party"""
+    c.save(); sky(c,'C9A07E','DDB890'); [(c.rectangle(x,-300,46,1760),fill(c,'FFFFFF',.10)) for x in range(-400,1500,120)]; c.rectangle(-400,1440,1900,1000); fill(c,'8A5A44'); [(c.rectangle(-400,1440+i*84,1900,5),fill(c,'000000',.14)) for i in range(7)]; c.rectangle(-400,1412,1900,30); out(c,'FFF6E4',6)
+    rr(c,560,600,440,430,14); out(c,'8A5230',20); c.save(); c.rectangle(574,614,412,402); c.clip(); sky(c,'F0785A','FFE0A0'); c.translate(560,470); c.scale(.42,.42); wedding(c,t,0,0); [fig(c,w,x,1560,.9,1,lh=(-90,-60),rh=(90,-70+20*math.sin(t*6+i)),mood=mood,t=t+i) for i,(w,x) in enumerate((('tante',250),('uncle',500),('pia',720)))]; c.restore(); c.move_to(780,610); c.line_to(780,1020); c.move_to(570,815); c.line_to(990,815); stroke(c,INK,10); c.rectangle(530,1024,500,28); out(c,'8A5230',8); c.restore()

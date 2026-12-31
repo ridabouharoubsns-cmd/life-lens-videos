@@ -57,6 +57,19 @@ Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, 
 - Good stories: someone gives up something for others, and one person notices. Always end with warmth or rescue; nobody dies, no blood.
 - Each day mix the two styles: 3 cinematic and 3 classic.
 
+- Added on 1 January 2027 (`tube.py`): `man(hold=, hold2=, body=)` (props in the front/back hand, coat or name plate on the body), moods `sing` and `talk`, `reach(...)` (where a hand is), `lights(c,[(x,y,r)],a)` (dark with holes of light), sounds `voice` (humming, no words) and `strings`. New tops: puffs, helmet, minerbeard, longbeard, starlet, braid, hood, tuft, capt, oldcap. People: tika, bram, odo, fay, old, new, suri, otto, nia, dane, maro, ebba. Things: `goose`, `wing`, `flock`, `cliffs(gold|grey|storm|dawn)`, `sack`, `sorrow`, `firework`, `show`, `nycity`, `clockface`, `hill`, `floodsky`, `flood`, `rboat`, `oar`, `house2`, `blanket`. In `stc4.py`: `tunnel`, `gem`, `flies`. Finished examples: stc2, stc4, stc8, stny.
+- A raised arm only shows well when the hand is to the side, e.g. rh=(112,-84); (60,-60) covers the face. `lf=`/`rf=` and `**stride()` together crash: use one or the other.
+- Keep people between x=130 and x=950 when zooming, the edges cut them off.
+
+## Classic additions, 1 January 2027 (`stick.py`)
+People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin, zed, hugo, hugos (suit), noor, elias, pia, tante, uncle. Places: `gardens(c,t,morning|rain|night|dawn|gold|day)`, `pitch(c,t,score,time)`, `wedding(c,t,k 0 sunset..1 dusk)`, `hugohome`. Things: `bed`, `dirt`, `sunflower(g)`, `seed(mood)`, `football`, `blurred(c,f,r)` (out of focus), `specs`, `mop_`, `chair`, `ltable`, `wcake`, `splat`, `lightstring`.
+
+## Before every full render
+`python3 check.py stNN` draws all shots at 15 fps and makes the sound in about 40 s; it finds crashes and shows the sound level. A full render takes 5-6 minutes on 2 cores; run two at a time, each in its own copy of the folder.
+
+## Six a day (from 1 January 2027)
+01:00, 08:00, 10:30, 13:00, 16:30, 20:00 Casablanca, alternating cinematic and classic.
+
 ## Publishing files without filling the repository
 Do NOT commit new MP4 files to main. Put them on the branch `media`, which holds only recent videos and always has ONE commit:
 ```
