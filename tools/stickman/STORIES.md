@@ -26,3 +26,14 @@
 - [ ] 25 The empty chair: open-air wedding at sunset, a place is kept for a shy neighbour nobody invited before; he arrives with the cake that saves the party. Goal: include people. "Leave one chair open."
 - [ ] 26 The climber's rope: icy cliff at golden sunrise, VERA must choose between the summit and a slipping rival; next year a flag with both names is there. Goal: people before prizes. "The top can wait."
 - [ ] 27 The night baker's window: small street at 4 AM, he draws a smile in the flour on the glass every day for a tired nurse going home; one day the smile is drawn back. Goal: tiny kindness. "Leave a smile behind."
+- [x] C1 The one in front (cinematic, cine-front.mp4): Sol shields four friends from a snowstorm and freezes outside the cabin; little Pip looks back. "Look back for the one who walked in front."
+
+# Cinematic stories (tube.py)
+- [ ] C2 The last seat: rescue boat in a flooded street at night, one seat left; old MOSS gives it to a child he does not know; at dawn the child returns rowing the boat. "What you give finds its way back."
+- [ ] C3 The rope: icy cliff at sunrise, four climbers on one rope; the smallest is the only one who can reach the hook. "No one is too small to save the day."
+- [ ] C4 The firefly tunnel: collapsed mine, the lamp dies; RUBI, who fears the dark, sings so the others can follow her voice. "Brave means scared, and still going."
+- [ ] C5 The heavy door: storm shelter, KOBO holds the door against the wind until everyone is in; then ten hands pull him inside. "Hold the door. Someone will hold yours."
+- [ ] C6 The bridge of hats: desert canyon at noon, a frightened stranger freezes halfway on a rope bridge; the whole line walks back for him. "Nobody crosses alone."
+- [ ] C7 The volcano bell: village at dusk, the boy everyone called a liar rings the bell; only one person believes him, then all are saved. "Listen before you judge."
+- [ ] C8 The broken wing: autumn cliff, PIP repairs a fallen bird's wing with her only scarf; in winter the flock covers her from the snow. "Small care, big wings."
+- [ ] C9 The torch relay: endless night march, each carrier passes on a dying torch; the last one lights the whole valley. "Pass the light on."

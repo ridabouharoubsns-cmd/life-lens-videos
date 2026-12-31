@@ -236,7 +236,7 @@ def hd(SH,audio,out_,only=None,fps=60,X=.32):
     if only:
         im=[cv2.resize(fr(t),(432,768),interpolation=3) for t in only]; im+=[im[0]*0]*(-len(im)%4 if len(im)>4 else 0); rows=[np.hstack(im[i:i+4]) for i in range(0,len(im),4)]; Image.fromarray(np.vstack(rows)).resize((1296,576*len(rows))).save(out_); return
     au=audio(T,st); w=wave.open('a.wav','wb'); w.setparams((1,2,44100,0,'NONE','')); w.writeframes((au*32767).astype('<i2').tobytes()); w.close()
-    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {fps} -i - -i a.wav -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest tmp.mp4'.split(),stdin=subprocess.PIPE)
+    p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {fps} -i - -i a.wav -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest tmp.mp4'.split(),stdin=subprocess.PIPE)
     for i in range(round(T*fps)): p.stdin.write(fr(i/fps).tobytes())
     p.stdin.close(); assert p.wait()==0; os.rename('tmp.mp4',out_)
 # ---- natural motion helpers (u = seconds since the move starts, d = its length)

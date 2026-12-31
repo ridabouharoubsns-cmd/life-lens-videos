@@ -49,3 +49,19 @@ Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, 
 - Added with videos 19-22 (`stick.py`): sea `swell`+`wv` (a boat rides at y+wv), `nightsky(c,t,storm,flash)`, `bolt`, `beam`, `searock`, `lighthouse`, `boat(ppl=)`, `lamproom`, `pier`+`pier2`; road `country(c,t,sx)`, `cow(mood,shades,head=1 for the icon)`, `cabrio(ppl=)`, `roadsign`, `roadmap`, `swimring`; desert `dunes(c,t,k 0 dawn..2 noon,sx)`, `wstone` (word stone), `pack`+`straps` (draw pack, person, straps), `camel`, `palm`; station `metro(c,t,warm,tr,ppl)`, `train`, `fiddler`, `violincase`, `broom`, `note(s)`. In `st21.py`: `dance` (one bounce per beat). People: marla, finn, wren, dan, dot, gus, kai, yusuf, rik, tess, bob, jun, rosa, vic, lena, momo, theo, iris. Hat: turban.
 - Moral lines: at most about 24 letters each, or they touch the panel edge. Keep signs and faces out of y 230-680 in the last shot.
 - Listing four new scheduled posts took about 7 minutes; the calls had all worked. Wait, do not post again.
+
+## Second style: cinematic figures (approved by the user, 31 December 2026)
+`tube.py` (import it after `stick.py`) and the finished example `st_real.py` ("The one in front"). Thick single-colour bodies, big emotions, strong light (fire, storm, door light, rim light), real danger or sacrifice, sad then hopeful music.
+- `man(c, who, x, y, s, f, hip, lean, lf, rf, lh, rh, mood, rim, ice, wind, scarf...)`; moods: smile, joy, brave, strain, worry, sad, cry, shock, peace, tender, sleep. People in `CAST`; add new ones with their own colour and one clear mark. Never use a plain white hero, or characters that look like another page's.
+- Use `lift` and `cam` so the people fill the frame; no big empty sky. Extend the ground below y=2600 when zooming.
+- Good stories: someone gives up something for others, and one person notices. Always end with warmth or rescue; nobody dies, no blood.
+- Each day mix the two styles: 3 cinematic and 3 classic.
+
+## Publishing files without filling the repository
+Do NOT commit new MP4 files to main. Put them on the branch `media`, which holds only recent videos and always has ONE commit:
+```
+git worktree add --detach /tmp/media && cd /tmp/media && git checkout --orphan media-new && git rm -rfq . 
+# copy in the new MP4 files, plus any video not yet posted
+git add . && git commit -qm "Current videos" && git push -f origin media-new:media
+```
+Force-push only the branch `media`, never main. Links: https://raw.githubusercontent.com/ridabouharoubsns-cmd/life-lens-videos/media/<file>. Facebook copies the file when the post is scheduled, so files may be replaced the next day.
