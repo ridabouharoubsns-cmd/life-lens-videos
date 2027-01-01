@@ -80,9 +80,10 @@ People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin
 - So: (1) second 0-1 shows the strangest or most tense moment, already moving, with a hook line of at most 8 words that opens a question; (2) length: see "Length" below; (3) something changes every 2-3 s; (4) the answer comes near the end, the moral is short, the end stays at most 3-4 s; (5) the story should make someone want to send it to a friend, a parent or a workmate.
 - Each run reads the numbers again (Windsor get_data, facebook_organic: reels_description, fb_reels_total_plays, fb_reels_replay_count, post_video_avg_time_watched, post_video_social_actions_share, post_video_total_reactions, post_video_followers, last_7dT), compares kinds, makes more of what works, drops what does not, and updates this section in a few lines. Young posts have fewer plays: compare the watch time first.
 
-## Length: one to two minutes (the user, 1 January 2027)
-Every video is 60-120 s. Aim for 65-88 s: Reels under 90 s are shown in more places; go up to 120 s only for a story that needs it. People left the old 37 s videos after 7 s, so a longer video needs MORE story, never slower scenes or longer pauses:
-- 14-22 shots of 3-6 s, in chapters: hook (0-3 s, a question) | who and what they want (to 12 s) | first try goes wrong (to 28 s) | it gets worse, a new person or place (to 45 s) | the lowest moment or a surprise turn (to 60 s) | the big scene and the answer to the hook | short ending, 4 s.
+## Length: one to three minutes (the user, 1 January 2027)
+Every video is 60-180 s. Mix them through the day: about half 65-88 s (Reels under 90 s are shown in more places), the rest 90-150 s, and up to 180 s for the one or two strongest stories. People left the old 37 s videos after 7 s, so a longer video needs MORE story, never slower scenes or longer pauses:
+- Over 90 s: two full turns instead of one, a second person with a wish of their own, 24-40 shots, at least 5 places or times, and a small answer about halfway that opens a bigger question.
+- About 75 s: 14-22 shots of 3-6 s, in chapters: hook (0-3 s, a question) | who and what they want (to 12 s) | first try goes wrong (to 28 s) | it gets worse, a new person or place (to 45 s) | the lowest moment or a surprise turn (to 60 s) | the big scene and the answer to the hook | short ending, 4 s.
 - A new question or turn about every 10-12 s, before the last one is fully answered. At least 3 places or times of day, and at least 2 people who change.
 - Mix wide shots, medium shots and close-ups; plant a small thing early that matters at the end.
 - Music follows the chapters (a theme that comes back changed), with a clear quiet moment before the big scene.
