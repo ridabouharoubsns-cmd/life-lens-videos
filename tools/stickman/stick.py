@@ -1208,3 +1208,16 @@ def hugohome(c,t,mood='laugh'):
     """the neighbour's kitchen in the evening, window to the party"""
     c.save(); sky(c,'C9A07E','DDB890'); [(c.rectangle(x,-300,46,1760),fill(c,'FFFFFF',.10)) for x in range(-400,1500,120)]; c.rectangle(-400,1440,1900,1000); fill(c,'8A5A44'); [(c.rectangle(-400,1440+i*84,1900,5),fill(c,'000000',.14)) for i in range(7)]; c.rectangle(-400,1412,1900,30); out(c,'FFF6E4',6)
     rr(c,560,600,440,430,14); out(c,'8A5230',20); c.save(); c.rectangle(574,614,412,402); c.clip(); sky(c,'F0785A','FFE0A0'); c.translate(560,470); c.scale(.42,.42); wedding(c,t,0,0); [fig(c,w,x,1560,.9,1,lh=(-90,-60),rh=(90,-70+20*math.sin(t*6+i)),mood=mood,t=t+i) for i,(w,x) in enumerate((('tante',250),('uncle',500),('pia',720)))]; c.restore(); c.move_to(780,610); c.line_to(780,1020); c.move_to(570,815); c.line_to(990,815); stroke(c,INK,10); c.rectangle(530,1024,500,28); out(c,'8A5230',8); c.restore()
+# ---- added 1 January 2027 (The night shift): security room with a wall of screens, street at midnight
+P.update(ben=dict(top='2F4A7A',cut='suit',trim='1E2A44',hair='short',haircol='2B1B1A',beard='2B1B1A',hat='guard',shoe='1E1A1C',skin='C98F62',size=1.04),
+ lou=dict(top='F5C83A',cut='hoodie',trim='E2574C',hair='pigtails',haircol='2B1B1A',hat='none',shoe='8A5BB5',skin='D9A273',size=.72),
+ wife=dict(top='B5485E',cut='dress',trim='F5C83A',hair='long',haircol='3A201A',hat='none',shoe='5A2A3A',skin='E0AE84',size=.97),
+ omi=dict(top='7A9AB5',cut='dress',trim='FFFFFF',hair='bun',haircol='E9E4DC',hat='none',glasses=1,shoe='4A4A5A',skin='C98F62',size=.9))
+def _guard(c,k,t): c.move_to(-86,-44); c.curve_to(-96,-112,-60,-128,0,-128); c.curve_to(60,-128,96,-112,90,-44); c.close_path(); out(c,'24365C',8); rr(c,-90,-62,184,26,10); out(c,'1A2440',7); c.move_to(20,-44); c.curve_to(80,-46,120,-30,124,-16); c.curve_to(90,-28,50,-30,16,-32); c.close_path(); out(c,'1A2440',7); ell(c,10,-92,15,17); out(c,'F5C83A',5)
+HAT['guard']=_guard
+def screen(c,x,y,w,h,f,lab='',on=1):
+    rr(c,x-12,y-12,w+24,h+24,16); out(c,'20263A',9); c.save(); rr(c,x,y,w,h,8); c.clip(); c.translate(x,y); f(c); [(c.rectangle(0,i*9,w,3),fill(c,'000000',.07)) for i in range(int(h//9)+1)]; c.restore(); lab and text(c,lab,30,x+w/2,y+h-52,'FFFFFF',.9,800,ltr=True)
+def cupcake(c,x=0,y=0,s=1,t=0,lit=1):
+    c.save(); c.translate(x,y); c.scale(s,s); c.move_to(-36,-44); c.line_to(36,-44); c.line_to(26,0); c.line_to(-26,0); c.close_path(); out(c,'E2574C',6); [(ell(c,a,b,r,r*.8),out(c,'FFF0DC',6)) for a,b,r in((-20,-52,24),(20,-52,24),(0,-72,25))]; bar(c,0,-92,0,-130,7,'8FC4FF')
+    if lit: glow(c,0,-146,110,'FFD27A',.6); w=3*math.sin(t*11); c.move_to(-8,-134); c.curve_to(-11,-150,w,-158,w,-170); c.curve_to(6,-156,12,-148,8,-134); c.close_path(); fill(c,'FFB03A')
+    c.restore()

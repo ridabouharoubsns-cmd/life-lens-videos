@@ -66,15 +66,31 @@ People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin
 
 - Volcano story (`tube.py`): people timo, sela, gorr, lume, fenn; `volcano(k night, heat, er eruption)`, `village(...,bx bell x,ba angle)`, `bellframe`, `ash`; `ringer` and `rope` in `stc7.py`.
 
+- Night shift (`stick.py`): people ben, lou, wife, omi; hat guard; `screen`, `cupcake`; `st31.py` has `control` (room with six screens), `family`, `sign`.
+
 ## Before every full render
 `python3 check.py stNN` draws all shots at 15 fps and makes the sound in about 40 s; it finds crashes and shows the sound level. A full render takes 5-6 minutes on 2 cores; run two at a time, each in its own copy of the folder.
 
-## Ten a day (the user, 1 January 2027)
-01:00, 08:00, 10:30, 13:00, 14:45, 16:30, 18:15, 20:00, 21:15, 22:30 Casablanca.
-8 as before (4 cinematic, 4 classic, alternating) plus 2 in the style of an example video that the user gives (14:45 and 21:15). Keep all ten varied.
+## Twelve a day, one every two hours (the user, 1 January 2027)
+00:00, 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00 Casablanca. Change the look and kind: never more than 2 to 4 videos in a row of the same kind, new people, new faces, new ideas.
 
-## Style of the user's example video
-Not written yet: the user sent a Facebook reel link on 31 December 2026 that cannot be opened from here. Until the video or screenshots arrive and its style is described below, make these 2 in the cinematic style with a strong emotional story. Take only the style and way of telling from an example, never its story, characters or footage.
+## What the page's own numbers say (read 1 January 2027: 18 videos, 27-31 December)
+- 6,477 followers, but each video reaches only 200-300 people, with 0 shares. People watch 4.5-12.7 s on average of 37 s. Keeping them watching is the problem, not the number of posts.
+- Watched longest: the king's rock 12.7 s, umbrella 11.0, stairs 10.1, snow path 9.3, lantern 9.0. They open with a question that only the end answers ("what is under the rock?"). Shortest: burnt cake 4.5, tree 5.0, lighthouse 5.2: slow or unclear start. Most plays: bread and dog 386, wrong turn (funny) 322, tree 316.
+- So: (1) second 0-1 shows the strangest or most tense moment, already moving, with a hook line of at most 8 words that opens a question; (2) 18-30 s, longer only when the story earns it; (3) something changes every 2-3 s; (4) the answer comes near the end, the moral is short, the end stays at most 3-4 s; (5) the story should make someone want to send it to a friend, a parent or a workmate.
+- Each run reads the numbers again (Windsor get_data, facebook_organic: reels_description, fb_reels_total_plays, fb_reels_replay_count, post_video_avg_time_watched, post_video_social_actions_share, post_video_total_reactions, post_video_followers, last_7dT), compares kinds, makes more of what works, drops what does not, and updates this section in a few lines. Young posts have fewer plays: compare the watch time first.
+
+## Kinds to rotate
+A classic funny (short silent comedy, 15-22 s, a surprise at the end) | B classic heart-warming | C cinematic rescue or sacrifice (`tube.py`) | D painted film (`ink.py`) | E build-up: starts tiny or cheap and grows step by step with a problem and a fix (the cartoon format with the most views in December 2026) | F two lives side by side | G a character talks to the viewer ("Hey, you.") | H a special day: look up what is celebrated that day or week (holidays, seasons, back to work, big sports events) and make one natural story for it; the last days of the old and first days of the new year: now and then an ordinary New Year story.
+
+## Painted film style (`ink.py`, from the example video the user gave on 1 January 2027; finished example `ink1.py`)
+Hand-drawn film look: muted cold colours, painted sky, mist, paper grain, thin ink lines, real human proportions, ONE strong accent colour, wide shots cut against close-ups of a face, hands or boots, a symbolic story with almost no text, soft piano, strings and flute. People move on twos (`on12(u)`), the camera stays smooth. Use `endtext` instead of the boxed moral. Have: `psky`, `mist`, `meadow`, `tufts`, `rockface`, `grain`, `grade`, `human`, `head` (close-up), `bighand`, `plane`, `endtext`, `hook` in ink1. New people go in `WHO`; give them their own hair, coat and face. Only the style comes from the example, never its story (a boy, stones, a castle), characters or pictures.
+
+## Words on screen and captions (the user, 1 January 2027: clear English that means something, not word-for-word translation)
+- Write what a native speaker would really say, in short everyday sentences. Read each line aloud: if nobody would say it, rewrite it. Good: "Not this year, sweetheart." "We saved you some cake." Bad: "Every obstacle hides a gift.", "Put it down the mean words".
+- Large, high contrast, at most 6-8 words at once, at least 1.5 s on screen, never over a face or another sign.
+- Caption: line 1 is the hook (a question stays open, do not give away the end), line 2 one honest thought or a real question. No "tag a friend" or "share if" begging, no capitals, no links.
+- Hashtags: 3 to 5 that fit the video: #LifeLens, one broad (#animation or #reels), two or three for the exact topic (#shortfilm #nightshift #grandparents #kindness #football ...). Change them from video to video. Meta itself says that no more than five work best.
 
 ## Sound: only `clean.py` from now on (the user, 31 December 2026: clean and clear sound that means something)
 Real recorded instruments with FluidSynth and the free FluidR3 sound font: `apt-get update; apt-get install -y fluidsynth fluid-soundfont-gm`. Import it with `from clean import Song`; `audio(T,s)` returns `S.out()` (stereo, about -15.5 LUFS, quiet and loud scenes evened out). Finished example: `stc7.py`.

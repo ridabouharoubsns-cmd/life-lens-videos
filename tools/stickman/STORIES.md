@@ -29,6 +29,11 @@
 - [ ] 28 The last slice: night train, a hungry student hides his empty lunch box behind a book; the whole carriage quietly "has too much food". Goal: help without shaming. "Give so nobody feels small."
 - [ ] 29 The upside-down map: funny treasure hunt on a windy island, two rival brothers each have half a map and dig on the wrong side. Goal: share what you know. "Half a map finds nothing."
 - [ ] 30 The clockmaker's gift: narrow workshop on a snowy afternoon, old EDO repairs everybody's watches but is always too busy for his grandson, who brings a clock without hands. Goal: time for family. "Time is what you give."
+- [x] 31 The night shift (ordinary New Year story the user asked for on 1 January 2027): guard BEN watches the whole world celebrate on his screens, alone; then his family shows up on the front door camera. "Thank you for working. Happy New Year!" (stick-nightshift.mp4, scheduled 2027-01-01 05:00 Casablanca, people: ben, lou, wife, omi, place: security room, snowy street at midnight, post 1190706620787145_122163021105359838)
+- [ ] 32 One chair (build-up): a boy has one broken chair on an empty street; he fixes it and sits; someone asks for a seat; a table, a pot, a roof... a whole cafe by sunset. Goal: start with what you have.
+- [ ] 33 The world's worst parking spot (funny, 18 s): a tiny car, a huge space, twenty tries, a crowd gives advice; a pigeon does it. Goal: laugh at yourself.
+- [ ] 34 First day back at work (2-4 January): everyone drags in like a zombie until the cleaner's radio plays. Goal: small joy.
+- [ ] 35 Two alarms (side by side): two people, same 6 AM alarm, one small difference each day for a year. Goal: habits.
 - [x] C1 The one in front (cinematic, cine-front.mp4): Sol shields four friends from a snowstorm and freezes outside the cabin; little Pip looks back. "Look back for the one who walked in front."
 
 # Cinematic stories (tube.py)
@@ -46,3 +51,11 @@
 - [ ] C13 The glass bridge of ice: frozen lake under northern lights, twins argue and split the only rope; the ice cracks between them. "Pride is heavier than ice."
 - [ ] C14 The last match: snow-free mountain hut in a power cut, siblings KESI and DRO fight over one match; a lost hiker outside needs the window lit. "Use your light for others."
 - [ ] C15 The desert well: blazing noon caravan, thirsty ODILE spends her last water to start an old dry pump, and the whole caravan drinks. "Give first. It will flow."
+
+# Painted film stories (ink.py)
+- [x] P1 The paper planes: every day a girl on a cliff throws a paper plane into the mist, and nobody answers; on the day she gives up, a blue one lands at her boots. "Keep reaching out. Someone is out there." (ink-planes.mp4, scheduled 2027-01-01 18:15 Casablanca, people: aya, ilo, place: two cliffs over a sea of mist, through the seasons, post 1190706620787145_122163023709359838)
+- [ ] P2 The piano in the field: an old man plays a broken piano in a frozen field every winter; each year one more bird stays to listen; the spring he cannot walk, the birds carry the tune to his window. Accent: red piano cover.
+- [ ] P3 The tailor of shadows: in a grey town where everyone hurries, a girl sews torn shadows back onto people; nobody sees hers is almost gone, until a child brings a thread. Accent: gold thread.
+- [ ] P4 The last lamp in the valley: a boy carries one flame through the wind, lighting a stranger's lamp each time his own goes out. Accent: orange flame.
+- [ ] P5 The boat with no water: a grandmother rows a boat in a dry field so that her grandson learns; years later the sea is there, and he knows how. Accent: yellow boat.
+- [ ] P6 The coat: a man gives his long blue coat away piece by piece on a winter road; at the end every piece walks back to him. Accent: blue.
