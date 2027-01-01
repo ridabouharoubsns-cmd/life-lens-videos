@@ -282,3 +282,35 @@ def rboat(c,x,y,s,rot,t,ppl=None,col='C8553A',front=None):
     c.move_to(-392,-100); c.curve_to(-300,-60,300,-60,396,-106); c.curve_to(372,40,300,96,210,100); c.line_to(-220,100); c.curve_to(-320,92,-372,30,-392,-100); c.close_path(); out(c,col,10); c.move_to(-384,-70); c.curve_to(-300,-28,300,-28,386,-76); stroke(c,'FFE9C0',13); front and front(c); c.restore()
 def oar(c,x,y,a,ln=330): c.save(); c.translate(x,y); c.rotate(a); bar(c,-90,0,ln,0,13,'C98A4E'); ell(c,ln+44,0,62,21); out(c,'C98A4E',8); c.restore()
 def blanket(col='F0B45A',w=1): return lambda c:(c.move_to(-46*w,-150),c.curve_to(-20,-176,20,-176,46*w,-150),c.curve_to(76*w,-80,74*w,-20,66*w,34),c.line_to(-66*w,34),c.curve_to(-74*w,-20,-76*w,-80,-46*w,-150),c.close_path(),out(c,col,8),[(c.move_to(-60*w,q),c.line_to(60*w,q),c.set_source_rgba(1,1,1,.45),c.set_line_width(7),c.stroke()) for q in(-96,-60,-6)])
+# ---- The volcano bell: village under a volcano, bell frame, lava
+CAST.update(timo=dict(col='D6D94E',top='tuft',hair='5A3322',size=.76),sela=dict(col='4FB9C4',top='bun',size=.98),gorr=dict(col='E0704A',top='flat',size=1.14),lume=dict(col='B59CEB',top='tail',size=.95),fenn=dict(col='6FBF6A',top='bearded',hair='8A5A38',size=1.0))
+def volcano(c,t,k=0,heat=0,er=0):
+    """sky and volcano; k 0 dusk .. 1 night, heat = glow in the crater, er = eruption strength"""
+    sky(c,mix(mix('7A4A8C','141238',k),'5A1A2E',.55*er),mix(mix('FFB37A','4A3A70',k),'FF7A3A',.7*er)); stars(c,t,int(70*k)) if k>.3 else None
+    cx,cy=690,760; glow(c,cx,cy,620,'FF6A2A',.75*max(heat*.6,er)); q=random.Random(4)
+    for i in range(12): z=(t*(.07+.10*er)+i/12)%1; r=50+170*z; x=cx-240*z*(1+.3*math.sin(i)); y=cy-20-600*z; ell(c,x+18*math.sin(t+i),y,r,r*.8); fill(c,mix(mix('9A86A8','4A4468',k),'5A2A38',.7*er),(.20+.42*max(heat,er))*(1-z))
+    if er>0:
+        for i in range(34): a=q.uniform(-.95,.95); v=q.uniform(520,1000); u=(t*.75+q.random())%1; x=cx+v*math.sin(a)*u*1.1; y=cy-v*math.cos(a)*u*1.5+1150*u*u; glow(c,x,y,46,'FF8A3A',.6*er*(1-u*.6)); ell(c,x,y,9+6*(i%3)*.6,9+5*(i%3)*.6); fill(c,('FFD36A','FF8A3A','FFF0B0')[i%3],er)
+        for an,sc in((-.55,.5),(.55,.55),(-.3,.78),(.3,.72),(0,1)):
+            c.save(); c.translate(cx,cy+10); c.rotate(an+.05*math.sin(t*7+an*9))
+            for w,cc in((58,'FF6A2A'),(34,'FFB03A'),(13,'FFF0A0')): h=(330+46*math.sin(t*13+an*20))*er*sc*(.72+.28*(w/58)); w*=.6+.4*sc; c.move_to(-w*.8,0); c.curve_to(-w*1.1,-h*.35,-w*.5,-h*.7,w*.35*math.sin(t*9+an*7),-h); c.curve_to(w*.7,-h*.7,w*1.1,-h*.35,w*.8,0); c.close_path(); fill(c,cc,.93)
+            c.restore()
+    for off,am,col in((0,150,'6A4A80'),(300,110,'57407A')): c.move_to(-400,1500); [c.line_to(x,1290-am*abs(math.sin(x*.0042+off))) for x in range(-400,1500,25)]; c.line_to(1500,1500); c.close_path(); fill(c,mix(col,'22203F',.75*k))
+    p=C.LinearGradient(300,0,1100,0); a=mix('8A5A78','2E2646',.8*k); p.add_color_stop_rgb(0,*hx(mix(a,'FFFFFF',.10))); p.add_color_stop_rgb(1,*hx(mix(a,'100A20',.4))); c.move_to(120,1520); c.curve_to(420,1300,540,980,cx-86,cy+4); c.curve_to(cx-40,cy+34,cx+40,cy+34,cx+86,cy+4); c.curve_to(840,980,960,1300,1290,1520); c.close_path(); c.set_source(p); c.fill_preserve(); stroke(c,INK,9)
+    if heat>.05 or er>0:
+        g=max(heat*.5,er)
+        for x1,x2,x3,w,l in((670,600,640,20,1),(720,790,770,16,.85),(690,700,560,12,.65)): c.save(); c.rectangle(0,cy-20,1300,30+760*l*g); c.clip(); c.move_to(cx+(x1-cx)*.7,cy+18); c.curve_to(x1,980,x2,1100,x3,1480); c.set_line_cap(1); [(c.set_source_rgba(*hx(cc),aa),c.set_line_width(ww),c.stroke_preserve()) for cc,aa,ww in(('FF5A1E',.4,w*3),('FF7A2A',1,w*1.4),('FFD36A',1,w*.6))]; c.new_path(); c.restore()
+    ell(c,cx,cy+8,84,17); fill(c,mix('3A2438','FF9A3A',max(heat,er)))
+def bellframe(c,x,y,a=0,s=1):
+    """wooden frame with a big bell; a = swing angle; returns the rope end (world)"""
+    c.save(); c.translate(x,y); c.scale(s,s); [bar(c,q*150,0,q*118,-600,30,'8A5A3A') for q in(-1,1)]; bar(c,-160,-590,160,-590,34,'9A6642'); c.move_to(-215,-600); c.line_to(0,-730); c.line_to(215,-600); c.close_path(); out(c,'A8483C',9); bar(c,-140,-140,140,-140,18,'7A4E30')
+    c.translate(0,-572); c.rotate(a); c.save(); c.rotate(-a*.6); bar(c,0,120,0,196,10,'5A3A2A'); ell(c,0,204,20,20); out(c,'6A4A2A',7); c.restore(); c.move_to(-24,14); c.curve_to(-66,24,-60,120,-98,166); c.line_to(98,166); c.curve_to(60,120,66,24,24,14); c.close_path(); out(c,'F0B93A',10); rr(c,-108,154,216,26,12); out(c,'E09A2A',8); c.move_to(-34,48); c.curve_to(-48,80,-46,110,-62,140); stroke(c,'FFF0B0',9); c.restore()
+def village(c,t,k=0,heat=0,er=0,lit=1,bx=None,ba=0,quake=0):
+    volcano(c,t,k,heat,er); hot=max(heat*.4,er)
+    for x,w,h,cc,rc in((60,250,260,'D9A27A','A8483C'),(330,190,190,'C98A8A','7A4A6A'),(1010,250,240,'D9B07A','8A4A3A')): house2(c,x,1500,w,h,mix(mix(cc,'4A3A60',.6*k),'FF7A3A',.18*hot),mix(rc,'2E2444',.6*k),lit,0,2)
+    p=C.LinearGradient(0,1480,0,1950); p.add_color_stop_rgb(0,*hx(mix(mix('D69A72','5A4872',.8*k),'FF7A3A',.35*hot))); p.add_color_stop_rgb(1,*hx(mix(mix('8A5048','241E3E',.8*k),'8A2A1E',.3*hot))); c.move_to(-400,1505); [c.line_to(x,1500+7*math.sin(x*.011)) for x in range(-400,1500,30)]; c.line_to(1500,2700); c.line_to(-400,2700); c.close_path(); c.set_source(p); c.fill_preserve(); stroke(c,INK,8)
+    q=random.Random(6); [(ell(c,q.randint(-300,1400),q.randint(1540,2100),q.randint(16,46),q.randint(6,13)),fill(c,'000000',.10)) for _ in range(26)]
+    if bx is not None: bellframe(c,bx,1580,ba)
+def ash(c,t,n=40):
+    q=random.Random(8)
+    for i in range(n): x=(q.randint(0,1200)-60*t+30*math.sin(t+i))%1200-60; y=(q.randint(0,2000)+t*(70+60*q.random()))%2000-40; ell(c,x,y,4+3*(i%3),4+2*(i%3)); fill(c,('6A5A66','FFB06A')[i%5==0],.8)

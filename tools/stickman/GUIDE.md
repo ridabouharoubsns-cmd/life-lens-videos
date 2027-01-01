@@ -64,11 +64,20 @@ Helpers at the end of `stick.py`: ein, eout, back, spring, bounce, antic, jump, 
 ## Classic additions, 1 January 2027 (`stick.py`)
 People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin, zed, hugo, hugos (suit), noor, elias, pia, tante, uncle. Places: `gardens(c,t,morning|rain|night|dawn|gold|day)`, `pitch(c,t,score,time)`, `wedding(c,t,k 0 sunset..1 dusk)`, `hugohome`. Things: `bed`, `dirt`, `sunflower(g)`, `seed(mood)`, `football`, `blurred(c,f,r)` (out of focus), `specs`, `mop_`, `chair`, `ltable`, `wcake`, `splat`, `lightstring`.
 
+- Volcano story (`tube.py`): people timo, sela, gorr, lume, fenn; `volcano(k night, heat, er eruption)`, `village(...,bx bell x,ba angle)`, `bellframe`, `ash`; `ringer` and `rope` in `stc7.py`.
+
 ## Before every full render
 `python3 check.py stNN` draws all shots at 15 fps and makes the sound in about 40 s; it finds crashes and shows the sound level. A full render takes 5-6 minutes on 2 cores; run two at a time, each in its own copy of the folder.
 
-## Six a day (from 1 January 2027)
-01:00, 08:00, 10:30, 13:00, 16:30, 20:00 Casablanca, alternating cinematic and classic.
+## Eight a day (the user, 31 December 2026)
+01:00, 08:00, 10:30, 13:00, 16:30, 18:15, 20:00, 22:30 Casablanca, alternating cinematic and classic, 4 of each.
+
+## Sound: only `clean.py` from now on (the user, 31 December 2026: clean and clear sound that means something)
+Real recorded instruments with FluidSynth and the free FluidR3 sound font: `apt-get update; apt-get install -y fluidsynth fluid-soundfont-gm`. Import it with `from clean import Song`; `audio(T,s)` returns `S.out()` (stereo, about -15.5 LUFS, quiet and loud scenes evened out). Finished example: `stc7.py`.
+- `S.inst(program)` then `.n` (notes), `.seq` (melody), `.arp`, `.pad`; effects: `thump`, `step(s)`, `wind`, `rumble`, `boom`, `whoosh`, `birds`, `bell`; `S.drum` for drums.
+- Every scene gets its own part that follows the feeling; every effect belongs to something seen. Leave quiet moments.
+- Do NOT use the old class Fx sounds: laugh, voice, crowd, noise, claps, brass and strings made from sine waves sound unclear.
+
 
 ## Publishing files without filling the repository
 Do NOT commit new MP4 files to main. Put them on the branch `media`, which holds only recent videos and always has ONE commit:
