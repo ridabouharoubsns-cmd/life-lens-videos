@@ -59,3 +59,15 @@
 - [ ] P4 The last lamp in the valley: a boy carries one flame through the wind, lighting a stranger's lamp each time his own goes out. Accent: orange flame.
 - [ ] P5 The boat with no water: a grandmother rows a boat in a dry field so that her grandson learns; years later the sea is there, and he knows how. Accent: yellow boat.
 - [ ] P6 The coat: a man gives his long blue coat away piece by piece on a winter road; at the end every piece walks back to him. Accent: blue.
+
+# Pet stories
+- [x] A1 The dog in the rain: TOM takes a wet puppy home in his coat; the dog eats his shoes, sits with him on bad days, and one winter runs for help when Tom falls; years later Tom carries him up the hill. "He saved a dog. The dog saved him." (ink-dog.mp4, painted, 71 s, scheduled 2027-01-01 21:10 Casablanca, people: tom, hilda, rolf, the brown dog, place: rainy old town, home, snowy mountain, golden hill, post 1190706620787145_122163193731359838)
+- [ ] A2 The cat who rang the bell: a deaf old clockmaker and a street cat; every night she pulls his sleeve when somebody is at the door, and one night it is smoke. "She was his ears."
+- [ ] A3 School gate, 4 PM: a dog waits for the same boy every day, in sun and rain; the first day the boy is too sad to come out, the dog walks into the classroom. "Somebody always waits for you."
+- [ ] A4 The parrot's word: a shy girl who does not speak and a loud parrot who never shuts up; he learns her name for her first day. Funny, then touching. "A friend says it first."
+- [ ] A5 The worst guard dog in the world: funny; he is afraid of a leaf, a hat and his own tail, until a real thief comes near the baby. "Small heart? Look again."
+- [ ] A6 The old horse: a girl refuses to sell her slow grandfather horse; in the flood he is the only one who knows the way. "Old friends know the road."
+- [ ] A7 Seven shelter visits: a three-legged dog is passed by every week; a boy with a crutch stops. "They picked each other."
+- [ ] A8 The cat on the keyboard: funny; a man works all night, the cat closes his laptop again and again; in the morning we see why. "She knew before you did."
+- [ ] A9 The night nurse's rabbit: a tired nurse, a small balcony, a rabbit that only sleeps on her shoes. "Home is who waits."
+- [ ] A10 The donkey who stopped: on a mountain road he will not take one more step, everybody shouts, then the road ahead falls away. "Maybe he knows something."

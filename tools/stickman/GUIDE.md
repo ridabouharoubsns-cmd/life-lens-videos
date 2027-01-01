@@ -72,7 +72,7 @@ People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin
 `python3 check.py stNN` draws all shots at 15 fps and makes the sound in about 40 s; it finds crashes and shows the sound level. A full render takes 5-6 minutes on 2 cores; run two at a time, each in its own copy of the folder.
 
 ## Twelve a day, one every two hours (the user, 1 January 2027)
-00:00, 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00 Casablanca. Change the look and kind: never more than 2 to 4 videos in a row of the same kind, new people, new faces, new ideas.
+00:00, 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00 Casablanca, plus two animal stories at 13:00 and 19:00: 14 a day. Change the look and kind: never more than 2 to 4 videos in a row of the same kind, new people, new faces, new ideas.
 
 ## What the page's own numbers say (read 1 January 2027: 18 videos, 27-31 December)
 - 6,477 followers, but each video reaches only 200-300 people, with 0 shares. People watch 4.5-12.7 s on average of 37 s. Keeping them watching is the problem, not the number of posts.
@@ -90,6 +90,13 @@ Every video is 60-120 s. Aim for 65-88 s: Reels under 90 s are shown in more pla
 
 ## Kinds to rotate
 A classic funny (silent comedy, one problem that gets worse and worse, a surprise at the end) | B classic heart-warming | C cinematic rescue or sacrifice (`tube.py`) | D painted film (`ink.py`) | E build-up: starts tiny or cheap and grows step by step with a problem and a fix (the cartoon format with the most views in December 2026) | F two lives side by side | G a character talks to the viewer ("Hey, you.") | H a special day: look up what is celebrated that day or week (holidays, seasons, back to work, big sports events) and make one natural story for it; the last days of the old and first days of the new year: now and then an ordinary New Year story.
+
+## Pet stories, two a day on top of the twelve (the user, 1 January 2027)
+About the kindness of pets: how you treat them, how they give it back, how they protect you, how they make you feel safe. Main example: `ink2.py` ("He saved a dog. The dog saved him.", 71 s).
+- One of the two in the painted style, the other may be classic or cinematic. Change the animal (dog, cat, old horse, parrot, rabbit, donkey, goat, tortoise, hens ...), its breed, age and character, the person (child, old man, soldier's mother, baker, nurse, blind girl, bus driver ...), the place and what happens. Not always a rescue: a cat that wakes a deaf man, a dog that waits at school, a parrot that learns the one word she needed, a funny chaos pet that fixes a bad day.
+- Show real animal behaviour: sniffing, ears, tail, head on a knee, leaning. Animals do not talk or walk on two legs here. No animal dies or is hurt on screen; old age is shown with warmth.
+- Plant at the start what the animal gives back at the end.
+- Ready in `ink.py`: `dog_(pose stand|walk|run|sit|lie|pull, mood, grey, mouth, ear)`, `dhead` (side close-up), `dogface` (front close-up, pup=1), `col=dict(body,dark,chest,collar)` for another coat; `town` + `strlamp`, `parapluie`, `pines_`, `wash` (painted wall or floor), `panes`; in `ink2.py`: `roomy`, `chair2`, `box_`, `slope`, `storm2`, `snowfield`, `lying`, `cap` (words on screen). People tom, tomo (old tom), hilda, rolf. Draw other animals with the same care: `taper` for body, neck and legs, then head, ears and tail.
 
 ## Painted film style (`ink.py`, from the example video the user gave on 1 January 2027; finished example `ink1.py`)
 Hand-drawn film look: muted cold colours, painted sky, mist, paper grain, thin ink lines, real human proportions, ONE strong accent colour, wide shots cut against close-ups of a face, hands or boots, a symbolic story with almost no text, soft piano, strings and flute. People move on twos (`on12(u)`), the camera stays smooth. Use `endtext` instead of the boxed moral. Have: `psky`, `mist`, `meadow`, `tufts`, `rockface`, `grain`, `grade`, `human`, `head` (close-up), `bighand`, `plane`, `endtext`, `hook` in ink1. New people go in `WHO`; give them their own hair, coat and face. Only the style comes from the example, never its story (a boy, stones, a castle), characters or pictures.
