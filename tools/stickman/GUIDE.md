@@ -69,8 +69,12 @@ People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin
 ## Before every full render
 `python3 check.py stNN` draws all shots at 15 fps and makes the sound in about 40 s; it finds crashes and shows the sound level. A full render takes 5-6 minutes on 2 cores; run two at a time, each in its own copy of the folder.
 
-## Eight a day (the user, 31 December 2026)
-01:00, 08:00, 10:30, 13:00, 16:30, 18:15, 20:00, 22:30 Casablanca, alternating cinematic and classic, 4 of each.
+## Ten a day (the user, 1 January 2027)
+01:00, 08:00, 10:30, 13:00, 14:45, 16:30, 18:15, 20:00, 21:15, 22:30 Casablanca.
+8 as before (4 cinematic, 4 classic, alternating) plus 2 in the style of an example video that the user gives (14:45 and 21:15). Keep all ten varied.
+
+## Style of the user's example video
+Not written yet: the user sent a Facebook reel link on 31 December 2026 that cannot be opened from here. Until the video or screenshots arrive and its style is described below, make these 2 in the cinematic style with a strong emotional story. Take only the style and way of telling from an example, never its story, characters or footage.
 
 ## Sound: only `clean.py` from now on (the user, 31 December 2026: clean and clear sound that means something)
 Real recorded instruments with FluidSynth and the free FluidR3 sound font: `apt-get update; apt-get install -y fluidsynth fluid-soundfont-gm`. Import it with `from clean import Song`; `audio(T,s)` returns `S.out()` (stereo, about -15.5 LUFS, quiet and loud scenes evened out). Finished example: `stc7.py`.
