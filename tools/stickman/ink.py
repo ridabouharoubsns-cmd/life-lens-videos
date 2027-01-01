@@ -145,7 +145,7 @@ def plane(c,x,y,s=1,a=0,col='F4F4EE',roll=0,lw=2.2):
 def bighand(c,x,y,a,skin,cuff,s=1,f=1,curl=0,thumb=0,pinch=0):
     """close-up hand reaching along +x; curl 0 flat .. 1 closed; cuff = sleeve colour"""
     c.save(); c.translate(x,y); c.rotate(a); c.scale(s,s*f); c.save()
-    taper(c,[(-620,46),(-330,20),(-150,4)],[120,104,86],cuff,5); taper(c,[(-176,2),(-120,0),(-60,0)],[52,50,56],skin,4.5)
+    taper(c,[(-1150,70),(-330,20),(-150,4)],[120,104,86],cuff,5); taper(c,[(-176,2),(-120,0),(-60,0)],[52,50,56],skin,4.5)
     F_=[((58,-44),(128,-58),(184,-60),(232,-54),25),((66,-16),(146,-20),(208,-16),(264,-6),26),((62,14),(138,18),(196,24),(244,34),25),((48,40),(108,52),(152,62),(188,74),21)]
     def fin(p): 
         o=[]; 
@@ -158,7 +158,9 @@ def bighand(c,x,y,a,skin,cuff,s=1,f=1,curl=0,thumb=0,pinch=0):
     c.restore(); c.restore()
 def endtext(c,u,l1,l2,y=250):
     """quiet ending for this style: light letters with a soft shadow, no box"""
-    for q,s,z,cc,d in((l1,84,0,'F7F5EC',0),(l2,84,120,'F2C46A',.8)):
+    sz=84
+    while max(spr(q,sz,'FFFFFF',800,True)[1] for q in(l1,l2))>960: sz-=2
+    for q,s,z,cc,d in((l1,sz,0,'F7F5EC',0),(l2,sz,120,'F2C46A',.8)):
         a=ez((u-d)/.8); a>0 and (text(c,q,s,543,y+z+4,'0C1018',.55*a,800,ltr=True),text(c,q,s,540,y+z,cc,a,800,ltr=True))
     a=ez((u-1.7)/.7); a>0 and (line(c,[(450,y+300),(630,y+300)],3,'F7F5EC',.6*a),text(c,'Life Lens',52,540,y+300,'F7F5EC',a,700,ltr=True))
 # ---- pets in the painted style: dog in every pose, close-up faces, places for a longer story

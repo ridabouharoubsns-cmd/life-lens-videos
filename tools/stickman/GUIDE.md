@@ -1,5 +1,7 @@
 # Life Lens stickman videos: how to make one
 
+**Start with the last section, "Fast way for long videos": it is how new videos are made now.**
+
 Original silent moral stories, 30-45 s, 1080x1920, 60 fps, English on-screen text only, no speech.
 Every video starts from ONE idea with ONE clear goal (what the viewer should feel or remember). The idea decides everything else.
 **Change everything between videos** (the user's rule, 28 December 2026): people, story shape, place, time of day, weather, colours, music and ending. No fixed heroes. Do not reuse a main character within 3 videos, or a place within 2.
@@ -74,9 +76,12 @@ People: ida, bo, toto (totog with glasses), rima (rimab without), jad, kofi, lin
 ## Twelve a day, one every two hours (the user, 1 January 2027)
 00:00, 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00, 22:00 Casablanca, plus two animal stories at 13:00 and 19:00: 14 a day. Change the look and kind: never more than 2 to 4 videos in a row of the same kind, new people, new faces, new ideas.
 
-## What the page's own numbers say (read 1 January 2027: 18 videos, 27-31 December)
-- 6,477 followers, but each video reaches only 200-300 people, with 0 shares. People watch 4.5-12.7 s on average of 37 s. Keeping them watching is the problem, not the number of posts.
-- Watched longest: the king's rock 12.7 s, umbrella 11.0, stairs 10.1, snow path 9.3, lantern 9.0. They open with a question that only the end answers ("what is under the rock?"). Shortest: burnt cake 4.5, tree 5.0, lighthouse 5.2: slow or unclear start. Most plays: bread and dog 386, wrong turn (funny) 322, tree 316.
+## What the page's own numbers say (read 1 January 2027, 21:20 UTC: 26 videos, 27 December - 1 January)
+- Best ever: "The two gardens" (two neighbours side by side, seeds with faces, one waits and one does not): 1,295 plays and 14.2 s average watch time, 3-5 times the usual. Then The one in front 537 plays, The broken wing 485, The broken violin 463, bread and dog 387, wrong turn 385.
+- Watched longest: gardens 14.2 s, empty chair 12.8 (young), king's rock 12.6, paper planes 11.6 (young), umbrella 11.0, broken wing 10.1, stairs 10.0. Shortest: night shift 4.1, burnt cake 4.5, old year 4.8, goalkeeper 5.0, tree 5.0, lighthouse 5.2. Still 0 shares.
+- What works: two people or two ways compared on screen, something that grows or is hidden and is only shown at the end, animals and nature. What does not: greetings for a day (Happy New Year videos 4-5 s) and a start that needs reading.
+- On 2 January 2027 the day changed because of this: side by side first (Two alarms), a build-up with a hidden answer (One chair), a mystery (apples), three animal stories. From 3 January compare: under 90 s against over 90 s, and the 13:00 and 19:00 animal stories against the rest.
+- People watch 4-14 s on average: keeping them watching is the problem, not the number of posts.
 - So: (1) second 0-1 shows the strangest or most tense moment, already moving, with a hook line of at most 8 words that opens a question; (2) length: see "Length" below; (3) something changes every 2-3 s; (4) the answer comes near the end, the moral is short, the end stays at most 3-4 s; (5) the story should make someone want to send it to a friend, a parent or a workmate.
 - Each run reads the numbers again (Windsor get_data, facebook_organic: reels_description, fb_reels_total_plays, fb_reels_replay_count, post_video_avg_time_watched, post_video_social_actions_share, post_video_total_reactions, post_video_followers, last_7dT), compares kinds, makes more of what works, drops what does not, and updates this section in a few lines. Young posts have fewer plays: compare the watch time first.
 
@@ -123,3 +128,13 @@ git worktree add --detach /tmp/media && cd /tmp/media && git checkout --orphan m
 git add . && git commit -qm "Current videos" && git push -f origin media-new:media
 ```
 Force-push only the branch `media`, never main. Links: https://raw.githubusercontent.com/ridabouharoubsns-cmd/life-lens-videos/media/<file>. Facebook copies the file when the post is scheduled, so files may be replaced the next day.
+
+
+## Fast way for long videos: `kit.py` and `things.py` (2 January 2027; 14 finished examples v01.py - v14.py)
+Use these for every new video; they make a 70-100 s video in about 60 lines. `from things import *` brings everything (stick, tube, ink, clean, kit).
+- `F=Film('name.mp4')` or `Film('name.mp4','ink')` (painted words and grain). Each shot: `@F.shot(seconds, z=(zoom from,to), at=(x,y), cap=[('words|second line',from,to)], say=[('speech',x,y,from,to,tail dx,size)], end=(t,'line 1','line 2'), shk=(impact times,))` above `def _(c,u,d): ...`. `F.music=music`, then `F.go()`.
+- `act(c,'fig'|'man'|'human', who, u, x, y, s, face, pose, mood, look, lean, tilt, sit, run)`: every one of these may be a timeline `[(0,'stand'),(1.2,'wave')]`; x as a timeline makes the person walk without sliding. Poses in `POSE` (stand hold point up wave hips phone carry push shrug reach head give hug work low knees chin heart_ run pull stop cheer clap sleep table look) or two hands `((lx,ly),(rx,ry))`. The same moods work in all three styles.
+- `Band(T,key,mode,b)` writes music by chapters: `B.sec(t0,t1,[1,6,4,5],arp=(inst,pattern,step,vel,octave),pad=,bass=,lead=(inst,'5:2 3|6:4',vel,octave),stab=,drum='soft|four|swing|march|tom')`; melody and chords are scale steps. Give each video its own tune and instruments. `B.end` closes.
+- `python3 vNN.py test out.png` (two stills of every shot, 20 to a picture), `python3 vNN.py test out.png 3 17.5` (times), `python3 vNN.py check` (draws everything at 14 fps, sound level), `python3 vNN.py` (renders on all cores: 75 s takes 3-4 min on 2 cores). Render one video at a time from a small queue while you write the next.
+- A pop-in that starts at size 0 is safe now (kit guards `scale`). Keep seated and sleeping people at x 190-890, nobody's head under an awning or a sign, and captions (y 176-330, painted 215-430) free of signs.
+- v01 Two alarms (split screen, `lane` street with numbered lamps, `bedroom`, `sbed`, `lie`, `clock_`) | v02 The heavy door (`shelter`, `cellar`, `twister`) | v03 She was his ears (painted `cat_`, `chead`, `workshop`, `snowstreet`, `seat_`) | v04 The worst guard dog (`livingroom`, `crib`, `sofa`, dog with `col=`) | v05 The night baker (`bakery`, `smiley`, `ward`, `hbed`) | v06 One chair (`corner`, `ochair`, `sign_`) | v07 First day back (`office`, `odesk`, `radio`) | v08 The bridge (`canyon`, `ropebridge`) | v09 The quiet one (`battery`, `partyroom`, `ccat`) | v10 Worst parker (`cityfront`, `toproad`, `topcar`, `minicar`, `pigeon`) | v11 The piano in the field (`upiano`, `bird_`, `snowf`, `cottage`) | v12 The quiet drum (`river`, `longboat`, `rower`) | v13 The last slice (`carriage`, `pie`) | v14 Who took the apples (`market`, `fullstall`, `monkey`, `belltower`). New people are listed above each group in `things.py`.

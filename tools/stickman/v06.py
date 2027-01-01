@@ -1,0 +1,73 @@
+from things import *
+F=Film('k-onechair.mp4'); G=1640; CH='C9743F'
+def first(c,x,y,f=1,w=0,s=1.1): ochair(c,x,y,s,CH,f,w,0,1)
+@F.shot(4.2,z=(1.0,1.08),at=(560,1400),cap=[('Why are they all|waiting for one old chair?',.1,4.0)])
+def _(c,u,d): corner(c,u,'gold',1,1,1); first(c,250,G+40,1,.025*math.sin(u*9)); [act(c,'fig',w,u+i,x,G+20+18*(i%2),1.05,face=-1,pose='chin' if i==0 else 'stand',mood=('smile','calm','smile','kind','smile')[i]) for i,(w,x) in enumerate((('tula',470),('hamid',610),('iris',745),('theo',880),('pete',1010)))]
+@F.shot(4.6,z=(1.0,1.1),at=(520,1450),cap=[('Six months earlier',.2,2.0)])
+def _(c,u,d): corner(c,u,'rain',0); [(ell(c,x,G-20,r,r*.8),out(c,cc,8)) for x,r,cc in((820,90,'3E4450'),(950,100,'4A505E'),(890,70,'565C6A'))]; X=L(800,330,ez((u-1.0)/3)); pl=u>1; ochair(c,X+165 if pl else 790,G+30,1.1,CH,-1,.35 if pl else .9); act(c,'fig','remy',u,[(0,650),(1.0,690)] if u<1 else [(1.0,690),(4.4,230)],G+40,1.2,face=1,pose=[(0,'reach'),(1,'pull')],mood=[(0,'smile'),(1,'hot')],lean=[(0,.1),(1.1,-.2)])
+@F.shot(4.4,z=(1.05,1.15),at=(560,1420),say=[('Fixed. Almost.',600,640,2.6,4.2,-60,82)],shk=(.5,1.0,1.5))
+def _(c,u,d): livingroom(c,u,1,'B8A08A','7A5440'); ochair(c,720,Gd,1.3,CH,-1,0 if u<2.2 else .07*(1-math.exp(-4*(u-2.2)))*(1+.4*math.sin(u*8)),0,u>1.5); hm=max(0,math.sin(u*4*math.pi))*(u<1.9); act(c,'fig','remy',u,400,Gd,1.3,face=1,pose=((70,70),(120,20-90*hm)) if u<1.9 else 'hips',mood=[(0,'brave'),(2.2,'shock'),(2.8,'laugh')],hip=170,lf=(-60,0),rf=(60,0),hold=(lambda c:(c.rotate(.6),bar(c,0,20,0,-80,10,'C98A4E'),rr(c,-34,-112,68,34,6),out(c,'8A8E98',7))) if u<1.9 else None); [line_burst(c,690,1560,u-t) for t in(.5,1.0,1.5)]; tint(c,'2A2050',.10)
+Gd=1690
+def line_burst(c,x,y,v):
+    if 0<v<.3: [(c.move_to(x+40*math.cos(a),y+40*math.sin(a)),c.line_to(x+(60+120*v)*math.cos(a),y+(60+120*v)*math.sin(a)),c.set_source_rgba(1,.85,.3,1-v/.3),c.set_line_width(9),c.stroke()) for a in[i*.785 for i in range(8)]]
+@F.shot(4.6,z=(1.12,1.0),at=(420,1450),cap=[('An empty corner. One chair.',.3,4.3)])
+def _(c,u,d): corner(c,u+8,'grey',0); first(c,330,G+30,1,.02*math.sin(u*5)); sitp(c,'remy',u,330,G+30,1.15,1,pose=[(0,'knees'),(2.5,'chin')],mood=[(0,'smile'),(2.5,'calm')],look=.3); act(c,'fig','vic',u,[(0,1200),(3.6,-150)],G+90,1.1,pose='phone',mood='calm')
+@F.shot(5.2,z=(1.05,1.16),at=(460,1420),say=[('May I? My feet are|killing me.',560,560,.5,2.5,150,70),("Forty years on this street.|Nowhere to sit.",560,560,2.9,5.0,-130,64)])
+def _(c,u,d): corner(c,u+14,'grey',0); first(c,330,G+30,1,.02*math.sin(u*5)); act(c,'fig','odile',u,[(0,900),(.8,680)] if u<2.5 else 330,G+(40 if u<2.5 else 30),1.15,face=-1 if u<2.5 else 1,sit=0 if u<2.5 else 1,pose=[(0,'stand'),(2.6,'knees')],mood=[(0,'sad'),(1.2,'smile'),(2.8,'kind')],hold=(lambda c:shopbag(c)) if u<2.5 else None); act(c,'fig','remy',u,330 if u<1.7 else [(1.7,330),(2.3,640)],G+46,1.15,face=1 if u<2.3 else -1,sit=[(0,1),(1.5,0)],pose=[(0,'knees'),(1.6,'give'),(2.4,'hips')],mood='smile'); u>2.5 and shopbag(c,210,G-40)
+def shopbag(c,x=0,y=0): c.save(); c.translate(x,y); c.move_to(-20,0); c.curve_to(-20,-26,20,-26,20,0); stroke(c,INK,6); ell(c,-12,0,18,16); out(c,'6CC25F',5); ell(c,16,0,16,20); out(c,'E2574C',5); rr(c,-40,4,80,86,10); out(c,'E8D8B8',7); c.restore()
+@F.shot(4.8,z=(1.05,1.14),at=(520,1420),cap=[('The next day,|she brought tea.',.3,3.0)])
+def _(c,u,d): corner(c,u+20,'day',0); first(c,300,G+30); sitp(c,'remy',u,300,G+30,1.15,1,pose=[(0,'knees'),(2.4,'hold')],mood=[(0,'smile'),(1.4,'laugh')]); act(c,'fig','odile',u,[(0,1150),(1.9,620)],G+40,1.15,face=-1,pose='give',mood='laugh',hold=lambda c:teapot(c,0,8,.9)); [smoke(c,500,1290,u,.5,4,'FFFFFF',150,40,.6) for _ in(0,) if u>1.9]
+def setup(c,u,n,m='day',k=0,y=0):
+    """things people bring, in order"""
+    P0=lambda i:back(u-n[i],.45) if n[i] is not None else 0
+    def pop(i,x,yy,f): q=P0(i); q>.03 and u>=n[i] and (c.save(),c.translate(x,yy),c.scale(q,q),f(c),c.restore())
+    pop(0,800,G+30,lambda c:ochair(c,0,0,1.1,'5B9A6A',-1)); pop(1,560,G+50,lambda c:smalltable(c,0,0,300)); pop(2,520,G-105,lambda c:teapot(c,0,0,.9)); pop(3,60,G+10,lambda c:(bar(c,0,0,0,-440,14,'3A4060'),c.move_to(-90,-420),c.line_to(90,-420),c.line_to(50,-530),c.line_to(-50,-530),c.close_path(),out(c,'F5B84A',8),glow(c,0,-400,240,'FFE0A0',.5))); pop(4,640,G-98,lambda c:(rr(c,-54,-16,108,18,4),out(c,'FFF6E4',5),[(c.rectangle(-46+24*i,-16,12,8),fill(c,INK)) for i in range(4)],[(ell(c,-34+34*i,-28,9,13),out(c,('E2574C','2B2F4A','E2574C')[i],4)) for i in range(3)])); pop(5,960,G+50,lambda c:(rr(c,-60,-90,120,90,14),out(c,'C8693B',8),[(c.move_to(0,-90),c.curve_to(q*30,-160,q*60,-200,q*80,-250),stroke(c,'3F8E45',12),ell(c,q*80,-250,30,46),out(c,'5FAE55',7)) for q in(-1,0.1,1)]))
+@F.shot(7.0,z=(1.0,1.0),cap=[('A second chair.',.2,1.5),('A table.',1.7,2.9),('A lamp.',3.1,4.2),('A chess board.',4.4,5.6),('A plant.',5.8,6.9)])
+def _(c,u,d): corner(c,u+26,'day',0); setup(c,u,(.2,1.7,1.9,3.1,4.4,5.8)); first(c,300,G+30); sitp(c,'odile',u,300,G+30,1.15,1,pose='hold',mood='laugh'); u>.9 and sitp(c,'gus',u,800,G+30,1.1,-1,pose=[(0,'knees'),(4.6,'table')],mood='smile'); act(c,'fig','remy',u,[(0,420),(1.6,420),(2.2,520)],G+110,1.15,face=1,pose=[(0,'clap'),(3,'cheer')],mood='laugh')
+@F.shot(4.4,z=(1.0,1.08),at=(540,1350),cap=[('Soon, nobody walked past.',.3,4.1)])
+def _(c,u,d): corner(c,u+34,'gold',0,1); setup(c,9,(0,)*6); first(c,300,G+30); sitp(c,'odile',u,300,G+30,1.15,1,pose='hold',mood='laugh'); sitp(c,'gus',u,800,G+30,1.1,-1,pose='table',mood='laugh'); [act(c,'fig',w,u+i,x,G+120-16*abs(math.sin(u*6+i)),1.1,face=f,pose=p,mood='laugh') for i,(w,x,f,p) in enumerate((('remy',560,1,'cheer'),('pete',180,1,'clap'),('rosa',930,-1,'up')))]; notes(c,540,700,u,6,700)
+@F.shot(5.0,z=(1.06,1.16),at=(560,1400),say=[('No permit.|Clear it by Friday.',640,560,.9,4.6,130,80)],shk=(.5,))
+def _(c,u,d): corner(c,u+40,'grey',0); setup(c,9,(0,)*6); first(c,300,G+30); sitp(c,'odile',u,300,G+30,1.15,1,pose='hold',mood=[(0,'laugh'),(.7,'shock')]); act(c,'fig','finch',u,[(0,1250),(.9,800)],G+100,1.25,face=-1,pose=[(0,'stand'),(1,'give')],mood='angry',hold=lambda c:(rr(c,-10,-50,80,100,4),out(c,'FFFFFF',6),[(c.rectangle(0,-34+18*i,56,6),fill(c,'8A8E98')) for i in range(4)])); act(c,'fig','remy',u,520,G+120,1.15,face=1,pose='stand',mood=[(0,'laugh'),(.7,'shock'),(1.8,'sad')])
+@F.shot(5.0,z=(1.0,1.14),at=(400,1450),cap=[('On Friday,|it was one chair again.',.4,4.6)])
+def _(c,u,d): corner(c,u+46,'rain',0); first(c,300,G+30); sitp(c,'remy',u,300,G+30,1.15,1,pose=[(0,'knees'),(1.5,'sleep')],mood='sad',tilt=.16,lean=.12)
+@F.shot(5.0,z=(1.1,1.2),at=(460,1420),say=[('Got room for one more?',640,560,.7,3.0,60,76)],cap=[('She had brought her own.',3.1,4.9)])
+def _(c,u,d): corner(c,u+52,'rain',0); first(c,300,G+30); sitp(c,'remy',u,300,G+30,1.15,1,pose='knees',mood=[(0,'sad'),(1.0,'shock'),(2.6,'laugh')],look=.5); k=u>2.4; ochair(c,620 if k else L(1300,860,eout(u,1)),G+34,1.05,'B5485E',-1); (sitp(c,'odile',u,620,G+34,1.15,-1,pose='knees',mood='kind') if k else act(c,'fig','odile',u,[(0,1180),(1,740)],G+40,1.15,face=-1,pose=((50,110),(70,-40)),mood='kind',hold=lambda c:umbrella(c,'F5C83A')))
+CHS=(('gus',150,'5B9A6A',0),('rosa',430,'E2574C',2),('hamid',680,'3FA0A8',1),('iris',900,'F5B82E',0),('pete',260,'8A5BB5',2),('theo',560,'C98A3E',0),('tula',800,'D9568A',1))
+@F.shot(6.4,z=(1.12,1.0),at=(540,1450),cap=[('Then they all came.|With their own chairs.',.5,5.8)])
+def _(c,u,d):
+    corner(c,u+58,'grey' if u<3 else 'day',0); first(c,60,G); sitp(c,'remy',u,60,G,1.05,1,pose='cheer',mood='laugh')
+    for i,(w,x,cc,kd) in enumerate(CHS): 
+        t0=.3+.55*i; y=G+(0 if i<4 else 150); s=1.0 if i<4 else 1.15
+        if u>t0: a=eout(u-t0,.8); X=L(1350,x,a); ochair(c,X,y,s,cc,1 if i%2 else -1,0,kd); sitp(c,w,u+i,X,y,s*1.03,1 if i%2 else -1,pose='knees' if i%3 else 'wave',mood='laugh') if a>.97 else act(c,'fig',w,u+i,X-90,y,s*1.03,face=-1,pose='pull',mood='smile',**stride_(u))
+def stride_(u): return dict(lf=(50*math.sin(u*13),-max(0,30*math.cos(u*13))),rf=(-50*math.sin(u*13),-max(0,-30*math.cos(u*13))))
+def crowd(c,u,mood='smile',n=7): 
+    for i,(w,x,cc,kd) in enumerate(CHS[:n]): y=G+(0 if i<4 else 150); s=1.0 if i<4 else 1.15; ochair(c,x,y,s,cc,1 if i%2 else -1,0,kd); sitp(c,w,u+i,x,y,s*1.03,1 if i%2 else -1,pose='knees',mood=mood)
+@F.shot(4.2,z=(1.06,1.14),at=(620,1400),say=[('What... is all this?',640,520,.7,3.2,140,74)])
+def _(c,u,d): corner(c,u+66,'day',0); crowd(c,u,'calm',4); act(c,'fig','finch',u,[(0,1250),(.9,850)],G+150,1.35,face=-1,pose=[(0,'stand'),(1,'hips')],mood=[(0,'angry'),(1,'shock'),(3,'hot')]); act(c,'fig','odile',u,250,G+160,1.25,face=1,pose='hips',mood='kind')
+@F.shot(5.2,z=(1.1,1.22),at=(520,1420),say=[('Sit down, dear.|You look tired.',470,540,.4,3.0,-120,76)])
+def _(c,u,d): corner(c,u+72,'day',0); first(c,560,G+60,-1,0,1.25); (act(c,'fig','finch',u,[(0,900),(2.2,900),(3.1,600)],G+80,1.25,face=-1,pose='hips',mood=[(0,'angry'),(1,'shame')]) if u<3.1 else sitp(c,'finch',u,560,G+60,1.25,-1,pose='knees',mood=[(0,'shock'),(3.5,'calm'),(4.2,'kind')])); act(c,'fig','odile',u,260,G+80,1.25,face=1,pose=[(0,'point'),(3.3,'heart_')],mood='kind'); u>3.3 and puff(c,560,G-90,u-3.3,6,'FFFFFF',.7)
+@F.shot(4.6,z=(1.0,1.1),at=(540,1000),cap=[('He sat there until sunset.',.2,2.2)],shk=(2.75,))
+def _(c,u,d): corner(c,u+78,'gold',0); first(c,560,G+60,-1,0,1.25); sitp(c,'finch',u,560,G+60,1.25,-1,pose='hold',mood='laugh',hold=mugg); act(c,'fig','odile',u,280,G+80,1.25,face=1,pose='heart_',mood='laugh'); k=back(u-2.5,.3) if u>2.5 else 0; k>.02 and (c.save(),c.translate(540,760),c.scale(k,k),c.rotate(-.06),rr(c,-330,-210,660,420,12),out(c,'FFFFFF',10),[(c.rectangle(-270,-160+50*i,540-90*(i%2),14),fill(c,'B8BCC6')) for i in range(3)],c.rotate(-.1),rr(c,-270,10,540,140,16),c.set_source_rgb(*hx('3FA05A')),c.set_line_width(14),c.stroke(),text(c,'APPROVED',100,0,-10,'3FA05A',1,900,ltr=True),c.restore())
+def mugg(c): rr(c,-18,-40,36,44,7); out(c,'5B8FB0',6)
+@F.shot(6.0,z=(1.0,1.06),at=(540,1300),cap=[('Everyone fixed one thing.',.4,3.4)])
+def _(c,u,d): k=ez((u-.6)/3.2); corner(c,u*3+80,'day',k,u>4,0); k>.99 and (c.save(),c.translate(540,856),c.scale(1,max(.02,back(u-4.1,.4))) if u>4.1 else c.scale(0.01,.01),c.translate(-540,-856),rr(c,230,800,620,112,16),out(c,'2F5D5A',8),text(c,'ONE CHAIR CAFE',66,540,794,'FFE9A8',1,900,ltr=True),c.restore()); [act(c,'fig',w,u+i,x,y,1.1,face=f,pose=((40,60),(104,-70+34*math.sin(u*9+i))) ,mood='laugh',hold=lambda c:(bar(c,0,20,0,-50,9,'C98A4E'),rr(c,-20,-84,40,36,5),out(c,'F5C83A',5))) for i,(w,x,y,f) in enumerate((('remy',300,G+20,1),('pete',560,G+30,1),('rosa',900,G+20,-1)))]; act(c,'fig','finch',u,120,G+110,1.2,pose='carry',mood='smile',hold=lambda c:(rr(c,-60,-30,120,26,4),out(c,'C98A4E',6)))
+@F.shot(5.4,z=(1.02,1.34),at=(240,1420),cap=[('And the first chair?',.2,1.9)])
+def _(c,u,d): corner(c,u+90,'gold',1,1,1); sign_(c,520,G+60,['HAD A BAD DAY?','SIT HERE.','EVERYTHING IS FREE.'],40,h0=150); first(c,250,G+40); [act(c,'fig',w,u+i,x,G+20,1.05,face=-1,mood='smile') for i,(w,x) in enumerate((('hamid',860),('iris',990)))] if u<2 else None
+@F.shot(5.6,z=(1.1,1.22),at=(440,1420),cap=[('Nobody asks questions.|They just bring tea.',.5,5.2)])
+def _(c,u,d): corner(c,u+96,'gold',1,1,1); first(c,420,G+50,1,0,1.2); sitp(c,'tula',u,420,G+50,1.25,1,pose=[(0,'head'),(2.4,'hold')],mood=[(0,'sad'),(2.8,'kind')],tilt=[(0,.14),(2.6,0)],hold=mugg if u>2.5 else None); act(c,'fig','odile',u,[(0,-100),(1.3,180)],G+60,1.2,face=1,pose='hug',mood='kind'); act(c,'fig','remy',u,[(0,1100),(1.8,700)],G+70,1.2,face=-1,pose=[(0,'give'),(2.6,'heart_')],mood='kind',hold=mugg if u<2.5 else None); act(c,'fig','finch',u,[(0,1300),(2.4,900)],G+40,1.15,face=-1,pose='carry',mood='smile',hold=lambda c:(ell(c,20,-10,50,12),out(c,'FFFFFF',5),slice_(c,20,-16,.7)))
+@F.shot(6.6,z=(1.08,1.0),at=(540,1400),end=(2.0,"You don't need everything.",'Start with one chair.'))
+def _(c,u,d): corner(c,u+104,'night',1,1,0); setup(c,9,(0,)*6); first(c,300,G+30); sitp(c,'remy',u,300,G+30,1.15,1,pose='cheer',mood='laugh'); sitp(c,'finch',u,800,G+30,1.08,-1,pose='table',mood='laugh'); act(c,'fig','odile',u,560,G+150,1.15,pose='wave',mood='laugh'); act(c,'fig','tula',u,170,G+160,1.15,pose='clap',mood='laugh')
+def music(T,s):
+    B=Band(T,'G','maj',.25); S=B.S; ac=S.inst(21,vol=90,pan=44,rev=50); gt=S.inst(24,vol=100,pan=76); cb=S.inst(32,vol=108,rev=15); cl=S.inst(71,vol=94,pan=70,rev=60); pz=S.inst(45,vol=94,pan=50); st=S.inst(48,vol=86,pan=54,rev=75); pi=S.inst(0,vol=98,pan=60); wh=S.inst(78,vol=70,pan=80,rev=80); gl=S.inst(9,vol=78,pan=84)
+    M='5:2 3:1 5:1 8:2|9 8 6 5:3|4:2 6:1 4:1 2:2|3 2 1 2:3'; V=dict(bb=6,arp=(gt,(0,2,1,2),.5,64,4),bass=(cb,(0,2),88))
+    B.sec(.05,s[1],[1,4],b=.25,lead=(ac,M,78,4),drum='soft',**V); B.sec(s[1]+.1,s[2],[6,2],bb=6,b=.34,arp=(pi,(0,1,2,3),1,52),lead=(cl,'3:4 2|1:6',66,4)); [S.thump(s[2]+t,.3,190) for t in(.5,1.0,1.5)]; pz.seq(s[2]+2.2,'G4 F#4 F4 E4:3',.2,76)
+    B.sec(s[3]+.05,s[5],[1,4,1,5],bb=4,b=.33,arp=(pz,(0,None,2,None),.5,64,4),lead=(wh,'5:2 3|6:2 5|8 7 5|2:4',72,5),bass=(cb,(0,None),66)); B.sec(s[5]+.05,s[6],[1,4,5],b=.25,lead=(cl,M,82,4),**V)
+    for i,t in enumerate((.2,1.7,3.1,4.4,5.8)): gl.seq(s[6]+t,'G5 B5 D6',.07,76); S.thump(s[6]+t+.1,.16,150)
+    B.sec(s[6]+.05,s[8],[1,6,2,5],b=.215,lead=(ac,M,84,4),drum='soft',pad=(st,42),grow=.4,**V); st.n(s[8]+.5,'C#4 G4 Bb4',1.2,84); S.thump(s[8]+.5,.4); cb.seq(s[8]+1.2,'E2:2 D#2:2 D2:2 C#2:4',.33,86); st.n(s[8]+1.8,'E3 G3 B3',3,40)
+    B.sec(s[9]+.05,s[10],[6,4],bb=6,b=.4,arp=(pi,(0,1,2,3),1,46),lead=(cl,'3:3 1:3|8:3 6:3',62,4)); B.sec(s[10]+.05,s[11],[4,5],bb=6,b=.36,arp=(pi,(0,1,2,3),1,54),pad=(st,44),lead=(wh,'6:3 8:3|7:3 9:3',74,5))
+    B.sec(s[11]+.05,s[12],[1,4,2,5],b=.2,lead=(ac,M,90,4),drum='four',pad=(st,56),grow=.4,**V); pz.seq(s[12]+.3,'D4 - D#4 - E4 - F4 - F#4:3',.3,78); B.sec(s[13]+.05,s[14],[4,1,2,5],bb=4,b=.34,arp=(pi,(0,1,2,3,2,1,2,1),.5,54),pad=(st,46),lead=(cl,'6:2 8:2|5:4|4:2 6:2|5:4',74,4))
+    B.sec(s[14]+.05,s[14]+2.4,[1,4],bb=4,b=.3,arp=(gt,(0,1,2,3),.5,66,4),lead=(ac,'5:2 8:2|6:4',76,4)); S.thump(s[14]+2.75,.4,110); gl.seq(s[14]+2.8,'G5 B5 D6 G6',.08,84); st.n(s[14]+2.8,'G3 B3 D4 G4',1.7,76)
+    B.sec(s[15]+.05,s[16],[1,6,2,5],b=.2,lead=(ac,M,90,4),drum='four',pad=(st,54),**V); [S.thump(s[15]+.4+i*.35,.12,200) for i in range(12)]; B.sec(s[16]+.05,s[18],[1,5,6,4],bb=4,b=.36,arp=(pi,(0,1,2,3,4,3,2,1),.5,58),pad=(st,54),lead=(cl,'5:2 8:2|7:3 5|8:2 6:2|6:4',78,4))
+    B.sec(s[18]+.05,T-1.8,[1,4,1,5],b=.235,lead=(ac,M,90,4),drum='soft',pad=(st,58),**V); B.end(T-1.8,gt,3,80,1.7); ac.n(T-1.8,'G3 B3 D4 G4',1.6,76); return S.out()
+F.music=music
+if __name__=='__main__': F.go()

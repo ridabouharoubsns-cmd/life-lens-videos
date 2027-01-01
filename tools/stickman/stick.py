@@ -312,21 +312,21 @@ def bread(c,x=0,y=0,s=1,half=0):
     c.restore()
 DOG=dict(stand=((-70,-118),(55,-122),(112,-196),(48,0),(74,0),(-84,0),(-58,0)),sit=((-42,-54),(34,-128),(78,-212),(40,0),(64,0),(-6,0),(16,0)),
   lie=((-70,-48),(46,-46),(116,-56),(104,-8),(126,-6),(-34,-6),(-12,-6)),low=((-70,-98),(50,-96),(112,-112),(56,0),(82,0),(-84,0),(-58,0)),bark=((-74,-104),(52,-128),(116,-206),(66,0),(92,0),(-92,0),(-66,0)))
-def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=0,ear=0,mouth=0,hold=None):
-    """x,y ground point. Pose blends to pose2 by k. mood happy|sad|alert|sleep; run = gait phase; ear 0 hangs, 1 up; mouth 0..1"""
+def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=0,ear=0,mouth=0,hold=None,col=None):
+    """col=(body,dark,ear). x,y ground point. Pose blends to pose2 by k. mood happy|sad|alert|sleep; run = gait phase; ear 0 hangs, 1 up; mouth 0..1"""
     A,B=DOG[pose],DOG[pose2 or pose]; R,S,Hd,f1,f2,b1,b2=[(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k) for a,b in zip(A,B)]
     if run:
         g=lambda p,o:(p[0]+42*math.sin(run+o),p[1]-max(0,30*math.cos(run+o))); f1,f2,b1,b2=g(f1,0),g(f2,.7),g(b1,3.1),g(b2,3.8); z=9*math.sin(run*2); R=(R[0],R[1]+z); S=(S[0],S[1]-z); Hd=(Hd[0],Hd[1]-z*.6)
     b=2.5*math.sin(t*3); S=(S[0],S[1]+b*.5); Hd=(Hd[0],Hd[1]+b)
     c.save(); c.translate(x,y); c.scale(s*face,s); [(ell(c,5,4,135-14*i,16-3*i),fill(c,'1A1030',.075)) for i in range(4)]
-    c.set_line_cap(1); c.set_line_join(1); F_,D='D39A5B','B97C42'
+    c.set_line_cap(1); c.set_line_join(1); F_,D,E_=col or ('D39A5B','B97C42','8F5A2E')
     def line(pts,w,col): c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.set_source_rgb(*hx(col)); c.set_line_width(w); c.stroke()
     def leg(a,p,bd,col): e,p=ik(a,p,64,64,bd); line((a,e,p),35,INK); line((a,e,p),21,col); ell(c,p[0]+7,p[1]-7,20,12); out(c,'FFF0D6',6)
     lg=lambda i:((S[0]-4,S[1]+18),(f1,f2)[i],1) if i<2 else ((R[0],R[1]+12),(b1,b2)[i-2],-1)
     w=.5*math.sin(t*16)*wag; ta=(-2.2 if mood!='sad' else 2.6)+w; tp=(R[0]-28+70*math.cos(ta)*(1 if mood!='sad' else .7),R[1]-14+76*math.sin(ta)); q0=(R[0]-26,R[1]-10)
     for wd,col in((32,INK),(19,D)): c.move_to(*q0); c.curve_to(q0[0]-34,q0[1]-6,tp[0]-12,tp[1]+20,*tp); c.set_source_rgb(*hx(col)); c.set_line_width(wd); c.stroke()
     leg(*lg(0),D); leg(*lg(2),D)
-    N=(Hd[0]-14,Hd[1]+16); line((R,S),104,INK); line((S,N),74,INK); line((R,S),88,F_); line((S,N),58,F_); line(((R[0]+6,R[1]+27),(S[0]-6,S[1]+27)),24,'F0CE9A'); line(((R[0]-6,R[1]-26),(S[0]-20,S[1]-26)),9,'E9BC84')
+    N=(Hd[0]-14,Hd[1]+16); line((R,S),104,INK); line((S,N),74,INK); line((R,S),88,F_); line((S,N),58,F_); line(((R[0]+6,R[1]+27),(S[0]-6,S[1]+27)),24,mix(F_,'FFFFFF',.35)); line(((R[0]-6,R[1]-26),(S[0]-20,S[1]-26)),9,mix(F_,'FFFFFF',.2))
     line((R,R),62,F_); leg(*lg(1),F_); leg(*lg(3),F_)
     c.save(); c.translate(*Hd); c.rotate(-.12*mouth); hx_=0
     if mouth>.05: c.move_to(20,24); c.line_to(74,26+26*mouth); c.line_to(30,46+16*mouth); c.close_path(); out(c,'8E2430',7)
@@ -337,7 +337,7 @@ def dog(c,x,y,s=1,face=1,pose='stand',pose2=None,k=0,t=0,mood='happy',wag=1,run=
         if mood!='happy': a_,b_=((-34,-44) if mood=='sad' else (-46,-32)); c.move_to(8,a_); c.line_to(34,b_); c.set_source_rgb(*hx(INK)); c.set_line_width(6); c.stroke()
     if mood=='happy' and mouth<=.05: ell(c,50,40,9,15+3*math.sin(t*9)); out(c,'F08A7A',5)
     if hold: c.save(); c.translate(66,30); hold(c); c.restore()
-    c.translate(-22,-26); c.rotate(.25-2.35*ear+.05*math.sin(t*2.5)); c.move_to(-16,-8); c.curve_to(-44,28,-30,74,-6,72); c.curve_to(18,66,20,20,16,-8); c.close_path(); out(c,'8F5A2E',7); c.restore()
+    c.translate(-22,-26); c.rotate(.25-2.35*ear+.05*math.sin(t*2.5)); c.move_to(-16,-8); c.curve_to(-44,28,-30,74,-6,72); c.curve_to(18,66,20,20,16,-8); c.close_path(); out(c,E_,7); c.restore()
     line(((S[0]+4,S[1]-30),(S[0]+30,S[1]+4)),0.1,D); c.restore()
 
 # ---- more places (each fills the frame; people stand near GY)
